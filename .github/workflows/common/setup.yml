@@ -1,0 +1,11 @@
+name: setup
+description: set up node and install dependencies
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version: 18
+        cache: yarn
+    - run: yarn install --frozen-lockfile
+      shell: bash

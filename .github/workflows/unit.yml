@@ -11,25 +11,18 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
-
     steps:
       - name: check out repository
         uses: actions/checkout@v4
-
-      - name: setup node.js
-        uses: actions/setup-node@v4
-
-      # Publish tests won't work if we haven't configured our committer details.
-      - name: configure git user
-        run: |
-          git config --global user.name ci
-          git config --global user.email ci
-      
-      - name: install dependencies
-        run: yarn install --immutable
-
-      - name: build
-        run: yarn build
-
-      - name: test
+      - uses: ./.github/actions/setup 
+      - name: run unit tests
         run: yarn test --ci --reporters=github-actions
+  plugin:
+    steps:
+      - name: check out repository
+        uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+      - name: build plugin
+        run: yarn build:plugin
+      - name: run plugin tests
+        run: yarn test:plugin --ci
