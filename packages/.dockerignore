@@ -1,6 +1,2 @@
 **/*
-!packages/*/*.tgz
-!packages/dendron-cli/*.tgz
-!packages/api-server/*.tgz
-!packages/engine-server/*.tgz
-!packages/pods-core/*.tgz
+!*/*.tgz

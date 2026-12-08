@@ -11,7 +11,7 @@ RUN npm pkg set overrides.@sxltd/remark-mermaid=https://registry.npmjs.org/@sxlt
 COPY --parents **/*.tgz .
 RUN ls -la /app
 # fail fast in case a package required isn't installed
-RUN npm install ./packages/*/*.tgz \
+RUN npm install ./*/*.tgz \
     --no-save \
     --fetch-retries=0 \
     --fetch-timeout=10000 \
