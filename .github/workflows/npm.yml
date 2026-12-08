@@ -1,0 +1,16 @@
+name: publish to npm
+
+on:
+  push:
+    tags:
+      - "@sxltd/**"
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        name: check out repository
+      - uses: ./.github/workflows/common
+      - name: pack package
+        run: yarn workspace run ${{ github.ref_name }} pack

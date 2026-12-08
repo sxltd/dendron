@@ -34,7 +34,7 @@
     "prebuild": "yarn clean && yarn format && yarn lint && echo Using TypeScript && tsc --version",
     "build": "tsc -p tsconfig.build.json && chmod +x ./lib/bin/dendron-cli.js",
     "watch": "yarn build --watch",
-    "pack": "yarn pack --out dendron-cli.tgz"
+    "pack": "yarn pack --out %s-%v.tgz"
   },
   "dependencies": {
     "@sxltd/airtable": "0.11.1",

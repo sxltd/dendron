@@ -28,7 +28,7 @@
     "copyNonTSFiles": "node ./ensureDir && node copy",
     "compile": "tsc -p tsconfig.build.json",
     "watch": "yarn copyNonTSFiles && yarn compile --watch",
-    "pack": "yarn pack --out dendron-viz.tgz"
+    "pack": "yarn pack --out %s-%v.tgz"
   },
   "dependencies": {
     "@sxltd/common-all": "workspace:*",
