@@ -15,4 +15,5 @@ runs:
       run: |
         git config --global user.name ci
         git config --global user.email ci
+      shell: bash
     
