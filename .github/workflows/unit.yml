@@ -18,6 +18,7 @@ jobs:
       - name: run unit tests
         run: yarn test --ci --reporters=github-actions
   plugin:
+    runs-on: ubuntu-latest
     steps:
       - name: check out repository
         uses: actions/checkout@v4
