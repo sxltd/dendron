@@ -25,5 +25,7 @@ jobs:
       - name: check out repository
         uses: actions/checkout@v4
       - uses: ./.github/workflows/common
+      - name: build plugin
+        run: yarn build:plugin
       - name: run plugin tests
         run: yarn test:plugin --ci
