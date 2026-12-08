@@ -25,7 +25,8 @@
     "clean": "rm -rf lib coverage",
     "prebuild": "yarn clean",
     "build": "tsc -p tsconfig.build.json",
-    "watch": "yarn build --watch"
+    "watch": "yarn build --watch",
+    "pack": "yarn pack --out unified.tgz"
   },
   "dependencies": {
     "@mapbox/rehype-prism": "^0.9.0",

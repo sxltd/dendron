@@ -31,3 +31,15 @@ jobs:
         run: yarn build:plugin
       - name: run plugin tests
         run: yarn test:plugin --ci
+  publish:
+    name: publishing tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: check out repository
+        uses: actions/checkout@v4
+      - uses: ./github/workflows/common
+      - name: pack
+        run: yarn run pack
+      - name: publish init
+      - name: publish build
+      - name: publish export

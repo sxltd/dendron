@@ -25,7 +25,8 @@
     "clean": "rm -rf lib coverage",
     "prebuild": "yarn clean && yarn format && yarn lint && echo Using TypeScript && tsc --version",
     "build": "tsc -p tsconfig.build.json ",
-    "watch": "yarn build --watch"
+    "watch": "yarn build --watch",
+    "pack": "yarn pack --out common-all.tgz"
   },
   "dependencies": {
     "@swc/helpers": "^0.3.2",
