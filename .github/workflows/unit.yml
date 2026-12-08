@@ -9,7 +9,8 @@ on:
       - "*"
 
 jobs:
-  test:
+  package:
+    name: package tests
     runs-on: ubuntu-latest
     steps:
       - name: check out repository
@@ -20,6 +21,7 @@ jobs:
         env:
           BASELINE_BROWSER_MAPPING_IGNORE_OLD_DATA: true
   plugin:
+    name: plugin tests
     runs-on: ubuntu-latest
     steps:
       - name: check out repository
