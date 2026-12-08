@@ -37,7 +37,7 @@ jobs:
     steps:
       - name: check out repository
         uses: actions/checkout@v4
-      - uses: ./github/workflows/common
+      - uses: ./.github/workflows/common
       # these are the same steps as the script yarn test:publish:e2e
       # but broken into steps for ease in UI
       - name: pack
