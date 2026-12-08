@@ -26,7 +26,8 @@
     "clean": "rm -rf lib coverage",
     "prebuild": "yarn clean && yarn format && yarn lint && echo Using TypeScript && tsc --version",
     "build": "tsc -p tsconfig.build.json ",
-    "watch": "yarn build --watch"
+    "watch": "yarn build --watch",
+    "pack": "yarn pack --out common-server.tgz"
   },
   "dependencies": {
     "@sxltd/common-all": "workspace:*",
