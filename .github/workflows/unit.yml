@@ -18,7 +18,7 @@ jobs:
       - name: run unit tests
         run: yarn test --ci --reporters=github-actions
         env:
-          BASELINE_BROWSER_MAPPING_IGNORE_OLD_DATA=true
+          BASELINE_BROWSER_MAPPING_IGNORE_OLD_DATA: true
   plugin:
     runs-on: ubuntu-latest
     steps:
