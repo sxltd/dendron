@@ -19,9 +19,9 @@ jobs:
           INPUT: ${{ github.ref_name }}
         run: |
           if [[ "$INPUT" =~ ^(.*\/(.*))@(.*)$ ]]; then
-            echo "workspace=${BASH_REMATCH[0]}"  >> "$GITHUB_OUTPUT"
-            echo "package=${BASH_REMATCH[1]}"    >> "$GITHUB_OUTPUT"
-            echo "version=${BASH_REMATCH[2]}"    >> "$GITHUB_OUTPUT"
+            echo "workspace=${BASH_REMATCH[1]}"  >> "$GITHUB_OUTPUT"
+            echo "package=${BASH_REMATCH[2]}"    >> "$GITHUB_OUTPUT"
+            echo "version=${BASH_REMATCH[3]}"    >> "$GITHUB_OUTPUT"
           else
             echo "Input '$INPUT' did not match expected format" >&2
             exit 1
