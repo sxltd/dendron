@@ -17,11 +17,11 @@ jobs:
           INPUT: ${{ github.ref_name }}
         run: |
           if [[ "$INPUT" =~ ^(.*)@.*$ ]]; then
-        echo "package=${BASH_REMATCH[1]}"  >> "$GITHUB_OUTPUT"
-      else
-        echo "Input '$INPUT' did not match expected format" >&2
-        exit 1
-      fi
+            echo "package=${BASH_REMATCH[1]}"  >> "$GITHUB_OUTPUT"
+          else
+            echo "Input '$INPUT' did not match expected format" >&2
+            exit 1
+          fi
 
   publish:
     needs: prep
