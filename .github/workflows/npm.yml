@@ -9,7 +9,7 @@ jobs:
   prep:
     runs-on: ubuntu-latest
     outputs:
-      package: ${{ steps.split.outputs.package }}
+      package: ${{ steps.parse.outputs.package }}
     steps:
       - name: parse package name
         id: parse
