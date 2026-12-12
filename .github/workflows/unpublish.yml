@@ -1,0 +1,23 @@
+name: unpublish from npm
+
+on:
+  delete:
+
+jobs:
+  prep:
+    if: github.event.ref_type == 'tag'
+    uses: ./.github/workflows/tagparse.yml
+
+  unpublish:
+    needs: prep
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+    steps:
+      - name: unpublish from npm
+        run: >
+          npm unpublish 
+          packages/${{needs.prep.outputs.package}}/@sxltd-${{ needs.prep.outputs.package }}-${{ needs.prep.outputs.version }}.tgz
+          --access public
+          --provenance
+          --dry-run 

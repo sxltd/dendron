@@ -27,7 +27,7 @@
     "prebuild": "yarn clean && yarn format && yarn lint && echo Using TypeScript && tsc --version",
     "build": "tsc -p tsconfig.build.json ",
     "watch": "yarn build --watch",
-    "pack": "yarn pack --out common-server.tgz"
+    "pack": "yarn pack --out %s-%v.tgz"
   },
   "dependencies": {
     "@sxltd/common-all": "workspace:*",

@@ -30,7 +30,7 @@
     "build": "yarn compile && yarn buildPrismaClient",
     "compile": "tsc -p tsconfig.build.json ",
     "watch": "yarn compile --watch",
-    "pack": "yarn pack --out engine-server.tgz"
+    "pack": "yarn pack --out %s-%v.tgz"
   },
   "dependencies": {
     "@jcoreio/async-throttle": "^1.4.3",

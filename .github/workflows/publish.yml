@@ -1,0 +1,31 @@
+name: publish to npm
+
+on:
+  push:
+    tags:
+      - "@sxltd/**"
+
+jobs:
+  prep:
+    uses: ./.github/workflows/tagparse.yml
+
+  publish:
+    needs: prep
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+        name: check out repository
+      - uses: ./.github/workflows/common
+      - name: pack package
+        # run pack script so it gets the version appended to filename
+        # this prevents a footgun of triggering package push on a version that does not match what is in repo
+        run: yarn workspace ${{ needs.prep.outputs.workspace }} run pack
+      - name: upload to npm
+        run: >
+          npm publish 
+          packages/${{needs.prep.outputs.package}}/@sxltd-${{ needs.prep.outputs.package }}-${{ needs.prep.outputs.version }}.tgz
+          --access public
+          --provenance
+          --dry-run 

@@ -1,0 +1,33 @@
+on:
+  workflow_call:
+    outputs:
+      package:
+        description: package name
+        value: ${{ jobs.tagparse.outputs.package }}
+      version:
+        description: package version
+        value: ${{ jobs.tagparse.outputs.version }}
+      workspace:
+        description: workspace of package
+        value: ${{ jobs.tagparse.outputs.workspace }}
+jobs:
+  tagparse:
+    runs-on: ubuntu-latest
+    outputs:
+      package:   ${{ steps.parse.outputs.package }}
+      workspace: ${{ steps.parse.outputs.workspace }}
+      version:   ${{ steps.parse.outputs.version }}
+    steps:
+      - name: parse package name
+        id: parse
+        env:
+          INPUT: ${{ github.event.inputs.ref || github.ref }}
+        run: |
+          if [[ "$INPUT" =~ ^(.*\/(.*))@(.*)$ ]]; then
+            echo "workspace=${BASH_REMATCH[1]}"  >> "$GITHUB_OUTPUT"
+            echo "package=${BASH_REMATCH[2]}"    >> "$GITHUB_OUTPUT"
+            echo "version=${BASH_REMATCH[3]}"    >> "$GITHUB_OUTPUT"
+          else
+            echo "Input '$INPUT' did not match expected format" >&2
+            exit 1
+          fi

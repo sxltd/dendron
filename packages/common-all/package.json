@@ -26,7 +26,7 @@
     "prebuild": "yarn clean && yarn format && yarn lint && echo Using TypeScript && tsc --version",
     "build": "tsc -p tsconfig.build.json ",
     "watch": "yarn build --watch",
-    "pack": "yarn pack --out common-all.tgz"
+    "pack": "yarn pack --out %s-%v.tgz"
   },
   "dependencies": {
     "@swc/helpers": "^0.3.2",
