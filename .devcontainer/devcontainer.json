@@ -17,7 +17,7 @@
 		"ghcr.io/devcontainers/features/node:2": {
 			"nodeGypDependencies": true,
 			"installYarnUsingApt": true,
-			"version": "26",
+			"version": "24",
 			"npmVersion": "lts",
 			"pnpmVersion": "latest",
 			"nvmVersion": "latest"
