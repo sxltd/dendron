@@ -2,8 +2,6 @@ name: unpublish from npm
 
 on:
   delete:
-    tags:
-      - "@sxltd/**"
 
 jobs:
   prep:
