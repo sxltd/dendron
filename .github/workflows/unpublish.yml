@@ -5,9 +5,10 @@ on:
 
 jobs:
   prep:
+    if: github.event.ref_type == 'tag'
     uses: ./.github/workflows/tagparse.yml
 
-  publish:
+  unpublish:
     needs: prep
     runs-on: ubuntu-latest
     permissions:
