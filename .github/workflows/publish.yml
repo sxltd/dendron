@@ -41,7 +41,7 @@ jobs:
         # this prevents a footgun of triggering package push on a version that does not match what is in repo
         run: yarn workspace ${{ needs.prep.outputs.workspace }} run pack
       - name: upload to npm
-        run: |
+        run: >
           npm publish 
           packages/${{needs.prep.outputs.package}}/@sxltd-${{ needs.prep.outputs.package }}-${{ needs.prep.outputs.version }}.tgz
           --access public
