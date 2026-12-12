@@ -12,9 +12,14 @@ Version `0.1` of this fork corresponds to Dendron commit [a2f24b0](https://githu
 
 ## Developing
 
-This repo uses [Dev Containers](https://code.visualstudio.com/docs/devcontainers/containers) for development, which auto-configures Yarn workspaces in VS Code.
 
-Key commands:
+This repo uses [Dev Containers](https://code.visualstudio.com/docs/devcontainers/containers) for development, which auto-configures all dependencies in VS Code.
+
+### Requirements
+   - Node 24
+   - Yarn v3
+
+### Key commands
 - `yarn build` - Build all packages
 - `yarn build:plugin` - Build .vsix plugin only (output in `packages/plugin-extension/dendron-<ver>.vsix`)
 - `yarn test` - Run tests
