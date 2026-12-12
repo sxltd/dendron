@@ -30,15 +30,15 @@ _setup_node_version(){
   # We need to source verification of NVM due to subshell issue mentioned above.
   source_robust "${DENDRON_MONOREPO:?}"/shell/_verify_nvm_source_me.sh
 
-  eae nvm install 20
-  eae nvm use 20
+  eae nvm install 26
+  eae nvm use 26
 }
 
 main_impl(){
 
-  eae corepack enable
+  #eae corepack enable
   
-  eae _setup_node_version
+  #eae _setup_node_version
 
   #eae npm install -g yarn
   # eae npm install -g lerna
