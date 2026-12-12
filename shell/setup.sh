@@ -22,26 +22,7 @@ else
   exit 1
 fi
 
-_setup_node_version(){
-  # NVM is often not propagated to subshells. This is a workaround to
-  # allow usage of NVM within the script.
-  source_robust "${DENDRON_MONOREPO:?}"/shell/_setup_nvm_source_me.sh
-
-  # We need to source verification of NVM due to subshell issue mentioned above.
-  source_robust "${DENDRON_MONOREPO:?}"/shell/_verify_nvm_source_me.sh
-
-  eae nvm install 26
-  eae nvm use 26
-}
-
 main_impl(){
-
-  #eae corepack enable
-  
-  #eae _setup_node_version
-
-  #eae npm install -g yarn
-  # eae npm install -g lerna
 
   eae cd "${DENDRON_MONOREPO:?}"
 
