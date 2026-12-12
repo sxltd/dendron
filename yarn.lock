@@ -6644,6 +6644,7 @@ __metadata:
     express-async-handler: ^1.1.4
     fs-extra: ^9.0.1
     lodash: ^4.17.20
+    madge: ^5.0.1
     morgan: ^1.10.0
     nodemon: ^2.0.4
     ts-node: ^8.10.2
@@ -6677,6 +6678,7 @@ __metadata:
     lodash: ^4.17.15
     lru-cache: ^7.0.0
     luxon: ^1.25.0
+    madge: ^5.0.1
     minimatch: 5.1.0
     nanoid: ^3.1.23
     neverthrow: ^5.0.0
@@ -7176,6 +7178,7 @@ __metadata:
     hast-util-select: ^4.0.0
     js-yaml: ^4.1.1
     lodash: ^4.17.21
+    madge: ^5.0.1
     mdast: ^3.0.0
     mdast-builder: ^1.1.1
     mdast-util-to-string: ^2.0.0

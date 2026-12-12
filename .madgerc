@@ -1,0 +1,11 @@
+{
+  "fileExtensions": ["ts"]
+  // "tsConfig": "tsconfig.json",
+  // "excludeRegExp": [
+  //   "packages/generator-foo/",
+  //   "packages/common-all"
+  // ],
+  // "detectiveOptions": {
+  //   "ts": { "skipTypeImports": true }
+  // }
+}

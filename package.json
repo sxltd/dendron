@@ -57,7 +57,8 @@
     "test:cli:update-snapshots": "yarn test:cli -u",
     "format:pkg": "prettier --write",
     "lint": "eslint . --ext ts,tsx",
-    "lint:circular2": "yarn workspaces foreach -ptv --exclude root --exclude @sxltd/common-server --exclude @sxltd/common-assets --exclude generator-dendron exec yarn run --top-level madge --circular --extensions ts src/",
+    "lint:circular": "yarn workspaces foreach -ptv run lint:circular",
+    "lint:circular2": "yarn workspaces foreach -ptv --exclude root --exclude @sxltd/common-server --exclude @sxltd/common-assets --exclude generator-dendron --exclude @sxltd/unified exec yarn run --top-level madge --circular src/",
     "dendron": "node -r ./jest.setup.js packages/dendron-cli/lib/bin/dendron-cli.js"
   },
   "dependencies": {
