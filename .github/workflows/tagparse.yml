@@ -1,6 +1,15 @@
 on:
   workflow_call:
-
+    outputs:
+      package:
+        description: package name
+        value: ${{ jobs.prep.outputs.package }}
+      version:
+        description: package version
+        value: ${{ jobs.prep.outputs.version }}
+      workspace:
+        description: workspace of package
+        value: ${{ jobs.prep.outputs.workspace }}
 jobs:
   prep:
     runs-on: ubuntu-latest

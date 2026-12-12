@@ -7,6 +7,7 @@ on:
 
 jobs:
   prep:
+    if: github.event.ref_type == 'tag'
     uses: ./.github/workflows/tagparse.yml
 
   publish:
