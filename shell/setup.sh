@@ -30,8 +30,8 @@ _setup_node_version(){
   # We need to source verification of NVM due to subshell issue mentioned above.
   source_robust "${DENDRON_MONOREPO:?}"/shell/_verify_nvm_source_me.sh
 
-  eae nvm install 18
-  eae nvm use 18
+  eae nvm install 20
+  eae nvm use 20
 }
 
 main_impl(){
