@@ -41,7 +41,7 @@ jobs:
       - name: upload to npm
         run: |
           npm publish 
-          packages/${{needs.prep.outputs.package}}/@sxltd-${{ needs.prep.output.package }}-${{ needs.prep.output.version }}.tgz
+          packages/${{needs.prep.outputs.package}}/@sxltd-${{ needs.prep.outputs.package }}-${{ needs.prep.outputs.version }}.tgz
           --access public
           --provenance
           --dry-run 
