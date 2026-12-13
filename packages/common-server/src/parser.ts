@@ -14,13 +14,18 @@ import {
   SchemaPropsDict,
   SchemaRaw,
   SchemaUtils,
+  VaultUtils
 } from "@sxltd/common-all";
 import _ from "lodash";
 import path from "path";
-import { file2Schema, vault2Path } from "./filesv2";
+//import { file2Schema, vault2Path } from "./filesv2";
+import { resolvePath } from "./files";
 import { createLogger, DLogger } from "./logger";
 import Ajv from "ajv";
 import AjvErrors from "ajv-errors";
+import YAML from "js-yaml";
+import fs from "fs-extra";
+
 
 class AJVProvider {
   static ajv: Ajv;
@@ -363,4 +368,34 @@ export class SchemaParserV2 extends ParserBaseV2 {
       vault: root,
     };
   }
+}
+
+
+/** Returns the path to where the notes are stored inside the vault.
+ *
+ * For self contained vaults, this is the `notes` folder inside of the vault.
+ * For other vault types, this is the root of the vault itself.
+ *
+ * If you always need the root of the vault, use {@link pathForVaultRoot} instead.
+ */
+export const vault2Path = ({
+  vault,
+  wsRoot,
+}: {
+  vault: DVault;
+  wsRoot: string;
+}) => {
+  return resolvePath(VaultUtils.getRelPath(vault), wsRoot);
+};
+
+export async function file2Schema(
+  fpath: string,
+  wsRoot: string
+): Promise<SchemaModuleProps> {
+  const root = { fsPath: path.dirname(fpath) };
+  const fname = path.basename(fpath, ".schema.yml");
+  const schemaOpts = YAML.load(
+    await fs.readFile(fpath, { encoding: "utf8" })
+  ) as SchemaModuleOpts;
+  return SchemaParserV2.parseRaw(schemaOpts, { root, fname, wsRoot });
 }

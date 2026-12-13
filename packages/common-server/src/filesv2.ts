@@ -25,7 +25,7 @@ import path from "path";
 // @ts-ignore
 import tmp, { DirResult, dirSync } from "tmp";
 import { resolvePath } from "./files";
-import { SchemaParserV2 } from "./parser";
+import { SchemaParserV2, vault2Path } from "./parser";
 import textextensionslist from "textextensions";
 
 /** Dendron should ignore any of these folders when watching or searching folders.
@@ -112,17 +112,7 @@ async function _createFileWatcher(
   });
 }
 
-export async function file2Schema(
-  fpath: string,
-  wsRoot: string
-): Promise<SchemaModuleProps> {
-  const root = { fsPath: path.dirname(fpath) };
-  const fname = path.basename(fpath, ".schema.yml");
-  const schemaOpts = YAML.load(
-    await fs.readFile(fpath, { encoding: "utf8" })
-  ) as SchemaModuleOpts;
-  return SchemaParserV2.parseRaw(schemaOpts, { root, fname, wsRoot });
-}
+
 
 export async function string2Schema({
   vault,
@@ -394,22 +384,7 @@ export function tmpDir(): DirResult {
   return dirPath;
 }
 
-/** Returns the path to where the notes are stored inside the vault.
- *
- * For self contained vaults, this is the `notes` folder inside of the vault.
- * For other vault types, this is the root of the vault itself.
- *
- * If you always need the root of the vault, use {@link pathForVaultRoot} instead.
- */
-export const vault2Path = ({
-  vault,
-  wsRoot,
-}: {
-  vault: DVault;
-  wsRoot: string;
-}) => {
-  return resolvePath(VaultUtils.getRelPath(vault), wsRoot);
-};
+
 
 /** Returns the root of the vault.
  *
