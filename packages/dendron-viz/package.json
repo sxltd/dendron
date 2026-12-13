@@ -28,7 +28,8 @@
     "copyNonTSFiles": "node ./ensureDir && node copy",
     "compile": "tsc -p tsconfig.build.json",
     "watch": "yarn copyNonTSFiles && yarn compile --watch",
-    "pack": "yarn pack --out %s-%v.tgz"
+    "pack": "yarn pack --out %s-%v.tgz",
+    "lint:circular": "yarn madge --circular src/"
   },
   "dependencies": {
     "@sxltd/common-all": "workspace:*",
@@ -40,6 +41,7 @@
   },
   "devDependencies": {
     "@types/micromatch": "^4.0.2",
+    "madge": "^5.0.1",
     "typescript": "^5.9.3"
   },
   "engines": {

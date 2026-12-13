@@ -27,7 +27,8 @@
     "prebuild": "yarn clean && yarn format && yarn lint && echo Using TypeScript && tsc --version",
     "build": "tsc -p tsconfig.build.json ",
     "watch": "yarn build --watch",
-    "pack": "yarn pack --out %s-%v.tgz"
+    "pack": "yarn pack --out %s-%v.tgz",
+    "lint:circular": "yarn madge --circular src/"
   },
   "dependencies": {
     "@sxltd/common-all": "workspace:*",

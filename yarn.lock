@@ -6918,6 +6918,7 @@ __metadata:
     "@types/micromatch": ^4.0.2
     fs-extra: ^9.0.1
     lodash: ^4.17.21
+    madge: ^5.0.1
     micromatch: ^4.0.4
     react: ^17.0.2
     react-dom: ^17.0.2
@@ -6949,6 +6950,7 @@ __metadata:
     js-yaml: ^4.1.0
     lodash: ^4.17.15
     luxon: ^1.25.0
+    madge: ^5.0.1
     mdast: ^3.0.0
     prisma: ^4.1.1
     semver: ^7.3.4
@@ -7008,6 +7010,7 @@ __metadata:
     import-fresh: ^3.3.0
     lodash: ^4.17.21
     luxon: ^1.25.0
+    madge: ^5.0.1
     next: ^12.3.0
     next-seo: ^4.27.0
     next-sitemap: 1.8.11
@@ -7078,6 +7081,7 @@ __metadata:
     js-yaml: ^4.1.0
     lodash: 4.17.15
     luxon: 1.25.0
+    madge: ^5.0.1
     markdown-it: 11.0.0
     mocha: ^7.1.2
     node-loader: ^2.0.0
