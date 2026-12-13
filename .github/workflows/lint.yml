@@ -9,8 +9,25 @@ on:
       - "*"
 
 jobs:
+  discover:
+    runs-on: ubuntu-latest
+    outputs:
+      workspaces: ${{ steps.list.outputs.workspaces }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      # - run: corepack enable
+      - id: list
+        run: |
+          ws=$(yarn workspaces list --json \
+            | jq -sc '[.[] | select(.location != ".") | .name]')
+          echo "workspaces=$ws" >> "$GITHUB_OUTPUT"
+
   lint:
     name: lint
+    needs: discover
     runs-on: ubuntu-latest
     steps:
       - name: check out repository
@@ -19,8 +36,9 @@ jobs:
         with:
           node-version: 24
           cache: yarn
+      - name: focus workspace
+        run: yarn workspaces focus ${{ matrix.workspace }}
       - run: yarn install --immutable
         shell: bash
-
       - name: check circular dependencies
         run: yarn lint:circular
