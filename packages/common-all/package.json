@@ -45,7 +45,7 @@
     "lru-cache": "^7.0.0",
     "luxon": "^3.7.2",
     "minimatch": "5.1.0",
-    "nanoid": "^6.0.2",
+    "nanoid": "^3.1.23",
     "neverthrow": "^8.2.0",
     "normalize-path": "^3.0.0",
     "qs": "^6.17.2",
