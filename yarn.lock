@@ -6609,6 +6609,7 @@ __metadata:
     express-async-handler: ^1.1.4
     fs-extra: ^9.0.1
     lodash: ^4.17.20
+    madge: ^5.0.1
     morgan: ^1.10.0
     nodemon: ^2.0.4
     ts-node: ^8.10.2
@@ -6642,6 +6643,7 @@ __metadata:
     lodash: ^4.17.15
     lru-cache: ^7.0.0
     luxon: ^1.25.0
+    madge: ^5.0.1
     minimatch: 5.1.0
     nanoid: ^3.1.23
     neverthrow: ^5.0.0
@@ -6720,6 +6722,7 @@ __metadata:
     handlebars: ^4.7.7
     js-yaml: ^4.1.0
     lodash: ^4.17.15
+    madge: ^5.0.1
     pino: ^6.3.2
     simple-git: ^3.3.0
     textextensions: ^5.15.0
@@ -6766,6 +6769,7 @@ __metadata:
     clipboardy: 2.3.0
     fs-extra: ^9.0.1
     lodash: ^4.17.19
+    madge: ^5.0.1
     ora: 5.4.1
     prompts: ^2.4.2
     ts-json-schema-generator: ^0.95.0
@@ -6879,6 +6883,7 @@ __metadata:
     "@types/micromatch": ^4.0.2
     fs-extra: ^9.0.1
     lodash: ^4.17.21
+    madge: ^5.0.1
     micromatch: ^4.0.4
     react: ^17.0.2
     react-dom: ^17.0.2
@@ -6910,6 +6915,7 @@ __metadata:
     js-yaml: ^4.1.0
     lodash: ^4.17.15
     luxon: ^1.25.0
+    madge: ^5.0.1
     mdast: ^3.0.0
     prisma: ^4.1.1
     semver: ^7.3.4
@@ -6969,6 +6975,7 @@ __metadata:
     import-fresh: ^3.3.0
     lodash: ^4.17.21
     luxon: ^1.25.0
+    madge: ^5.0.1
     next: ^12.3.0
     next-seo: ^4.27.0
     next-sitemap: 1.8.11
@@ -7039,6 +7046,7 @@ __metadata:
     js-yaml: ^4.1.0
     lodash: 4.17.15
     luxon: 1.25.0
+    madge: ^5.0.1
     markdown-it: 11.0.0
     mocha: ^7.1.2
     node-loader: ^2.0.0
@@ -7108,6 +7116,7 @@ __metadata:
     klaw: ^3.0.0
     limiter: ^2.1.0
     lodash: ^4.17.20
+    madge: ^5.0.1
     through2: ^4.0.2
     typescript: ^5.9.3
     vscode-uri: ^2.1.2
@@ -7138,6 +7147,7 @@ __metadata:
     hast-util-select: ^4.0.0
     js-yaml: ^4.1.1
     lodash: ^4.17.21
+    madge: ^5.0.1
     mdast: ^3.0.0
     mdast-builder: ^1.1.1
     mdast-util-to-string: ^2.0.0

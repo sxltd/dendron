@@ -21,7 +21,8 @@
     "copy:robotstxt": "npx cpx assets/robots.txt public/",
     "rimraf": "npx rimraf",
     "test": "NODE_ENV=test playwright test",
-    "test:skipbuild": "SKIP_BUILD=1 yarn test"
+    "test:skipbuild": "SKIP_BUILD=1 yarn test",
+    "lint:circular": "yarn madge --circular ./"
   },
   "dependencies": {
     "@giscus/react": "^2.2.0",
@@ -55,6 +56,7 @@
     "eslint": "^7.32.0",
     "eslint-config-next": "^12.2.6",
     "har-validator": "^5.1.5",
+    "madge": "^5.0.1",
     "typescript": "^4.4.3"
   },
   "resolutions": {

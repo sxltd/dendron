@@ -26,7 +26,8 @@
     "prebuild": "yarn clean && yarn format && yarn lint && echo Using TypeScript && tsc --version",
     "build": "tsc -p tsconfig.build.json ",
     "watch": "yarn build --watch",
-    "pack": "yarn pack --out %s-%v.tgz"
+    "pack": "yarn pack --out %s-%v.tgz",
+    "lint:circular": "yarn madge --circular src/"
   },
   "dependencies": {
     "@swc/helpers": "^0.3.2",
@@ -64,6 +65,7 @@
     "@types/semver": "^7.3.4",
     "@types/spark-md5": "^3.0.2",
     "@types/title": "^3.4.1",
+    "madge": "^5.0.1",
     "typescript": "^5.9.3"
   },
   "engines": {
