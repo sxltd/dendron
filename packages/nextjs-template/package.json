@@ -22,7 +22,7 @@
     "rimraf": "npx rimraf",
     "test": "NODE_ENV=test playwright test",
     "test:skipbuild": "SKIP_BUILD=1 yarn test",
-    "lint:circular": "yarn madge --circular src/"
+    "lint:circular": "yarn madge --circular ./"
   },
   "dependencies": {
     "@giscus/react": "^2.2.0",
