@@ -39,7 +39,6 @@ import {
   VaultMissingBehavior,
 } from "../enums";
 import {
-  MDUtilsV5,
   ProcDataFullOptsV5,
 } from "../utilsv5";
 import { MDUtilsV5LOL, ProcMode, ProcOptsV5 } from "../utilsv5-procutils";
@@ -159,7 +158,7 @@ class NodeUrlHandler {
       const { config } = MDUtilsV5LOL.getProcData(proc);
       //handle assetPrefix
       const publishingConfig = ConfigUtils.getPublishing(config);
-      const assetsPrefix = MDUtilsV5.isV5Active(proc)
+      const assetsPrefix = MDUtilsV5LOL.isV5Active(proc)
         ? publishingConfig.assetsPrefix
         : cOpts?.assetsPrefix;
 
@@ -183,7 +182,7 @@ function shouldInsertTitle({ proc }: { proc: Processor }) {
     insertTitle = false;
   } else {
     const config = data.config as DendronConfig;
-    const shouldApplyPublishRules = MDUtilsV5.shouldApplyPublishingRules(proc);
+    const shouldApplyPublishRules = MDUtilsV5LOL.shouldApplyPublishingRules(proc);
     insertTitle = ConfigUtils.getEnableFMTitle(config, shouldApplyPublishRules);
   }
   return insertTitle;
@@ -265,7 +264,7 @@ function plugin(this: Unified.Processor, opts?: PluginOpts): Transformer {
       }
       if (node.type === DendronASTTypes.WIKI_LINK) {
         const shouldApplyPublishingRules =
-          MDUtilsV5.shouldApplyPublishingRules(proc);
+          MDUtilsV5LOL.shouldApplyPublishingRules(proc);
         const enableNoteTitleForLink = ConfigUtils.getEnableNoteTitleForLink(
           config,
           shouldApplyPublishingRules
@@ -365,7 +364,7 @@ function plugin(this: Unified.Processor, opts?: PluginOpts): Transformer {
         let useId = copts?.useId;
         if (
           useId === undefined &&
-          MDUtilsV5.isV5Active(proc) &&
+          MDUtilsV5LOL.isV5Active(proc) &&
           dest === DendronASTDest.HTML
         ) {
           useId = true;

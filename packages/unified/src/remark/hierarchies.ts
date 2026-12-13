@@ -70,7 +70,7 @@ const plugin: Plugin = function (this: Unified.Processor, _opts?: PluginOpts) {
   let hierarchyDisplayTitle =
     config?.publishing.hierarchyDisplayTitle || "Children";
   let hierarchyDisplay = config?.publishing.enableHierarchyDisplay;
-  if (MDUtilsV5.shouldApplyPublishingRules(proc)) {
+  if (MDUtilsV5LOL.shouldApplyPublishingRules(proc)) {
     const hierarchyConfigForPublishing =
       ConfigUtils.getHierarchyDisplayConfigForPublishing(config);
     hierarchyDisplay = hierarchyConfigForPublishing.hierarchyDisplay;
@@ -154,7 +154,7 @@ const plugin: Plugin = function (this: Unified.Processor, _opts?: PluginOpts) {
     /** Add frontmatter tags, if any, ahead of time. This way wikilink compiler will pick them up and render them. */
     function addTags() {
       const shouldApplyPublishRules =
-        MDUtilsV5.shouldApplyPublishingRules(proc);
+        MDUtilsV5LOL.shouldApplyPublishingRules(proc);
       const enableFrontmatterTags = ConfigUtils.getEnableFrontmatterTags({
         config,
         shouldApplyPublishRules,

@@ -142,7 +142,7 @@ function shouldRenderPretty({ proc }: { proc: Processor }): boolean {
   // The note that contains this reference might override the pretty refs option
   // for references inside it.
   const containingNote = noteToRender;
-  const shouldApplyPublishRules = MDUtilsV5.shouldApplyPublishingRules(proc);
+  const shouldApplyPublishRules = MDUtilsV5LOL.shouldApplyPublishingRules(proc);
 
   let prettyRefs =
     ConfigUtils.getEnablePrettyRefs(config, {
@@ -294,7 +294,7 @@ export function convertNoteRefToHAST(
         let useId = wikiLinkOpts?.useId;
         if (
           useId === undefined &&
-          MDUtilsV5.isV5Active(proc) &&
+          MDUtilsV5LOL.isV5Active(proc) &&
           dest === DendronASTDest.HTML
         ) {
           useId = true;
@@ -309,7 +309,7 @@ export function convertNoteRefToHAST(
 
         let isPublished = true;
         if (dest === DendronASTDest.HTML) {
-          if (!MDUtilsV5.isV5Active(proc)) {
+          if (!MDUtilsV5LOL.isV5Active(proc)) {
             suffix = ".html";
           }
           if (note.custom?.permalink === "/") {
@@ -318,8 +318,8 @@ export function convertNoteRefToHAST(
           }
           // check if we need to check publishign rules
           if (
-            MDUtilsV5.isV5Active(proc) &&
-            !MDUtilsV5.shouldApplyPublishingRules(proc)
+            MDUtilsV5LOL.isV5Active(proc) &&
+            !MDUtilsV5LOL.shouldApplyPublishingRules(proc)
           ) {
             isPublished = true;
           } else {
@@ -385,7 +385,7 @@ export function convertNoteRefToHAST(
     wsRoot,
     noteCacheForRenderDict,
   } = procData;
-  const shouldApplyPublishRules = MDUtilsV5.shouldApplyPublishingRules(proc);
+  const shouldApplyPublishRules = MDUtilsV5LOL.shouldApplyPublishingRules(proc);
   const { wikiLinkOpts } = compilerOpts;
 
   const prettyRefs = shouldRenderPretty({ proc });

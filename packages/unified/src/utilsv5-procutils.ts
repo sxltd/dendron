@@ -6,6 +6,7 @@ import {
   NotePropsMeta,
 } from "@sxltd/common-all";
 import { DendronASTDest } from "./types";
+import _ from "lodash";
 
 
 import { Processor } from "unified";
@@ -89,5 +90,9 @@ export class MDUtilsV5LOL {
       this.getProcData(proc).dest === DendronASTDest.HTML &&
       this.getProcOpts(proc).flavor === ProcFlavor.PUBLISHING
     );
+  }
+
+  static isV5Active(proc: Processor) {
+    return !_.isUndefined(MDUtilsV5LOL.getProcOpts(proc).mode);
   }
 }

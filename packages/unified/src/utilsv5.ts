@@ -40,7 +40,8 @@ import { backlinks } from "./remark/backlinks";
 import { BacklinkOpts, backlinksHover } from "./remark/backlinksHover";
 import { blockAnchors } from "./remark/blockAnchors";
 import { dendronHoverPreview } from "./remark/dendronPreview";
-import { dendronPub, DendronPubOpts } from "./remark/dendronPub";
+import { dendronPub } from "./remark/dendronPub";
+import type { DendronPubOpts } from "./remark/dendronPub";
 import { extendedImage } from "./remark/extendedImage";
 import { hashtags } from "./remark/hashtag";
 import { noteRefsV2 } from "./remark/noteRefsV2";
@@ -175,12 +176,7 @@ export class MDUtilsV5 {
     return !_.isUndefined(MDUtilsV5LOL.getProcOpts(proc).mode);
   }
 
-  static shouldApplyPublishingRules(proc: Processor): boolean {
-    return (
-      MDUtilsV5LOL.getProcData(proc).dest === DendronASTDest.HTML &&
-      MDUtilsV5LOL.getProcOpts(proc).flavor === ProcFlavor.PUBLISHING
-    );
-  }
+
 
   static getFM(opts: { note: NotePropsMeta }) {
     const { note } = opts;
@@ -289,7 +285,7 @@ export class MDUtilsV5 {
             insertTitle = false;
           } else {
             const shouldApplyPublishRules =
-              MDUtilsV5.shouldApplyPublishingRules(proc);
+              MDUtilsV5LOL.shouldApplyPublishingRules(proc);
             insertTitle = ConfigUtils.getEnableFMTitle(
               data.config,
               shouldApplyPublishRules
@@ -306,7 +302,7 @@ export class MDUtilsV5 {
           });
 
           const shouldApplyPublishRules =
-            MDUtilsV5.shouldApplyPublishingRules(proc);
+            MDUtilsV5LOL.shouldApplyPublishingRules(proc);
 
           if (ConfigUtils.getEnableKatex(config, shouldApplyPublishRules)) {
             proc = proc.use(math);
@@ -341,7 +337,7 @@ export class MDUtilsV5 {
         // add additional plugins
         const config = data.config as DendronConfig;
         const shouldApplyPublishRules =
-          MDUtilsV5.shouldApplyPublishingRules(proc);
+          MDUtilsV5LOL.shouldApplyPublishingRules(proc);
 
         if (ConfigUtils.getEnableKatex(config, shouldApplyPublishRules)) {
           proc = proc.use(math);
@@ -375,7 +371,7 @@ export class MDUtilsV5 {
 
     // apply plugins enabled by config
     const shouldApplyPublishRules =
-      MDUtilsV5.shouldApplyPublishingRules(pRehype);
+      MDUtilsV5LOL.shouldApplyPublishingRules(pRehype);
 
     const { insideNoteRef } = data;
     if (ConfigUtils.getEnableKatex(data.config, shouldApplyPublishRules)) {
