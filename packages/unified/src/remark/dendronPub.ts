@@ -27,15 +27,17 @@ import { SiteUtils } from "../SiteUtils";
 import {
   BlockAnchor,
   DendronASTDest,
-  DendronASTTypes,
   ExtendedImage,
   HashTag,
   NoteRefDataV4,
   RehypeLinkData,
   UserTag,
-  VaultMissingBehavior,
   WikiLinkNoteV4,
 } from "../types";
+import {
+  DendronASTTypes,
+  VaultMissingBehavior,
+} from "../enums";
 import {
   MDUtilsV5,
   ProcDataFullOptsV5,

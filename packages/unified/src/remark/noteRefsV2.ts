@@ -32,10 +32,10 @@ import { SiteUtils } from "../SiteUtils";
 import {
   DendronASTDest,
   DendronASTNode,
-  DendronASTTypes,
   NoteRefNoteRawV4,
   NoteRefNoteV4,
 } from "../types";
+import { DendronASTTypes } from "../enums";
 import { ParentWithIndex } from "../utils";
 import { getRefId, MDUtilsV5, ProcMode } from "../utilsv5";
 import { LinkUtils } from "./utils";

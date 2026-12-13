@@ -7,7 +7,8 @@ import { Element } from "hast";
 import { Eat } from "remark-parse";
 import Unified, { Plugin } from "unified";
 import { SiteUtils } from "../SiteUtils";
-import { DendronASTDest, DendronASTTypes, HashTag } from "../types";
+import { DendronASTDest, HashTag } from "../types";
+import { DendronASTTypes } from "../enums";
 import { MDUtilsV5 } from "../utilsv5";
 
 /** All sorts of punctuation marks and quotation marks from different languages. Please add any that may be missing.

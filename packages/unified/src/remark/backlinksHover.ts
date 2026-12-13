@@ -3,7 +3,7 @@ import Unified, { Transformer } from "unified";
 import { Node, Position } from "unist";
 import visit from "unist-util-visit";
 import { VFile } from "vfile";
-import { DendronASTTypes } from "../types";
+import { DendronASTTypes } from "../enums";
 import { RemarkUtils } from "./utils";
 
 /**

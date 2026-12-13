@@ -16,12 +16,14 @@ import _ from "lodash";
 import { Data, Node } from "unist";
 import visit from "unist-util-visit";
 import {
-  DendronASTTypes,
   HashTag,
   NoteRefNoteV4,
   UserTag,
   WikiLinkNoteV4,
 } from "../types";
+import {
+  DendronASTTypes
+} from "../enums";
 import { MDUtilsV5 } from "../utilsv5";
 
 /**

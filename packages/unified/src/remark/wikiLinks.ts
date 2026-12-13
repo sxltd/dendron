@@ -13,10 +13,10 @@ import { Eat } from "remark-parse";
 import Unified, { Plugin } from "unified";
 import {
   DendronASTDest,
-  DendronASTTypes,
   WikiLinkDataV4,
   WikiLinkNoteV4,
 } from "../types";
+import { DendronASTTypes } from "../enums";
 import { MDUtilsV5, ProcMode } from "../utilsv5";
 import { addError, getNoteOrError, LinkUtils } from "./utils";
 
