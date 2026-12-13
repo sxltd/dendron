@@ -6720,6 +6720,7 @@ __metadata:
   dependencies:
     "@swc/helpers": ^0.3.2
     "@types/fast-levenshtein": ^0.0.4
+    "@types/github-slugger": ^1.3.0
     "@types/js-yaml": ^4.0.9
     "@types/lodash": ^4.17.28
     "@types/luxon": ^3.7.6
@@ -6733,6 +6734,7 @@ __metadata:
     fast-levenshtein: ^3.0.0
     fuse.js: ^6.4.6
 <<<<<<< HEAD
+<<<<<<< HEAD
     github-slugger: ^1.3.0
     gray-matter: ^4.0.2
     http-status-codes: ^2.1.4
@@ -6741,6 +6743,9 @@ __metadata:
     lodash: ^4.17.15
 =======
     github-slugger: ^2.0.0
+=======
+    github-slugger: ^1.3.0
+>>>>>>> 4121c8a43 (lockfile)
     gray-matter: ^4.0.3
     http-status-codes: ^2.3.0
     js-yaml: ^5.6.0
@@ -7954,6 +7959,13 @@ __metadata:
   version: 7946.0.16
   resolution: "@types/geojson@npm:7946.0.16"
   checksum: d66e5e023f43b3e7121448117af1930af7d06410a32a585a8bc9c6bb5d97e0d656cd93d99e31fa432976c32e98d4b780f82bf1fd1acd20ccf952eb6b8e39edf2
+  languageName: node
+  linkType: hard
+
+"@types/github-slugger@npm:^1.3.0":
+  version: 1.3.0
+  resolution: "@types/github-slugger@npm:1.3.0"
+  checksum: 6561f26814d7c6bf619b1abfba07930ddc2f71e1e1d58a03c20852fd4086ec17f8ee98a44a8ac77ba917c0ff7052cd3fe74071fba59bd526dff8a3a980e2e528
   languageName: node
   linkType: hard
 
@@ -18342,13 +18354,6 @@ __metadata:
   version: 1.5.0
   resolution: "github-slugger@npm:1.5.0"
   checksum: c70988224578b3bdaa25df65973ffc8c24594a77a28550c3636e495e49d17aef5cdb04c04fa3f1744babef98c61eecc6a43299a13ea7f3cc33d680bf9053ffbe
-  languageName: node
-  linkType: hard
-
-"github-slugger@npm:^2.0.0":
-  version: 2.0.0
-  resolution: "github-slugger@npm:2.0.0"
-  checksum: 250375cde2058f21454872c2c79f72c4637340c30c51ff158ca4ec71cbc478f33d54477d787a662f9207aeb095a2060f155bc01f15329ba8a5fb6698e0fc81f8
   languageName: node
   linkType: hard
 
