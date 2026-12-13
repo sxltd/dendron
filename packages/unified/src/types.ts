@@ -1,16 +1,12 @@
 import {
-  DendronConfig,
   DNoteRefLink,
   DNoteRefLinkRaw,
-  DVault,
   NoteProps,
   DendronASTDest,
 } from "@sxltd/common-all";
 import { Heading, Image, Parent, Root } from "mdast";
 import { Processor } from "unified";
 import { DendronASTTypes } from "./enums"
-import { DendronPubOpts } from "./remark/dendronPub";
-import { WikiLinksOpts } from "./remark/wikiLinks";
 
 export { Node as UnistNode } from "unist";
 export { VFile } from "vfile";
@@ -34,19 +30,7 @@ export type DendronASTNode = Parent & {
   children?: Parent["children"] | DendronASTNode[];
 };
 
-export type DendronASTData = {
-  dest: DendronASTDest;
-  vault: DVault;
-  fname: string;
-  wikiLinkOpts?: WikiLinksOpts;
-  config: DendronConfig;
-  overrides?: Partial<DendronPubOpts>;
-  shouldApplyPublishRules?: boolean;
-  /**
-   * Inidicate that we are currently inside a note ref
-   */
-  insideNoteRef?: boolean;
-};
+
 
 // --- NODES
 
