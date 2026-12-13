@@ -40,7 +40,7 @@ import { ParentWithIndex } from "../utils";
 import { getRefId, MDUtilsV5 } from "../utilsv5";
 import { MDUtilsV5LOL, ProcMode} from "../utilsv5-procutils"
 import { LinkUtils } from "./utils";
-import { WikiLinksOpts } from "./wikiLinks";
+import { WikiLinksOpts } from "./types";
 
 const LINK_REGEX = /^!\[\[(.+?)\]\]/;
 

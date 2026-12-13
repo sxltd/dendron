@@ -5,7 +5,7 @@ import {
 } from "@sxltd/common-all";
 import { Processor } from "unified";
 import { DendronPubOpts } from "./remark/dendronPub";
-import { WikiLinksOpts } from "./remark/wikiLinks";
+import { WikiLinksOpts } from "./remark/types";
 
 export { Node as UnistNode } from "unist";
 export { VFile } from "vfile";

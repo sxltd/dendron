@@ -83,4 +83,11 @@ export class MDUtilsV5LOL {
     const _data = proc.data("dendronProcDatav5") as ProcDataFullV5;
     return _data || {};
   }
+
+  static shouldApplyPublishingRules(proc: Processor): boolean {
+    return (
+      this.getProcData(proc).dest === DendronASTDest.HTML &&
+      this.getProcOpts(proc).flavor === ProcFlavor.PUBLISHING
+    );
+  }
 }

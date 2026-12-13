@@ -16,7 +16,8 @@ export {
   visit,
   ParseLinkV2Resp,
 } from "./utils";
-export { wikiLinks, WikiLinksOpts, matchWikiLink } from "./wikiLinks";
+export { wikiLinks, matchWikiLink } from "./wikiLinks";
+export { WikiLinksOpts } from "./types"
 export {
   blockAnchors,
   BlockAnchorOpts,

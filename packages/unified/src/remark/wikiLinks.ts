@@ -16,8 +16,8 @@ import {
   WikiLinkDataV4,
   WikiLinkNoteV4,
 } from "../types";
+import { WikiLinksOpts } from "./types";
 import { DendronASTTypes } from "../enums";
-import { MDUtilsV5 } from "../utilsv5";
 import { MDUtilsV5LOL, ProcMode } from "../utilsv5-procutils";
 import { addError, getNoteOrError, LinkUtils } from "./utils";
 
@@ -44,22 +44,16 @@ export const matchWikiLink = (text: string) => {
   return false;
 };
 
-type PluginOpts = CompilerOpts;
 
-type CompilerOpts = {
-  convertObsidianLinks?: boolean;
-  useId?: boolean;
-  prefix?: string;
-  convertLinks?: boolean;
-};
+
 
 function normalizeSpaces(link: string) {
   return link.replace(/ /g, "%20");
 }
 
-const plugin: Plugin<[CompilerOpts?]> = function (
+const plugin: Plugin<[WikiLinksOpts?]> = function (
   this: Unified.Processor,
-  opts?: PluginOpts
+  opts?: WikiLinksOpts
 ) {
   attachParser(this);
   if (this.Compiler != null) {
@@ -67,7 +61,7 @@ const plugin: Plugin<[CompilerOpts?]> = function (
   }
 };
 
-function attachCompiler(proc: Unified.Processor, opts?: CompilerOpts) {
+function attachCompiler(proc: Unified.Processor, opts?: WikiLinksOpts) {
   const copts = _.defaults(opts || {}, {
     convertObsidianLinks: false,
     useId: false,
@@ -97,7 +91,7 @@ function attachCompiler(proc: Unified.Processor, opts?: CompilerOpts) {
       let alias = data.alias;
 
       const shouldApplyPublishingRules =
-        MDUtilsV5.shouldApplyPublishingRules(proc);
+        MDUtilsV5LOL.shouldApplyPublishingRules(proc);
       const enableNoteTitleForLink = ConfigUtils.getEnableNoteTitleForLink(
         config,
         shouldApplyPublishingRules
@@ -252,4 +246,3 @@ function attachParser(proc: Unified.Processor) {
 }
 
 export { plugin as wikiLinks };
-export { PluginOpts as WikiLinksOpts };
