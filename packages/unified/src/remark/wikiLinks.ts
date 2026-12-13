@@ -17,7 +17,8 @@ import {
   WikiLinkNoteV4,
 } from "../types";
 import { DendronASTTypes } from "../enums";
-import { MDUtilsV5, ProcMode } from "../utilsv5";
+import { MDUtilsV5 } from "../utilsv5";
+import { MDUtilsV5LOL, ProcMode } from "../utilsv5-procutils";
 import { addError, getNoteOrError, LinkUtils } from "./utils";
 
 export const LINK_REGEX = /^\[\[([^\]\n]+)\]\]/;
@@ -75,7 +76,7 @@ function attachCompiler(proc: Unified.Processor, opts?: CompilerOpts) {
   const visitors = Compiler.prototype.visitors;
   if (visitors) {
     visitors.wikiLink = function (node: WikiLinkNoteV4) {
-      const pOpts = MDUtilsV5.getProcOpts(proc);
+      const pOpts = MDUtilsV5LOL.getProcOpts(proc);
       const data = node.data;
       let value = node.value;
       const { anchorHeader } = data;
@@ -91,7 +92,7 @@ function attachCompiler(proc: Unified.Processor, opts?: CompilerOpts) {
       }
 
       const { dest, noteCacheForRenderDict, vaults, config } =
-        MDUtilsV5.getProcData(proc);
+        MDUtilsV5LOL.getProcData(proc);
 
       let alias = data.alias;
 
@@ -146,7 +147,7 @@ function attachCompiler(proc: Unified.Processor, opts?: CompilerOpts) {
 
       if (copts.useId && dest === DendronASTDest.HTML) {
         let notes;
-        const { noteCacheForRenderDict } = MDUtilsV5.getProcData(proc);
+        const { noteCacheForRenderDict } = MDUtilsV5LOL.getProcData(proc);
         // TODO: Consolidate logic.
         if (noteCacheForRenderDict) {
           // TODO: Add vault filter
@@ -192,7 +193,7 @@ function attachParser(proc: Unified.Processor) {
   }
 
   function parseLink(linkMatch: string) {
-    const pOpts = MDUtilsV5.getProcOpts(proc);
+    const pOpts = MDUtilsV5LOL.getProcOpts(proc);
     linkMatch = NoteUtils.normalizeFname(linkMatch);
     const out = LinkUtils.parseLinkV2({
       linkString: linkMatch,
@@ -205,7 +206,7 @@ function attachParser(proc: Unified.Processor) {
       return out;
     }
 
-    const procData = MDUtilsV5.getProcData(proc);
+    const procData = MDUtilsV5LOL.getProcData(proc);
     const { fname } = procData;
 
     if (!out.value) {

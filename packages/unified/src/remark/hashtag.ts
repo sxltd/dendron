@@ -9,7 +9,8 @@ import Unified, { Plugin } from "unified";
 import { SiteUtils } from "../SiteUtils";
 import { DendronASTDest, HashTag } from "../types";
 import { DendronASTTypes } from "../enums";
-import { MDUtilsV5 } from "../utilsv5";
+//import { MDUtilsV5 } from "../utilsv5";
+import { MDUtilsV5LOL } from "../utilsv5-procutils";
 
 /** All sorts of punctuation marks and quotation marks from different languages. Please add any that may be missing.
  *
@@ -119,7 +120,7 @@ function attachParser(proc: Unified.Processor) {
 
   function inlineTokenizer(eat: Eat, value: string) {
     const { enableHashTags } = ConfigUtils.getWorkspace(
-      MDUtilsV5.getProcData(proc).config
+      MDUtilsV5LOL.getProcData(proc).config
     );
     if (enableHashTags === false) return;
     const match = HASHTAG_REGEX.exec(value);
@@ -148,7 +149,7 @@ function attachCompiler(proc: Unified.Processor, _opts?: PluginOpts) {
 
   if (visitors) {
     visitors.hashtag = (node: HashTag): string | Element => {
-      const { dest, config } = MDUtilsV5.getProcData(proc);
+      const { dest, config } = MDUtilsV5LOL.getProcData(proc);
       const prefix = SiteUtils.getSitePrefixForNote(config);
       switch (dest) {
         case DendronASTDest.MD_DENDRON:

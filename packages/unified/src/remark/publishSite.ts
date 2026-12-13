@@ -6,7 +6,8 @@ import { VFile } from "vfile";
 import { DendronASTDest, WikiLinkNoteV4 } from "../types";
 import { DendronASTTypes } from "../enums";
 import { PublishUtils } from "../utils";
-import { MDUtilsV5 } from "../utilsv5";
+//import { MDUtilsV5 } from "../utilsv5";
+import { MDUtilsV5LOL } from "../utilsv5-procutils";
 
 type PluginOpts = {
   noteIndex: NoteProps;
@@ -18,7 +19,7 @@ type PluginOpts = {
  */
 function plugin(this: Unified.Processor, opts: PluginOpts): Transformer {
   const proc = this;
-  const { dest, config } = MDUtilsV5.getProcData(proc);
+  const { dest, config } = MDUtilsV5LOL.getProcData(proc);
   function transformer(tree: Node, _file: VFile) {
     if (dest !== DendronASTDest.HTML) {
       return;

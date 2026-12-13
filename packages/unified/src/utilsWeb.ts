@@ -35,7 +35,8 @@ import { hashtags } from "./remark/hashtag";
 import { userTags } from "./remark/userTags";
 import { wikiLinks } from "./remark/wikiLinks";
 import { DendronASTDest } from "./types";
-import { MDUtilsV5, ProcDataFullOptsV5, ProcMode, ProcOptsV5 } from "./utilsv5";
+import { MDUtilsV5, ProcDataFullOptsV5 } from "./utilsv5";
+import { ProcMode, ProcOptsV5} from "./utilsv5-procutils"
 import { Processor } from "unified";
 
 /**

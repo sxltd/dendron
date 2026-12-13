@@ -82,7 +82,8 @@ import {
   WikiLinkProps,
 } from "../types";
 import { DendronASTTypes } from "../enums";
-import { MDUtilsV5, ProcFlavor, ProcMode } from "../utilsv5";
+import { MDUtilsV5, ProcFlavor } from "../utilsv5";
+import { ProcMode } from "../utilsv5-procutils";
 import { getFrontmatterTags, parseFrontmatter } from "../yaml";
 
 const toString = require("mdast-util-to-string");

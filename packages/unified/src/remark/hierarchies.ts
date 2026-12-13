@@ -16,6 +16,7 @@ import { DendronASTDest, WikiLinkNoteV4 } from "../types";
 import { DendronASTTypes } from "../enums";
 import { MDUtilsV5 } from "../utilsv5";
 import { frontmatterTag2WikiLinkNoteV4, RemarkUtils } from "./utils";
+import { MDUtilsV5LOL } from "../utilsv5-procutils";
 
 type PluginOpts = {
   hierarchyDisplayTitle?: string;
@@ -65,7 +66,7 @@ function footnoteDef2html(definition: FootnoteDefinition) {
 // eslint-disable-next-line func-names
 const plugin: Plugin = function (this: Unified.Processor, _opts?: PluginOpts) {
   const proc = this;
-  const { config } = MDUtilsV5.getProcData(this);
+  const { config } = MDUtilsV5LOL.getProcData(this);
   let hierarchyDisplayTitle =
     config?.publishing.hierarchyDisplayTitle || "Children";
   let hierarchyDisplay = config?.publishing.enableHierarchyDisplay;
@@ -83,7 +84,7 @@ const plugin: Plugin = function (this: Unified.Processor, _opts?: PluginOpts) {
 
   function transformer(tree: Node): void {
     const root = tree as Root;
-    const { fname, dest, config, insideNoteRef } = MDUtilsV5.getProcData(proc);
+    const { fname, dest, config, insideNoteRef } = MDUtilsV5LOL.getProcData(proc);
     let addedBreak = false;
 
     if (dest !== DendronASTDest.HTML) {
@@ -140,13 +141,13 @@ const plugin: Plugin = function (this: Unified.Processor, _opts?: PluginOpts) {
       return;
     }
     const { noteToRender, noteCacheForRenderDict } =
-      MDUtilsV5.getProcData(proc);
+      MDUtilsV5LOL.getProcData(proc);
 
     const note = noteToRender;
 
     // check if v5 is active
     if (MDUtilsV5.isV5Active(proc)) {
-      const resp = MDUtilsV5.getProcData(proc);
+      const resp = MDUtilsV5LOL.getProcData(proc);
       hierarchyDisplay = ConfigUtils.getEnableChildLinks(resp.config, { note });
     }
 

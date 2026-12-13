@@ -7,7 +7,8 @@ import { DendronASTTypes } from "../enums";
 import { Element } from "hast";
 import { html } from "mdast-builder";
 import YAML from "js-yaml";
-import { MDUtilsV5 } from "../utilsv5";
+//import { MDUtilsV5 } from "../utilsv5";
+import { MDUtilsV5LOL } from "../utilsv5-procutils";
 
 export const EXTENDED_IMAGE_REGEX =
   /^!\[(?<alt>[^[\]]*)\]\((?<url>.*)\)(?<props>{[^{}]*})/;
@@ -79,7 +80,7 @@ function attachCompiler(proc: Unified.Processor, _opts?: PluginOpts) {
 
   if (visitors) {
     visitors.extendedImage = function (node: ExtendedImage): string | Element {
-      const { dest } = MDUtilsV5.getProcData(proc);
+      const { dest } = MDUtilsV5LOL.getProcData(proc);
       const alt = node.alt ? node.alt : "";
       switch (dest) {
         case DendronASTDest.MD_DENDRON:

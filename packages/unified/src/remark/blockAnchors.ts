@@ -5,7 +5,8 @@ import Unified, { Plugin } from "unified";
 import { BlockAnchor, DendronASTDest } from "../types";
 import { Element } from "hast";
 import { html } from "mdast-builder";
-import { MDUtilsV5 } from "..";
+//import { MDUtilsV5 } from "..";
+import { MDUtilsV5LOL } from "../utilsv5-procutils";
 
 // Letters, digits, dashes, and underscores.
 // The underscores are an extension over Obsidian.
@@ -77,7 +78,7 @@ function attachCompiler(proc: Unified.Processor, _opts?: PluginOpts) {
 
   if (visitors) {
     visitors.blockAnchor = function (node: BlockAnchor): string | Element {
-      const { dest } = MDUtilsV5.getProcData(proc);
+      const { dest } = MDUtilsV5LOL.getProcData(proc);
       const fullId = node.id;
       switch (dest) {
         case DendronASTDest.MD_DENDRON:

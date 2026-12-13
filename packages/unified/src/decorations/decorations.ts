@@ -27,7 +27,8 @@ import { Decoration, DecoratorIn, DecoratorOut } from "./utils";
 import { decorateWikilink } from "./wikilinks";
 import { decorateFrontmatter } from "./frontmatter";
 import { decorateBlockAnchor } from "./blockAnchors";
-import { MDUtilsV5, ProcMode } from "../utilsv5";
+import { MDUtilsV5 } from "../utilsv5";
+import { ProcMode } from "../utilsv5-procutils";
 import { FrontmatterContent } from "mdast";
 import {
   checkAndWarnBadFrontmatter,

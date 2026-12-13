@@ -8,8 +8,9 @@ import { VFile } from "vfile";
 import { AnchorUtils, RemarkUtils } from ".";
 import { HashTag, UserTag, WikiLinkNoteV4 } from "../types";
 import { DendronASTTypes } from "../enums";
-import { MDUtilsV5 } from "../utilsv5";
+//import { MDUtilsV5 } from "../utilsv5";
 import { URI, Utils } from "vscode-uri";
+import { MDUtilsV5LOL } from "../utilsv5-procutils";
 
 type PluginOpts = {};
 
@@ -26,7 +27,7 @@ export function makeImageUrlFullPath({
     return;
   }
   // assume that the path is relative to vault
-  const { wsRoot, vault } = MDUtilsV5.getProcData(proc);
+  const { wsRoot, vault } = MDUtilsV5LOL.getProcData(proc);
   const uri = Utils.joinPath(
     vault2Path({ wsRoot: URI.file(wsRoot), vault }),
     decodeURI(node.url)
@@ -44,7 +45,7 @@ function modifyWikilinkValueToCommandUri({
   proc: Unified.Processor;
   node: WikiLinkNoteV4;
 }) {
-  const { vault } = MDUtilsV5.getProcData(proc);
+  const { vault } = MDUtilsV5LOL.getProcData(proc);
 
   const anchor = node.data.anchorHeader
     ? AnchorUtils.string2anchor(node.data.anchorHeader)
@@ -71,7 +72,7 @@ function modifyTagValueToCommandUri({
   proc: Unified.Processor;
   node: UserTag | HashTag;
 }) {
-  const { vault } = MDUtilsV5.getProcData(proc);
+  const { vault } = MDUtilsV5LOL.getProcData(proc);
 
   const goToNoteCommandOpts = {
     qs: node.fname,

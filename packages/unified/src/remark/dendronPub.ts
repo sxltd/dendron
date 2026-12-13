@@ -41,9 +41,8 @@ import {
 import {
   MDUtilsV5,
   ProcDataFullOptsV5,
-  ProcMode,
-  ProcOptsV5,
 } from "../utilsv5";
+import { MDUtilsV5LOL, ProcMode, ProcOptsV5 } from "../utilsv5-procutils";
 import { blockAnchor2html } from "./blockAnchors";
 import { extendedImage2html } from "./extendedImage";
 import { convertNoteRefToHAST, NoteRefsOptsV2 } from "./noteRefsV2";
@@ -157,7 +156,7 @@ class NodeUrlHandler {
     { proc, cOpts }: DendronUnifiedHandlerHandleOpts<PluginOpts>
   ): { node: Image | Link; nextAction?: DendronUnifiedHandlerNextAction } {
     if (!isWebUri(node.url) && !NodeUrlHandler.isSamePageHeaderUrl(node.url)) {
-      const { config } = MDUtilsV5.getProcData(proc);
+      const { config } = MDUtilsV5LOL.getProcData(proc);
       //handle assetPrefix
       const publishingConfig = ConfigUtils.getPublishing(config);
       const assetsPrefix = MDUtilsV5.isV5Active(proc)
@@ -172,8 +171,8 @@ class NodeUrlHandler {
 }
 
 function shouldInsertTitle({ proc }: { proc: Processor }) {
-  const data = MDUtilsV5.getProcData(proc);
-  const opts = MDUtilsV5.getProcOpts(proc);
+  const data = MDUtilsV5LOL.getProcData(proc);
+  const opts = MDUtilsV5LOL.getProcOpts(proc);
   const isNoteRef = !_.isNumber(data.noteRefLvl) && data.noteRefLvl > 0;
   let insertTitle;
   if (
@@ -192,10 +191,10 @@ function shouldInsertTitle({ proc }: { proc: Processor }) {
 
 function plugin(this: Unified.Processor, opts?: PluginOpts): Transformer {
   const proc = this;
-  const { vault, vaults, wsRoot } = MDUtilsV5.getProcData(proc);
-  const pOpts = MDUtilsV5.getProcOpts(proc);
+  const { vault, vaults, wsRoot } = MDUtilsV5LOL.getProcData(proc);
+  const pOpts = MDUtilsV5LOL.getProcOpts(proc);
   const { mode } = pOpts;
-  const pData = MDUtilsV5.getProcData(proc);
+  const pData = MDUtilsV5LOL.getProcData(proc);
   const {
     dest,
     fname,
@@ -282,7 +281,7 @@ function plugin(this: Unified.Processor, opts?: PluginOpts): Transformer {
         let isPublished = true;
         const data = _node.data;
         // eslint-disable-next-line prefer-const
-        let { vault } = MDUtilsV5.getProcData(proc);
+        let { vault } = MDUtilsV5LOL.getProcData(proc);
         vault = getVault({
           vault,
           vaults,
@@ -463,7 +462,7 @@ function plugin(this: Unified.Processor, opts?: PluginOpts): Transformer {
         const copts: NoteRefsOptsV2 = {
           wikiLinkOpts: opts?.wikiLinkOpts,
         };
-        const procOpts = MDUtilsV5.getProcOpts(proc);
+        const procOpts = MDUtilsV5LOL.getProcOpts(proc);
         const { data: noteRefHAST } = convertNoteRefToHAST({
           link: ndata.link,
           proc,

@@ -37,7 +37,8 @@ import {
 } from "../types";
 import { DendronASTTypes } from "../enums";
 import { ParentWithIndex } from "../utils";
-import { getRefId, MDUtilsV5, ProcMode } from "../utilsv5";
+import { getRefId, MDUtilsV5 } from "../utilsv5";
+import { MDUtilsV5LOL, ProcMode} from "../utilsv5-procutils"
 import { LinkUtils } from "./utils";
 import { WikiLinksOpts } from "./wikiLinks";
 
@@ -128,7 +129,7 @@ export function isEndBlockAnchorId(anchorId: string) {
 }
 
 function shouldRenderPretty({ proc }: { proc: Processor }): boolean {
-  const procData = MDUtilsV5.getProcData(proc);
+  const procData = MDUtilsV5LOL.getProcData(proc);
   const { config, dest, noteToRender } = procData;
 
   // pretty refs not valid for regular markdown
@@ -158,7 +159,7 @@ function shouldRenderPretty({ proc }: { proc: Processor }): boolean {
 }
 
 const plugin: Plugin = function (this: Unified.Processor, opts?: PluginOpts) {
-  const procOptsV5 = MDUtilsV5.getProcOpts(this);
+  const procOptsV5 = MDUtilsV5LOL.getProcOpts(this);
 
   attachParser(this);
   if (this.Compiler != null && !procOptsV5.parseOnly) {
@@ -172,7 +173,7 @@ function attachParser(proc: Unified.Processor) {
   }
 
   function inlineTokenizerV5(eat: Eat, value: string) {
-    const procOpts = MDUtilsV5.getProcOpts(proc);
+    const procOpts = MDUtilsV5LOL.getProcOpts(proc);
     const match = LINK_REGEX.exec(value);
     if (match) {
       const linkMatch = match[1].trim();
@@ -191,7 +192,7 @@ function attachParser(proc: Unified.Processor) {
         const link = LinkUtils.parseNoteRef(linkMatch);
         // If the link is same file [[#header]], it's implicitly to the same file it's located in
         if (link.from?.fname === "") {
-          link.from.fname = MDUtilsV5.getProcData(proc).fname;
+          link.from.fname = MDUtilsV5LOL.getProcData(proc).fname;
         }
         const { value } = LinkUtils.parseLink(linkMatch);
         const refNote: NoteRefNoteV4 = {
@@ -220,7 +221,7 @@ function attachParser(proc: Unified.Processor) {
 function attachCompiler(proc: Unified.Processor, _opts?: CompilerOpts) {
   const Compiler = proc.Compiler;
   const visitors = Compiler.prototype.visitors;
-  const { dest } = MDUtilsV5.getProcData(proc);
+  const { dest } = MDUtilsV5LOL.getProcData(proc);
 
   if (visitors) {
     visitors.refLinkV2 = (node: NoteRefNoteV4) => {
@@ -246,7 +247,7 @@ export function convertNoteRefToHAST(
 ): { error: DendronError | undefined; data: Parent[] | undefined } {
   const errors: IDendronError[] = [];
   const { link, proc, compilerOpts, procOpts } = opts;
-  const procData = MDUtilsV5.getProcData(proc);
+  const procData = MDUtilsV5LOL.getProcData(proc);
   const { noteRefLvl: refLvl } = procData;
   /**
    * Takes a note ref and processes it into HAST
@@ -343,7 +344,7 @@ export function convertNoteRefToHAST(
         // publishing
 
         if (
-          MDUtilsV5.getProcOpts(proc).flavor === ProcFlavor.PUBLISHING &&
+          MDUtilsV5LOL.getProcOpts(proc).flavor === ProcFlavor.PUBLISHING &&
           !procData.insideNoteRef &&
           config.dev?.enableExperimentalIFrameNoteRef === true
         ) {
@@ -744,7 +745,7 @@ function convertNoteRefToMDAST(
 ): Required<RespV2<Parent>> {
   const { proc, refLvl, link, note } = opts;
   let noteRefProc: Processor;
-  const { config, noteCacheForRenderDict } = MDUtilsV5.getProcData(proc);
+  const { config, noteCacheForRenderDict } = MDUtilsV5LOL.getProcData(proc);
 
   // Create a new proc to parse the reference; set the fname accordingly.
   // NOTE: a new proc is created here instead of using the proc() copy
@@ -752,14 +753,14 @@ function convertNoteRefToMDAST(
   // engine state in proc.data
   noteRefProc = MDUtilsV5.procRemarkFull(
     {
-      ...MDUtilsV5.getProcData(proc),
+      ...MDUtilsV5LOL.getProcData(proc),
       insideNoteRef: true,
       fname: note.fname,
       vault: note.vault,
       noteCacheForRenderDict,
       config,
     },
-    MDUtilsV5.getProcOpts(proc)
+    MDUtilsV5LOL.getProcOpts(proc)
   );
 
   noteRefProc = noteRefProc.data("fm", MDUtilsV5.getFM({ note }));

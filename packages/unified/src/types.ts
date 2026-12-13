@@ -37,7 +37,7 @@ export type DendronASTNode = Parent & {
 export type WikiLinkNoteV4 = Omit<DendronASTNode, "children"> & {
   type: DendronASTTypes.WIKI_LINK;
   value: string;
-  data: WikiLinkDataV4;
+data: WikiLinkDataV4;
 };
 
 export type WikiLinkDataV4 = {
