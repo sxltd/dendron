@@ -26,9 +26,13 @@ jobs:
           echo "workspaces=$ws" >> "$GITHUB_OUTPUT"
 
   lint:
-    name: lint
+    name: lint (${{ matrix.workspace }})
     needs: discover
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false          # don't cancel siblings when one fails
+      matrix:
+        workspace: ${{ fromJSON(needs.discover.outputs.workspaces) }}
     steps:
       - name: check out repository
         uses: actions/checkout@v4
