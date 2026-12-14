@@ -6782,6 +6782,7 @@ __metadata:
     nanoid: ^3.1.23
     neverthrow: ^5.0.0
     normalize-path: ^3.0.0
+    oxlint: ^1.97.0
     qs: ^6.10.1
     semver: ^7.3.2
     spark-md5: ^3.0.2
@@ -6857,6 +6858,7 @@ __metadata:
     js-yaml: ^4.1.0
     lodash: ^4.17.15
     madge: ^5.0.1
+    oxlint: ^1.97.0
     pino: ^6.3.2
     simple-git: ^3.3.0
     textextensions: ^5.15.0
@@ -6905,6 +6907,7 @@ __metadata:
     lodash: ^4.17.19
     madge: ^5.0.1
     ora: 5.4.1
+    oxlint: ^1.97.0
     prompts: ^2.4.2
     ts-json-schema-generator: ^0.95.0
     typescript: ^5.9.3
@@ -7019,6 +7022,7 @@ __metadata:
     lodash: ^4.17.21
     madge: ^5.0.1
     micromatch: ^4.0.4
+    oxlint: ^1.97.0
     react: ^17.0.2
     react-dom: ^17.0.2
     typescript: ^5.9.3
@@ -7051,6 +7055,7 @@ __metadata:
     luxon: ^1.25.0
     madge: ^5.0.1
     mdast: ^3.0.0
+    oxlint: ^1.97.0
     prisma: ^4.1.1
     semver: ^7.3.4
     typescript: ^5.9.3
@@ -7113,6 +7118,7 @@ __metadata:
     next: ^12.3.0
     next-seo: ^4.27.0
     next-sitemap: 1.8.11
+    oxlint: ^1.97.0
     react: ^17.0.2
     react-css-theme-switcher: ^0.3.0
     react-dom: ^17.0.2
@@ -7189,6 +7195,7 @@ __metadata:
     open-graph-scraper: 4.7.1
     os-browserify: ^0.3.0
     ovsx: ^0.5.1
+    oxlint: ^1.97.0
     path-browserify: 1.0.1
     query-string: 7.0.1
     querystring-es3: ^0.2.1
@@ -7251,6 +7258,7 @@ __metadata:
     limiter: ^2.1.0
     lodash: ^4.17.20
     madge: ^5.0.1
+    oxlint: ^1.97.0
     through2: ^4.0.2
     typescript: ^5.9.3
     vscode-uri: ^2.1.2

@@ -60,7 +60,6 @@
     "lint:circular": "yarn workspaces foreach --parallel --verbose run lint:circular --no-spinner",
     "lint:circular2": "yarn workspaces foreach --parallel --verbose run lint:circular2 --no-spinner",
     "lint:correctness": "yarn workspaces foreach --parallel --verbose run lint:correctness --no-spinner",
-
     "dendron": "node -r ./jest.setup.js packages/dendron-cli/lib/bin/dendron-cli.js"
   },
   "dependencies": {

@@ -28,7 +28,9 @@
     "build": "tsc -p tsconfig.build.json ",
     "watch": "yarn build --watch",
     "pack": "yarn pack --out %s-%v.tgz",
-    "lint:circular": "yarn madge --circular src/"
+    "lint:circular": "yarn madge --circular src/",
+    "lint:circular2": "yarn oxlint --config ../../.oxlintrc.cycles.json src",
+    "lint:correctness": "yarn oxlint --config ../../.oxlintrc.correctness.json src"
   },
   "dependencies": {
     "@sxltd/common-all": "workspace:*",
@@ -60,6 +62,7 @@
     "@types/pino": "^6.3.0",
     "@types/tmp": "^0.2.0",
     "madge": "^5.0.1",
+    "oxlint": "^1.97.0",
     "typescript": "^5.9.3"
   },
   "publishConfig": {
