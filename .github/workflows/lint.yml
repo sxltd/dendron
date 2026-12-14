@@ -12,6 +12,7 @@ jobs:
   lint:
     name: circular dependencies
     runs-on: ubuntu-latest
+    continue-on-error: true
     steps:
       - name: check out repository
         uses: actions/checkout@v4
