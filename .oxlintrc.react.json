@@ -5,6 +5,8 @@
   },
   "rules": {
     "import/no-cycle": "off",
-    "eslint/no-unused-vars": "off"
+    "eslint/no-unused-vars": "off",
+    "eslint/no-unassigned-vars": "off",
+    "eslint/no-unused-expressions": "off"
   }
 }
