@@ -25,7 +25,8 @@
     "prebuild": "yarn clean && yarn format && yarn lint && echo Using TypeScript && tsc --version",
     "build": "tsc -p tsconfig.build.json",
     "coverage": "jest --coverage",
-    "watch": "yarn build --watch"
+    "watch": "yarn build --watch",
+    "lint:react": "yarn workspaces foreach --parallel --verbose run lint:react"
   },
   "devDependencies": {
     "@types/fs-extra": "^9.0.1",
