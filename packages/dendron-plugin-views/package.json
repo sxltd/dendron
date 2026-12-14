@@ -53,8 +53,8 @@
     "test-local": "node scripts/test.js",
     "clean": "rm -rf build public/static public/index.html",
     "lint:react": "yarn oxlint --config ../../.oxlintrc.react.json src",
-    "lint:jest": "yarn oxlint --config ../../.oxlintrc.jest.json src"
-
+    "lint:jest": "yarn oxlint --config ../../.oxlintrc.jest.json src",
+    "lint:correctness": "yarn oxlint --config ../../.oxlintrc.correctness.json src"
   },
   "browserslist": {
     "production": [
