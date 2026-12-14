@@ -35,7 +35,6 @@
   "scripts": {
     "setup": "yarn && yarn bootstrap:build",
     "gen:data": "yarn dendron dev generate_json_schema_from_config",
-    "bootstrap:build": "node bootstrap/scripts/buildAll.js",
     "bootstrap:build:fast": "yarn bootstrap:build:common-all && yarn bootstrap:build:common-server && yarn bootstrap:build:common-test-utils && yarn bootstrap:build:engine-server &&  yarn bootstrap:build:api-server && yarn bootstrap:build:engine-test-utils && yarn bootstrap:build:dendron-cli && yarn bootstrap:build:plugin-core",
     "bootstrap:build:nextjs-template": "yarn bootstrap:build: @sxltd/nextjs-template",
     "bootstrap:init": "yarn bootstrap:bootstrap && yarn bootstrap:build",
