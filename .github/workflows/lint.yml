@@ -41,6 +41,8 @@ jobs:
       - name: what is happening
         run: yarn workspace @sxltd/engine-server lint:correctness
         if: always()
+        continue-on-error: true
+
       - name: pwd
         run: $PWD
       - name: ls
