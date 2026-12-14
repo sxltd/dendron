@@ -25,7 +25,7 @@
     "lint:circular": "yarn madge --circular ./",
     "lint:circular2": "yarn oxlint --config ../../.oxlintrc.cycles.json ./",
     "lint:correctness": "yarn oxlint --config ../../.oxlintrc.correctness.json ./",
-    "lint:react": "yarn workspaces foreach --parallel --verbose run lint:react"
+    "lint:react": "yarn oxlint --config ../../.oxlintrc.react.json ./"
   },
   "dependencies": {
     "@giscus/react": "^2.2.0",

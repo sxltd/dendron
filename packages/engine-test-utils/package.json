@@ -26,7 +26,7 @@
     "build": "tsc -p tsconfig.build.json",
     "coverage": "jest --coverage",
     "watch": "yarn build --watch",
-    "lint:react": "yarn workspaces foreach --parallel --verbose run lint:react"
+    "lint:react": "yarn oxlint --config ../../.oxlintrc.react.json src"
   },
   "devDependencies": {
     "@types/fs-extra": "^9.0.1",

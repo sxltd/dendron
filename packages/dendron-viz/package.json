@@ -32,7 +32,7 @@
     "lint:circular": "yarn madge --circular src/",
     "lint:circular2": "yarn oxlint --config ../../.oxlintrc.cycles.json src",
     "lint:correctness": "yarn oxlint --config ../../.oxlintrc.correctness.json src",
-    "lint:react": "yarn workspaces foreach --parallel --verbose run lint:react"
+    "lint:react": "yarn oxlint --config ../../.oxlintrc.react.json src"
   },
   "dependencies": {
     "@sxltd/common-all": "workspace:*",
