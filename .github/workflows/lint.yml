@@ -38,3 +38,10 @@ jobs:
         run: yarn lint:nextjs
         if: always()
         continue-on-error: true
+      - name: what is happening
+        run: yarn workspace @sxltd/engine-server lint:correctness
+        if: always()
+      - name: pwd
+        run: $PWD
+      - name: ls
+        run: ls -a
