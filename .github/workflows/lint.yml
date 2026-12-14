@@ -23,10 +23,11 @@ jobs:
         shell: bash
       - name: check circular dependencies (madge)
         run: yarn lint:circular
-        continue-on-error: true
       - name: check circular dependencies (oxlint)
         run: yarn lint:circular2
+        if: always()
         continue-on-error: true
       - name: check correctness
         run: yarn lint:correctness
+        if: always()
         continue-on-error: true
