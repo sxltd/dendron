@@ -1,0 +1,9 @@
+{
+  "plugins": ["react"],
+  "categories": {
+    "correctness": "error"
+  },
+  "rules": {
+    "import/no-cycle": "off"
+  }
+}

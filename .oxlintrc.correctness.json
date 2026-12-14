@@ -4,5 +4,9 @@
   },
   "rules": {
     "import/no-cycle": "off"
-  }
+  },
+  "ignorePatterns": [
+    "src/drivers/adm-zip.js"
+  ]
+
 }

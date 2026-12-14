@@ -30,3 +30,7 @@ jobs:
         run: yarn lint:correctness
         if: always()
         continue-on-error: true
+      - name: check react
+        run: yarn lint:react
+        if: always()
+        continue-on-error: true
