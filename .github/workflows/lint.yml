@@ -10,7 +10,6 @@ on:
 
 jobs:
   lint:
-    name: circular dependencies
     runs-on: ubuntu-latest
     steps:
       - name: check out repository

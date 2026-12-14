@@ -4,6 +4,6 @@
     "correctness": "off"
   },
   "rules": {
-    "import/no-cycle": "off"
+    "import/no-cycle": "error"
   }
 }
