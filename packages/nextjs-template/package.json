@@ -27,7 +27,6 @@
     "lint:correctness": "yarn oxlint --config ../../.oxlintrc.correctness.json ./",
     "lint:react": "yarn oxlint --config ../../.oxlintrc.react.json ./",
     "lint:nextjs": "yarn oxlint --config ../../.oxlintrc.nextjs.json ./"
-
   },
   "dependencies": {
     "@giscus/react": "^2.2.0",
