@@ -45,5 +45,9 @@ jobs:
 
       - name: pwd
         run: $PWD
+        continue-on-error: true
+
       - name: ls
         run: ls -a
+        continue-on-error: true
+
