@@ -1,4 +1,5 @@
 {
+  "plugins": ["promise", "node"],
   "categories": {
     "correctness": "error"
   },

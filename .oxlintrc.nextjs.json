@@ -1,0 +1,10 @@
+{
+  "plugins": ["nextjs"],
+  "categories": {
+    "correctness": "error"
+  },
+  "rules": {
+    "import/no-cycle": "off",
+    "eslint/no-unused-vars": "off"
+  }
+}

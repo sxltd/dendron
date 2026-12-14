@@ -34,3 +34,7 @@ jobs:
         run: yarn lint:react
         if: always()
         continue-on-error: true
+      - name: check nextjs
+        run: yarn lint:nextjs
+        if: always()
+        continue-on-error: true
