@@ -23,10 +23,10 @@
     "test": "NODE_ENV=test playwright test",
     "test:skipbuild": "SKIP_BUILD=1 yarn test",
     "lint:circular": "yarn madge --circular ./",
-    "lint:circular2": "yarn oxlint --config ../../.oxlintrc.cycles.json ./",
-    "lint:correctness": "yarn oxlint --config ../../.oxlintrc.correctness.json ./",
-    "lint:react": "yarn oxlint --config ../../.oxlintrc.react.json ./",
-    "lint:nextjs": "yarn oxlint --config ../../.oxlintrc.nextjs.json ./"
+    "lint:circular2": "yarn oxlint --config ../../.oxlintrc/cycles.json ./",
+    "lint:correctness": "yarn oxlint --config ../../.oxlintrc/correctness.json ./",
+    "lint:react": "yarn oxlint --config ../../.oxlintrc/react.json ./",
+    "lint:nextjs": "yarn oxlint --config ../../.oxlintrc/nextjs.json ./"
   },
   "dependencies": {
     "@giscus/react": "^2.2.0",

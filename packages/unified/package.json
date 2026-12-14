@@ -28,8 +28,8 @@
     "watch": "yarn build --watch",
     "pack": "yarn pack --out %s-%v.tgz",
     "lint:circular": "yarn madge --circular src/",
-    "lint:circular2": "yarn oxlint --config ../../.oxlintrc.cycles.json src",
-    "lint:correctness": "yarn oxlint --config ../../.oxlintrc.correctness.json src"
+    "lint:circular2": "yarn oxlint --config ../../.oxlintrc/cycles.json src",
+    "lint:correctness": "yarn oxlint --config ../../.oxlintrc/correctness.json src"
   },
   "dependencies": {
     "@mapbox/rehype-prism": "^0.9.0",

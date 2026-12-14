@@ -26,8 +26,8 @@
     "prebuild": "yarn clean && yarn format && yarn lint && echo Using TypeScript && tsc --version",
     "build": "tsc -p tsconfig.build.json ",
     "watch": "yarn build --watch",
-    "lint:react": "yarn oxlint --config ../../.oxlintrc.react.json src",
-    "lint:correctness": "yarn oxlint --config ../../.oxlintrc.correctness.json src"
+    "lint:react": "yarn oxlint --config ../../.oxlintrc/react.json src",
+    "lint:correctness": "yarn oxlint --config ../../.oxlintrc/correctness.json src"
   },
   "dependencies": {
     "@aws-amplify/core": "^4.0.2",
