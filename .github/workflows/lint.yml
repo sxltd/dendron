@@ -21,5 +21,9 @@ jobs:
           cache: yarn
       - run: yarn install --immutable
         shell: bash
-      - name: check circular dependencies
+      - name: check circular dependencies (madge)
         run: yarn lint:circular
+      - name: check circular dependencies (oxlint)
+        run: yarn lint:circular2
+      - name: check correctness
+        run: yarn lint:correctness
