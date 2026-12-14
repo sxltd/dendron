@@ -7,7 +7,7 @@
     "import/no-cycle": "off"
   },
   "ignorePatterns": [
-    "src/drivers/adm-zip.js"
+    "**/drivers/adm-zip.js"
   ]
 
 }

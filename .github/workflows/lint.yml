@@ -38,16 +38,5 @@ jobs:
         run: yarn lint:nextjs
         if: always()
         continue-on-error: true
-      - name: what is happening
-        run: yarn workspace @sxltd/engine-server lint:correctness
-        if: always()
-        continue-on-error: true
-
-      - name: pwd
-        run: $PWD
-        continue-on-error: true
-
-      - name: ls
-        run: ls -a
-        continue-on-error: true
+  
 
