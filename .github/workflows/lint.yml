@@ -38,5 +38,9 @@ jobs:
         run: yarn lint:nextjs
         if: always()
         continue-on-error: true
+      - name: check jest
+        run: yarn lint:jest
+        if: always()
+        continue-on-error: true
   
 

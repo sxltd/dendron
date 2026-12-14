@@ -62,6 +62,8 @@
     "lint:correctness": "yarn workspaces foreach --parallel --verbose run lint:correctness",
     "lint:react": "yarn workspaces foreach --parallel --verbose run lint:react",
     "lint:nextjs": "yarn workspaces foreach --parallel --verbose run lint:nextjs",
+    "lint:jest": "yarn workspaces foreach --parallel --verbose run lint:jest",
+
     "dendron": "node -r ./jest.setup.js packages/dendron-cli/lib/bin/dendron-cli.js"
   },
   "dependencies": {
