@@ -1,0 +1,13 @@
+{
+  "plugins": ["promise", "node"],
+  "categories": {
+    "correctness": "error"
+  },
+  "rules": {
+    "import/no-cycle": "off"
+  },
+  "ignorePatterns": [
+    "**/drivers/adm-zip.js"
+  ]
+
+}

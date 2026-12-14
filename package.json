@@ -58,6 +58,12 @@
     "format:pkg": "prettier --write",
     "lint": "eslint . --ext ts,tsx",
     "lint:circular": "yarn workspaces foreach --parallel --verbose --exclude @sxltd/common-server --exclude @sxltd/nextjs-template --exclude @sxltd/unified run lint:circular --no-spinner",
+    "lint:circular2": "yarn workspaces foreach --parallel --verbose run lint:circular2",
+    "lint:correctness": "yarn workspaces foreach --parallel --verbose run lint:correctness",
+    "lint:react": "yarn workspaces foreach --parallel --verbose run lint:react",
+    "lint:nextjs": "yarn workspaces foreach --parallel --verbose run lint:nextjs",
+    "lint:jest": "yarn workspaces foreach --parallel --verbose run lint:jest",
+
     "dendron": "node -r ./jest.setup.js packages/dendron-cli/lib/bin/dendron-cli.js"
   },
   "dependencies": {

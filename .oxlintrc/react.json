@@ -1,0 +1,13 @@
+{
+  "plugins": ["react"],
+  "categories": {
+    "correctness": "error"
+  },
+  "rules": {
+    "import/no-cycle": "off",
+    "eslint/no-unused-vars": "off",
+    "eslint/no-unassigned-vars": "off",
+    "eslint/no-unused-expressions": "off",
+    "eslint/no-empty-pattern": "off"
+  }
+}

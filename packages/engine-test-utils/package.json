@@ -25,12 +25,16 @@
     "prebuild": "yarn clean && yarn format && yarn lint && echo Using TypeScript && tsc --version",
     "build": "tsc -p tsconfig.build.json",
     "coverage": "jest --coverage",
-    "watch": "yarn build --watch"
+    "watch": "yarn build --watch",
+    "lint:react": "yarn oxlint --config ../../.oxlintrc/react.json src",
+    "lint:jest": "yarn oxlint --config ../../.oxlintrc/jest.json src"
+
   },
   "devDependencies": {
     "@types/fs-extra": "^9.0.1",
     "@types/lodash": "^4.14.161",
     "@types/node": "13.11.0",
+    "oxlint": "^1.98.0",
     "typescript": "^5.9.3"
   },
   "engines": {
