@@ -40,6 +40,7 @@ packages/nextjs-template/styles/scss/
 packages/nextjs-template/next-env.d.ts
 packages/nextjs-template/tsconfig.tsbuildinfo
 **/*.tgz
+.turbo/*
 
 
 # yarn stuff but keep what's important

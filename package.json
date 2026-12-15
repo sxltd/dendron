@@ -5,7 +5,10 @@
     "node": ">=0.14"
   },
   "workspaces": [
-    "packages/*"
+    "packages/*",
+    "!packages/.pkg-template",
+    "!packages/nextjs-template",
+    "!packages/plugin-extension"
   ],
   "devDependencies": {
     "@typescript-eslint/eslint-plugin": "^5.39.0",
@@ -28,6 +31,7 @@
     "madge": "^5.0.1",
     "prettier": "^2.0.4",
     "standard-version": "^8.0.0",
+    "turbo": "^2.11.14",
     "typedoc": "^0.23.14",
     "typedoc-plugin-markdown": "^3.13.6",
     "vsce": "^2.10.0"
@@ -60,7 +64,6 @@
     "lint:react": "yarn workspaces foreach --parallel --verbose run lint:react",
     "lint:nextjs": "yarn workspaces foreach --parallel --verbose run lint:nextjs",
     "lint:jest": "yarn workspaces foreach --parallel --verbose run lint:jest",
-
     "dendron": "node -r ./jest.setup.js packages/dendron-cli/lib/bin/dendron-cli.js"
   },
   "dependencies": {
