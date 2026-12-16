@@ -4,14 +4,20 @@
     "build": {
       "dependsOn": ["^build"],
       "inputs": ["$TURBO_DEFAULT$", ".env*"],
-      "outputs": ["dist/**", ".next/**", "!.next/cache/**"]
+    },
+    "build:plugin": {
+      "dependsOn": ["^build:plugin"],
+      "outputs": ["dendron-*.vsix"]
+
+    },
+    "pack": {
+      "dependsOn": ["^pack"]
     },
     "lint": {
       "dependsOn": ["^lint"]
     },
     "test": {
-      "dependsOn": ["build"],
-      "outputs": ["coverage/**"]
+      "dependsOn": ["build"]
     },
     "dev": {
       "cache": false,
