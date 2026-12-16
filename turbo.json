@@ -8,7 +8,6 @@
     "build:plugin": {
       "dependsOn": ["^build:plugin"],
       "outputs": ["dendron-*.vsix"]
-
     },
     "pack": {
       "dependsOn": ["^pack"]
