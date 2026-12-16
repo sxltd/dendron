@@ -1441,7 +1441,7 @@
             6
         ]
     },
-    "scripts": {        
+    "scripts": {
         "copy:misc": "rm -f language-configuration.json README.md && cp ../plugin-core/language-configuration.json ./ && cp ../plugin-core/README.md ./",
         "copy:dirs": "rm -rf dist media templates && mkdir dist media templates && cp -r ../plugin-core/dist/* ./dist/ && cp -r ../plugin-core/media/* ./media/ && cp -r ../plugin-core/templates/* ./templates/",
         "build:plugin": "vsce package --allow-star-activation --no-dependencies"
