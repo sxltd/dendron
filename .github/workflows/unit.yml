@@ -17,7 +17,7 @@ jobs:
         uses: actions/checkout@v4
       - uses: ./.github/workflows/common 
       - name: run unit tests
-        run: yarn test --ci --reporters=github-actions
+        run: yarn test:turbo --ci --reporters=github-actions
         env:
           BASELINE_BROWSER_MAPPING_IGNORE_OLD_DATA: true
   plugin:
