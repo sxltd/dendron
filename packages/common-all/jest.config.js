@@ -1,17 +1,5 @@
-const commonConfig = {
-  clearMocks: true,
-  moduleFileExtensions: ["ts", "tsx", "js", "json"],
-  modulePathIgnorePatterns: ["lib", "build", "docs"],
-  notify: true,
-  notifyMode: "always",
-  snapshotSerializers: ["jest-serializer-path"],
-  testPathIgnorePatterns: ["utils.ts"],
-  transformIgnorePatterns: [
-    // These are ESM modules that need to be transpiled before Jest can run them
-    "/node_modules/(?!(d3.*|internmap|delaunator|robust-predicates)/)",
-  ],
-  setupFiles: ["./jest.setup.js"],
-};
+const base = require('../../jest.setup.js');
+
 
 module.exports = {
   coverageDirectory: "coverage",
@@ -24,14 +12,14 @@ module.exports = {
       statements: 80,
     },
   },
-  ...commonConfig,
+  ...base,
   projects: [
     {
       displayName: "common-all",
       testMatch: [
         "<rootDir>/__tests__/**/*.spec.[jt]s?(x)",
       ],
-      ...commonConfig,
+      ...base,
       testEnvironment: "node",
     }
   ],

@@ -54,14 +54,6 @@ module.exports = {
       testEnvironment: "node",
     },
     {
-      displayName: "common-all",
-      testMatch: [
-        "<rootDir>/packages/common-all/**/__tests__/**/*.spec.[jt]s?(x)",
-      ],
-      ...commonConfig,
-      testEnvironment: "node",
-    },
-    {
       displayName: "common-frontend",
       testMatch: [
         "<rootDir>/packages/common-frontend/**/__tests__/**/*.[jt]s?(x)",
