@@ -6896,6 +6896,7 @@ __metadata:
     "@types/react": ^17.0.3
     "@types/react-dom": ^17.0.3
     framer-motion: ^4
+    jest: ^28.1.0
     jest-environment-jsdom: 28
     jsdom: ^27.2.0
     react: ^17.0.2

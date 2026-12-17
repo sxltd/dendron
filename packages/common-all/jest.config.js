@@ -1,11 +1,10 @@
-const base = require('../../jest.setup.js');
+const base = require('../../jest.config.js');
 
 
 module.exports = {
   ...base,
   projects: [
     {
-      displayName: "common-all",
       testMatch: [
         "<rootDir>/__tests__/**/*.spec.[jt]s?(x)",
       ],
