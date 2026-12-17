@@ -11,17 +11,17 @@
   "gitHead": "4ba39ff9fcec3bd1f0ba4fbd663cb3b49449609b",
   "devDependencies": {
     "autoprefixer": "10.7.1",
-    "gulp": "4.0.2",
+    "gulp": "5.0.1",
     "gulp-csso": "4.0.1",
     "gulp-debug": "4.0.0",
-    "gulp-less": "4.0.1",
-    "gulp-postcss": "9.0.0",
+    "gulp-less": "5.0.0",
+    "gulp-postcss": "10.0.0",
     "less-plugin-npm-import": "2.1.0"
   },
   "dependencies": {
     "fs-extra": "^11.4.1",
     "lodash": "^4.18.1",
     "postcss": "8.5.35",
-    "sass": "^1.94.1"
+    "sass": "^2.1.0"
   }
 }
