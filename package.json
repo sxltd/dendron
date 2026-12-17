@@ -54,6 +54,7 @@
     "clean": "yarn workspaces foreach -ptv --exclude @sxltd/nextjs-template --exclude root run clean",
     "test": "LOG_LEVEL=error jest",
     "test2": "yarn workspaces foreach -ptv run test2",
+    "test:turbo": "yarn turbo test2",
     "test:plugin": "xvfb-run yarn workspace @sxltd/plugin-core test",
     "test:cli:update-snapshots": "yarn test:cli -u",
     "format:pkg": "prettier --write",

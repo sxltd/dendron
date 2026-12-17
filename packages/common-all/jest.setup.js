@@ -1,1 +1,3 @@
-require('dns').setDefaultResultOrder('ipv4first');
+const base = require('../../jest.setup.js');
+
+module.exports = { ...base };
