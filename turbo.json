@@ -1,5 +1,8 @@
 {
   "$schema": "https://turbo.build/schema.json",
+  // this is necessary in cases of git set up with ssh signing
+  // because of tests that use git
+  "globalPassThroughEnv": ["SSH_AUTH_SOCK"],
   "tasks": {
     "build": {
       "dependsOn": ["^build"]

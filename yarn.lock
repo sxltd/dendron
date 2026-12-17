@@ -7013,6 +7013,7 @@ __metadata:
     diff2html: ^3.2.0
     execa: ^4.0.3
     fs-extra: ^9.0.1
+    jest: ^28.1.0
     js-yaml: ^4.1.0
     lodash: ^4.17.15
     luxon: ^1.25.0
@@ -7179,6 +7180,7 @@ __metadata:
     fs-extra: ^9.0.1
     googleapis: ^88.2.0
     image-downloader: ^4.0.3
+    jest: ^28.1.0
     klaw: ^3.0.0
     limiter: ^2.1.0
     lodash: ^4.17.20

@@ -25,22 +25,4 @@ module.exports = {
     },
   },
   ...commonConfig,
-  projects: [
-    {
-      displayName: "engine-server",
-      testMatch: [
-        "<rootDir>/packages/engine-server/**/__tests__/**/*.(spec|test).[jt]s?(x)",
-      ],
-      ...commonConfig,
-      testEnvironment: "node",
-    },
-    {
-      displayName: "pods-core",
-      testMatch: [
-        "<rootDir>/packages/pods-core/**/__tests__/**/*.(spec|test).[jt]s?(x)",
-      ],
-      ...commonConfig,
-      testEnvironment: "node",
-    },
-  ],
 };
