@@ -49,7 +49,6 @@
     "copy": "node scripts/copy.js",
     "build:styles": "node scripts/buildStyles.js",
     "build:index": "node scripts/buildIndex.js",
-    "test": "echo 0",
     "test-local": "node scripts/test.js",
     "clean": "rm -rf build public/static public/index.html",
     "lint:react": "yarn oxlint --config ../../.oxlintrc/react.json src",
