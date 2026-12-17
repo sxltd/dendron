@@ -25,6 +25,7 @@
     "clean": "rm -rf lib coverage",
     "prebuild": "yarn clean && yarn format && yarn lint && echo Using TypeScript && tsc --version",
     "build": "tsc -p tsconfig.build.json ",
+    "test2": "LOG_LEVEL=error jest",
     "watch": "yarn build --watch",
     "lint:react": "yarn oxlint --config ../../.oxlintrc/react.json src",
     "lint:correctness": "yarn oxlint --config ../../.oxlintrc/correctness.json src"
@@ -43,6 +44,7 @@
     "@types/node": "^14.11.2",
     "@types/react": "^17.0.5",
     "@types/redux-logger": "^3.0.9",
+    "jest": "^28.1.0",
     "oxlint": "^1.97.0",
     "typescript": "^5.9.3"
   },
