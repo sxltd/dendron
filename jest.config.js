@@ -27,14 +27,6 @@ module.exports = {
   ...commonConfig,
   projects: [
     {
-      displayName: "common-server",
-      testMatch: [
-        "<rootDir>/packages/common-server/**/__tests__/**/*.[jt]s?(x)",
-      ],
-      ...commonConfig,
-      testEnvironment: "node",
-    },
-    {
       displayName: "dendron-cli",
       testMatch: [
         "<rootDir>/packages/dendron-cli/**/__tests__/**/*.[jt]s?(x)",

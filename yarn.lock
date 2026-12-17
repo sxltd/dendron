@@ -6814,6 +6814,7 @@ __metadata:
     fs-extra: ^9.0.1
     gray-matter: ^4.0.2
     handlebars: ^4.7.7
+    jest: ^28.1.0
     js-yaml: ^4.1.0
     lodash: ^4.17.15
     madge: ^5.0.1
