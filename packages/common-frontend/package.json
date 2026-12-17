@@ -25,7 +25,7 @@
     "clean": "rm -rf lib coverage",
     "prebuild": "yarn clean && yarn format && yarn lint && echo Using TypeScript && tsc --version",
     "build": "tsc -p tsconfig.build.json ",
-    "test2": "LOG_LEVEL=error jest",
+    "test": "LOG_LEVEL=error jest",
     "watch": "yarn build --watch",
     "lint:react": "yarn oxlint --config ../../.oxlintrc/react.json src",
     "lint:correctness": "yarn oxlint --config ../../.oxlintrc/correctness.json src"

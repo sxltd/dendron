@@ -33,7 +33,7 @@
     "lint": "lint:circular",
     "prebuild": "yarn clean && yarn format && yarn lint && echo Using TypeScript && tsc --version",
     "build": "tsc -p tsconfig.build.json && chmod +x ./lib/bin/dendron-cli.js",
-    "test2": "LOG_LEVEL=error jest",
+    "test": "LOG_LEVEL=error jest",
     "watch": "yarn build --watch",
     "pack": "yarn pack --out %s-%v.tgz",
     "lint:circular": "yarn madge --circular src/",
