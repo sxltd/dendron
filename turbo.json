@@ -15,7 +15,7 @@
       "dependsOn": ["^pack"]
     },
     "test": {
-      "dependsOn": ["^test2"]
+      "dependsOn": ["^test"]
     },
     "lint:circular2": {},
     "lint:correctness": {},
