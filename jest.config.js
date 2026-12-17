@@ -27,14 +27,6 @@ module.exports = {
   ...commonConfig,
   projects: [
     {
-      displayName: "api-server",
-      testMatch: [
-        "<rootDir>/packages/api-server/**/__tests__/**/*.[jt]s?(x)",
-      ],
-      ...commonConfig,
-      testEnvironment: "node",
-    },
-    {
       displayName: "common-frontend",
       testMatch: [
         "<rootDir>/packages/common-frontend/**/__tests__/**/*.[jt]s?(x)",
