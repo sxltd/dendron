@@ -33,6 +33,7 @@
     "lint": "lint:circular",
     "prebuild": "yarn clean && yarn format && yarn lint && echo Using TypeScript && tsc --version",
     "build": "tsc -p tsconfig.build.json && chmod +x ./lib/bin/dendron-cli.js",
+    "test": "LOG_LEVEL=error jest",
     "watch": "yarn build --watch",
     "pack": "yarn pack --out %s-%v.tgz",
     "lint:circular": "yarn madge --circular src/",
@@ -62,6 +63,7 @@
     "@types/lodash": "^4.14.158",
     "@types/node": "13.11.0",
     "@types/yargs": "^15.0.5",
+    "jest": "^28.1.0",
     "madge": "^5.0.1",
     "oxlint": "^1.97.0",
     "typescript": "^5.9.3"

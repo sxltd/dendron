@@ -27,6 +27,7 @@
     "build": "tsc -p tsconfig.build.json ",
     "watch": "yarn build --watch",
     "pack": "yarn pack --out %s-%v.tgz",
+    "test": "LOG_LEVEL=error jest",
     "lint:circular": "yarn madge --circular src/",
     "lint:circular2": "yarn oxlint --config ../../.oxlintrc/cycles.json src",
     "lint:correctness": "yarn oxlint --config ../../.oxlintrc/correctness.json src"
@@ -67,6 +68,7 @@
     "@types/semver": "^7.3.4",
     "@types/spark-md5": "^3.0.2",
     "@types/title": "^3.4.1",
+    "jest": "^28.1.0",
     "madge": "^5.0.1",
     "oxlint": "^1.97.0",
     "typescript": "^5.9.3"
