@@ -6,7 +6,7 @@ module.exports = {
   projects: [
     {
       testMatch: [
-        "<rootDir/**/__tests__/**/*.(spec|test).[jt]s?(x)",
+        "<rootDir>/**/__tests__/**/*.(spec|test).[jt]s?(x)",
       ],
       testEnvironment: "node",
       ...base
