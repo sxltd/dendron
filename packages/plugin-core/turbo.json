@@ -6,6 +6,9 @@
     },
     "vscode:prepublish": {
         "dependsOn": ["webpack:prod"]
+    },
+    "test": {
+      "extends": false
     }
   }
 }

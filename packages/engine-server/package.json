@@ -28,7 +28,7 @@
     "prepublishOnly": "yarn build",
     "prebuild": "yarn clean && yarn format && yarn lint && echo Using TypeScript && tsc --version",
     "build": "yarn compile && yarn buildPrismaClient",
-    "test": "LOG_LEVEL=error jest --runInBand",
+    "test": "LOG_LEVEL=error jest",
     "compile": "tsc -p tsconfig.build.json ",
     "watch": "yarn compile --watch",
     "pack": "yarn pack --out %s-%v.tgz",
