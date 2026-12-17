@@ -1,0 +1,21 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+  "tasks": {
+    "build": {
+      "dependsOn": ["^build"]
+    },
+    "build:plugin": {
+      "dependsOn": ["^build:plugin"],
+      "outputs": ["dendron-*.vsix"]
+    },
+    "pack": {
+      "dependsOn": ["^pack"]
+    },
+    "lint:circular2": {},
+    "lint:correctness": {},
+    "lint:react": {},
+    "lint:nextjs": {},
+    "lint:jest": {}
+
+  }
+}

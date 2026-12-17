@@ -1,0 +1,30 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+  "extends": ["//"],
+  "tasks": {
+    "build:plugin": {
+      //requires these files to package into the plugin
+      "dependsOn": ["copy:dirs", "copy:misc"],
+      "outputs": ["dendron-*.vsix"]
+    },
+    //copies misc files output from plugin-core
+    "copy:misc": {
+      "outputs": [
+        "language-configuration.json",
+        "README.md"
+      ]
+    },
+    //copys dirs from plugin-core
+    "copy:dirs": {
+      "dependsOn": [
+        "@sxltd/plugin-core#webpack:prod",
+        "@sxltd/plugin-core#vscode:prepublish"
+      ],
+      "outputs": [
+        "dist/**",
+        "media/**",
+        "templates/**"
+      ]
+    }
+  }
+}
