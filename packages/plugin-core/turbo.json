@@ -3,6 +3,9 @@
   "extends": ["//"],
   "tasks": {
     "webpack:prod": {
+      "outputs": [
+        "dist/**"
+      ]
     },
     "vscode:prepublish": {
         "dependsOn": ["webpack:prod"]

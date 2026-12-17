@@ -18,3 +18,5 @@ CHANGELOG.md
 *.log
 *.old
 assets
+turbo.json
+.turbo/**
