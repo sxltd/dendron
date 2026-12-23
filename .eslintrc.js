@@ -10,7 +10,8 @@ module.exports = {
     "airbnb",
     "airbnb/hooks",
     "prettier",
-    "plugin:@typescript-eslint/eslint-recommended"
+    "plugin:@typescript-eslint/eslint-recommended",
+    "plugin:storybook/recommended"
   ],
   globals: {
     Atomics: "readonly",

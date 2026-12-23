@@ -53,7 +53,9 @@
     "clean": "rm -rf build public/static public/index.html",
     "lint:react": "yarn oxlint --config ../../.oxlintrc/react.json src",
     "lint:jest": "yarn oxlint --config ../../.oxlintrc/jest.json src",
-    "lint:correctness": "yarn oxlint --config ../../.oxlintrc/correctness.json src"
+    "lint:correctness": "yarn oxlint --config ../../.oxlintrc/correctness.json src",
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build"
   },
   "browserslist": {
     "production": [
@@ -129,6 +131,8 @@
     "@babel/preset-env": "^7.28.5",
     "@babel/preset-react": "^7.28.5",
     "@babel/preset-typescript": "^7.28.5",
+    "@storybook/addon-webpack5-compiler-swc": "latest",
+    "@storybook/react-webpack5": "10.6.11",
     "@types/cytoscape": "^3.23.0",
     "@types/cytoscape-popper": "^2.0.0",
     "@types/jest": "^26.0.15",
@@ -138,12 +142,14 @@
     "@types/react-dom": "^17.0.0",
     "babel-loader": "^10.0.0",
     "css-loader": "^7.1.2",
+    "eslint-plugin-storybook": "10.6.11",
     "mini-css-extract-plugin": "^2.9.4",
     "oxlint": "^1.98.0",
     "path-browserify": "^1.0.1",
     "process": "^0.11.10",
     "sass": "^1.94.2",
     "sass-loader": "^16.0.6",
+    "storybook": "10.6.11",
     "style-loader": "^4.0.0",
     "typescript": "^5.9.3",
     "webpack": "^5.103.0",
