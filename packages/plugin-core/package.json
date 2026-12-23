@@ -4,7 +4,7 @@
   "displayName": "dendron",
   "description": "Dendron is a hierarchical note taking tool that grows as you do.",
   "publisher": "dendron",
-  "version": "0.3.9",
+  "version": "0.3.10",
   "sponsor": {
     "url": "https://accounts.dendron.so/account/subscribe"
   },
@@ -1444,7 +1444,7 @@
   "scripts": {
     "webpack": "cross-env DETECT_CIRCULAR_DEPS=1 webpack --config webpack.dev.js",
     "webpack:dev:watch": "yarn webpack --watch",
-    "webpack:prod": "yarn copy-assets && webpack --config webpack.prod.js --progress --profile",
+    "webpack:prod": "yarn copy-assets && webpack --config webpack.prod.js",
     "watch": "yarn compile --watch",
     "buildCI": "yarn rimraf out && yarn compile",
     "build": "yarn compile",
