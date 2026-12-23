@@ -7,7 +7,7 @@ module.exports = merge(common, {
   optimization: {
     minimizer: [
       new TerserPlugin({
-        parallel: true,
+        parallel: 2,
         terserOptions: {
           // https://github.com/webpack-contrib/terser-webpack-plugin#terseroptions
           mangle: true,

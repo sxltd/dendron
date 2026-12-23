@@ -1444,7 +1444,7 @@
   "scripts": {
     "webpack": "cross-env DETECT_CIRCULAR_DEPS=1 webpack --config webpack.dev.js",
     "webpack:dev:watch": "yarn webpack --watch",
-    "webpack:prod": "yarn copy-assets && webpack --config webpack.prod.js",
+    "webpack:prod": "yarn copy-assets && webpack --config webpack.prod.js --progress --profile",
     "watch": "yarn compile --watch",
     "buildCI": "yarn rimraf out && yarn compile",
     "build": "yarn compile",

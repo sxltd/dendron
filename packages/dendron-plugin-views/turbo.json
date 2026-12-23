@@ -5,7 +5,8 @@
     "build": {
       "dependsOn": [
         "@sxltd/common-frontend#build",
-        "@sxltd/common-server#build"
+        "@sxltd/common-server#build",
+        "@sxltd/common-assets#build"
       ],
       "outputs": ["build/**"]
     }
