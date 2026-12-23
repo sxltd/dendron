@@ -3,6 +3,13 @@
   "extends": ["//"],
   "tasks": {
     "webpack:prod": {
+      "dependsOn": [
+        "@sxltd/common-assets#build",
+        "@sxltd/dendron-plugin-views#build",
+        "@sxltd/engine-server#build",
+        "@sxltd/pods-core#build",
+        "@sxltd/api-server#build"
+      ]
     },
     "vscode:prepublish": {
         "dependsOn": ["webpack:prod"]
@@ -12,3 +19,4 @@
     }
   }
 }
+
