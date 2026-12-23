@@ -19,3 +19,4 @@ CHANGELOG.md
 *.old
 assets
 package.monorepo.json
+.turbo/**
