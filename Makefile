@@ -1,13 +1,3 @@
-clean:
-	echo "Cleaning project"
-	./bootstrap/scripts/cleanup.sh
-
-install:
-	echo "Installing yarn dependencies..."
-	yarn
-	echo "Installing package dependencies..."
-	yarn setup
-
 cleanBuild:
 	echo "Clean building..."
 	make clean
