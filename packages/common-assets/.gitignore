@@ -7,3 +7,6 @@ public/*.ico
 public/*.svg
 public/*.css
 public/js
+
+# added for antd v5
+assets/themes/.generated/*

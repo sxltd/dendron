@@ -9,13 +9,14 @@
     ]
   },
   "dependencies": {
+    "@ant-design/pro-components": "^2.0.0",
     "@mermaid-js/mermaid-zenuml": "^0.2.2",
     "@sxltd/common-all": "workspace:*",
     "@sxltd/common-frontend": "workspace:*",
     "@sxltd/common-server": "workspace:*",
     "@testing-library/jest-dom": "^5.11.4",
     "@testing-library/react": "^11.1.0",
-    "antd": "^4.21.4",
+    "antd": "^5.0.0",
     "babel-jest": "^26.6.0",
     "babel-plugin-named-asset-import": "^0.3.7",
     "babel-preset-react-app": "^10.0.0",
@@ -37,7 +38,7 @@
     "react-app-polyfill": "^2.0.0",
     "react-dev-utils": "^11.0.3",
     "react-dom": "^17.0.2",
-    "react-refresh": "^0.8.3",
+    "react-refresh": "^0.19.0",
     "resolve": "1.18.1",
     "tippy.js": "^6.3.7",
     "web-vitals": "^1.0.1"

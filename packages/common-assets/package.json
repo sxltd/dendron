@@ -1,7 +1,7 @@
 {
   "name": "@sxltd/common-assets",
   "private": true,
-  "version": "0.2.3",
+  "version": "0.2.4",
   "main": "index.js",
   "license": "Apache 2.0",
   "scripts": {
@@ -10,6 +10,8 @@
   },
   "gitHead": "4ba39ff9fcec3bd1f0ba4fbd663cb3b49449609b",
   "devDependencies": {
+    "@ant-design/colors": "^8.0.1",
+    "@ant-design/compatible": "^5.1.5",
     "autoprefixer": "10.2.5",
     "gulp": "4.0.2",
     "gulp-csso": "4.0.1",
