@@ -1,0 +1,14 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+  "extends": ["//"],
+  "tasks": {
+    "build": {
+      "dependsOn": [
+        "@sxltd/common-frontend#build",
+        "@sxltd/common-server#build"
+      ],
+      "outputs": ["build/**"]
+    }
+  }
+}
+
