@@ -2,9 +2,15 @@
   "$schema": "https://turbo.build/schema.json",
   "extends": ["//"],
   "tasks": {
+    "copy:common-assets": {
+      "dependsOn": [
+        "@sxltd/common-assets#build"
+      ]
+    },
     "build": {
       "dependsOn": [
-        "@sxltd/dendron-plugin-views#build"
+        "@sxltd/dendron-plugin-views#build",
+        "copy:common-assets"
       ],
       "outputs": ["build/**"]
     }
