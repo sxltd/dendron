@@ -31,6 +31,12 @@
         "copy:dendron"
       ],
       "extends": false
+    },
+    "start": {
+      "dependsOn": [
+        "copy:dendron"
+      ],
+      "cache": false
     }
   }
 }
