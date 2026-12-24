@@ -23,7 +23,7 @@ jobs:
       - name: playwright install
         run: yarn workspace @sxltd/nextjs-template playwright install
       - name: playwright install deps
-        run: yarn playwright install-deps
+        run: yarn workspace @sxltd/nextjs-template playwright install-deps
       - name: run nextjs tests
         run: yarn workspace @sxltd/nextjs-template test:notready
   plugin:
