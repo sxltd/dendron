@@ -16,9 +16,16 @@
       "dependsOn": [
         "@sxltd/dendron-plugin-views#build",
         "copy:common-assets",
-        "copy:styles"
+        "copy:styles",
+        "dendron:publish"
       ],
       "outputs": [".next/**"]
+    },
+    "test": {
+      "dependsOn": [
+        "dendron:publish"
+      ],
+      "extends": false
     }
   }
 }

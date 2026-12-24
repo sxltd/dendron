@@ -59,7 +59,8 @@
     "lint:react": "yarn turbo lint:react --continue",
     "lint:nextjs": "yarn turbo lint:nextjs --continue",
     "lint:jest": "yarn turbo lint:jest --continue",
-    "dendron": "node -r ./jest.setup.js packages/dendron-cli/lib/bin/dendron-cli.js"
+    "dendron": "node -r ./jest.setup.js packages/dendron-cli/lib/bin/dendron-cli.js",
+    "dendron:publish": "yarn dendron publish build --wsRoot ./test-workspace --config 'dest=packages/nextjs-template/'"
   },
   "dependencies": {
     "@babel/helper-string-parser": "^7.22.5",
