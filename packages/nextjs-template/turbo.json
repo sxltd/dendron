@@ -7,10 +7,16 @@
         "@sxltd/common-assets#build"
       ]
     },
+    "copy:styles": {
+      "dependsOn": [
+        "@sxltd/common-assets#build"
+      ]
+    },
     "build": {
       "dependsOn": [
         "@sxltd/dendron-plugin-views#build",
-        "copy:common-assets"
+        "copy:common-assets",
+        "copy:styles"
       ],
       "outputs": ["build/**"]
     }
