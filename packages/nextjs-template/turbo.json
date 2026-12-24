@@ -5,6 +5,9 @@
     "copy:dendron": {
       "dependsOn": [
         "@sxltd/dendron-cli#build"
+      ],
+      "outputs": [
+        "data/**"
       ]
     },
     "copy:common-assets": {
