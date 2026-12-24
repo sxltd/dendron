@@ -10,6 +10,7 @@
         "data/**"
       ]
     },
+    "copy:robotstxt": {},
     "copy:common-assets": {
       "dependsOn": [
         "@sxltd/common-assets#build"
@@ -25,13 +26,17 @@
         "@sxltd/dendron-plugin-views#build",
         "copy:common-assets",
         "copy:styles",
-        "copy:dendron"
+        "copy:dendron",
+        "copy:robotstxt"
       ],
       "outputs": [".next/**"]
     },
+    "export": {
+      "dependsOn": ["build"]
+    },
     "test:nextjs": {
       "dependsOn": [
-        "build"
+        "export"
       ],
       "extends": false
     },
