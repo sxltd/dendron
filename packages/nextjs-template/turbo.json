@@ -34,7 +34,7 @@
     },
     "start": {
       "dependsOn": [
-        "copy:dendron"
+        "build"
       ],
       "cache": false
     }
