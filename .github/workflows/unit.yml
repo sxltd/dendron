@@ -58,7 +58,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: check out repository
-        uses: actions:checkout@v4
+        uses: actions/checkout@v4
       - uses: ./.github/workflows/common
       - name: playwright install
         run: yarn workspace @sxltd/nextjs-template playwright install
