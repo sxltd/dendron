@@ -6,8 +6,7 @@
   },
   "workspaces": [
     "packages/*",
-    "!packages/.pkg-template",
-    "!packages/nextjs-template"
+    "!packages/.pkg-template"
   ],
   "devDependencies": {
     "@typescript-eslint/eslint-plugin": "^5.39.0",
