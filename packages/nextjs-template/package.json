@@ -20,6 +20,7 @@
     "copy:robotstxt": "npx cpx assets/robots.txt public/",
     "copy:common-assets": "rm -rf public/assets-dendron && mkdir -p public/assets-dendron && cp -r ../common-assets/build/assets/* public/assets-dendron",
     "copy:styles": "rm -rf styles/scss && mkdir -p styles/scss && cp -r ../common-assets/styles/scss/* styles/scss",
+    "copy:dendron": "yarn workspace root dendron exportPod --podId dendron.nextjs --wsRoot test-workspace/ --config 'dest=../packages/nextjs-template/'",
     "test": "NODE_ENV=test playwright test",
     "test:skipbuild": "SKIP_BUILD=1 yarn test",
     "lint:circular": "yarn madge --circular ./",
