@@ -49,6 +49,7 @@
     "test:publish:e2e": "yarn pack && yarn build:docker && yarn test:publish:init && yarn test:publish:build && yarn test:publish:export",
     "clean": "yarn workspaces foreach -ptv --exclude @sxltd/nextjs-template --exclude root run clean",
     "test": "yarn turbo test",
+    "test:nextjs": "yarn turbo test:nextjs",
     "test:plugin": "xvfb-run yarn workspace @sxltd/plugin-core test",
     "test:cli:update-snapshots": "yarn test:cli -u",
     "format:pkg": "prettier --write",

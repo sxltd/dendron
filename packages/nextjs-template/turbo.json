@@ -26,9 +26,9 @@
       ],
       "outputs": [".next/**"]
     },
-    "test": {
+    "test:nextjs": {
       "dependsOn": [
-        "copy:dendron"
+        "build"
       ],
       "extends": false
     },
