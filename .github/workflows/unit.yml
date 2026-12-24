@@ -21,7 +21,7 @@ jobs:
         env:
           BASELINE_BROWSER_MAPPING_IGNORE_OLD_DATA: true
       - name: playwright install
-        run: yarn playwright install
+        run: yarn workspace @sxltd/nextjs-template playwright install
       - name: run nextjs tests
         run: yarn workspace @sxltd/nextjs-template test:notready
   plugin:
