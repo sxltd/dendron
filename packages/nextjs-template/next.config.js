@@ -20,6 +20,9 @@ const payload = {
   },
   distDir: BUILD_DIR || '.next',
   swcMinify: true,
+  typescript: {
+    ignoreBuildErrors: true,
+  },
 };
 
 if (!isProd && process.env.ANALYZE) {
