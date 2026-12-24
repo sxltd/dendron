@@ -19,6 +19,7 @@
     "test": {
       "dependsOn": ["^test"]
     },
+    "test:nextjs": {},
     "lint:circular2": {},
     "lint:correctness": {},
     "lint:react": {},
