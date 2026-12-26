@@ -20,6 +20,7 @@ jobs:
         run: yarn test -- --ci --reporters=github-actions
         env:
           BASELINE_BROWSER_MAPPING_IGNORE_OLD_DATA: true
+
   plugin:
     name: plugin tests
     runs-on: ubuntu-latest
@@ -31,6 +32,7 @@ jobs:
         run: yarn build:plugin
       - name: run plugin tests
         run: yarn test:plugin --ci
+
   publish:
     name: publishing tests
     runs-on: ubuntu-latest
@@ -50,3 +52,18 @@ jobs:
         run: yarn test:publish:build
       - name: publish export
         run: yarn test:publish:export
+        
+  nextjs:
+    name: nextjs template tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: check out repository
+        uses: actions/checkout@v4
+      - uses: ./.github/workflows/common
+      - name: playwright install
+        run: yarn workspace @sxltd/nextjs-template playwright install
+      - name: playwright install deps
+        run: yarn workspace @sxltd/nextjs-template playwright install-deps
+      - name: run nextjs tests
+        run: yarn test:nextjs
+        continue-on-error: true

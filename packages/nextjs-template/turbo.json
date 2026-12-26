@@ -1,0 +1,50 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+  "extends": ["//"],
+  "tasks": {
+    "copy:dendron": {
+      "dependsOn": [
+        "@sxltd/dendron-cli#build"
+      ],
+      "outputs": [
+        "data/**"
+      ]
+    },
+    "copy:robotstxt": {},
+    "copy:common-assets": {
+      "dependsOn": [
+        "@sxltd/common-assets#build"
+      ]
+    },
+    "copy:styles": {
+      "dependsOn": [
+        "@sxltd/common-assets#build"
+      ]
+    },
+    "build": {
+      "dependsOn": [
+        "@sxltd/dendron-plugin-views#build",
+        "copy:common-assets",
+        "copy:styles",
+        "copy:dendron",
+        "copy:robotstxt"
+      ],
+      "outputs": [".next/**"]
+    },
+    "export": {
+      "dependsOn": ["build"]
+    },
+    "test:nextjs": {
+      "dependsOn": [
+        "export"
+      ],
+      "extends": false
+    },
+    "start": {
+      "dependsOn": [
+        "build"
+      ],
+      "cache": false
+    }
+  }
+}
