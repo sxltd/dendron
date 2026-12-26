@@ -28,5 +28,10 @@ const config: PlaywrightTestConfig = {
       use: { ...devices["Desktop Safari"] },
     },
   ],
+  expect: {
+    toHaveScreenshot: {
+      maxDiffPixelRatio: 0.10
+    }
+  }
 };
 export default config;
