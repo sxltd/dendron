@@ -39,7 +39,11 @@
       "inputs": ["**/*.tgz"],
       "outputs": [
         "test-workspace/.next/**",
-        "!test-workspace/.next/data/**"
+        //ignore outputs of subsequent commands
+        //dirty runs will not cause cache invalidation
+        "!test-workspace/.next/data/**",
+        "!test-workspace/.next/.next/**",
+        "!test-workspace/.next/out/**"
       ]
     },
     "//#test:publish:build": {
@@ -51,10 +55,9 @@
         {
           "mode": "dependencyOutputs",
           "globs": [
-            "test-workspace/.next/**",
-            "!test-workspace/.next/data/**"
+            "test-workspace/.next/**"
           ],
-          "from": ["test:publish:init"]
+          "from": [ "test:publish:init" ]
         }
       ],
       "outputs": [
@@ -66,7 +69,8 @@
         "test:publish:build"
       ],
       "outputs": [
-        "test-workspace/.next/.next/**"
+        "test-workspace/.next/.next/**",
+        "test-workspace/.next/out/**"
       ]
     }
 
