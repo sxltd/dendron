@@ -25,7 +25,8 @@
     "lint:nextjs": {},
     "lint:jest": {},
     "pack": {
-      "dependsOn": ["^pack"]
+      "dependsOn": ["^pack"],
+      "outputs": ["*.tgz"]
     },
     "//#build:docker": {
       "dependsOn": [
