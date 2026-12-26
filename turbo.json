@@ -29,24 +29,44 @@
       "outputs": ["*.tgz"]
     },
     "//#build:docker": {
-      "dependsOn": [
-        //"^pack"
-      ]
+      "inputs": ["**/*.tgz"]
     },
     "//#test:publish:init": {
       "dependsOn": ["build:docker"],
+      //technically this should use the docker image as the input
+      //as changing the image build method would result in an erroneous cache it
+      //but for now, this is fine
+      "inputs": ["**/*.tgz"],
       "outputs": [
-        "test-workspace/.next/**"
+        "test-workspace/.next/**",
+        "!test-workspace/.next/data/**"
       ]
     },
     "//#test:publish:build": {
       "dependsOn": [
         "test:publish:init"
+      ],
+      "inputs": [
+        "**/*.tgz",
+        {
+          "mode": "dependencyOutputs",
+          "globs": [
+            "test-workspace/.next/**",
+            "!test-workspace/.next/data/**"
+          ],
+          "from": ["test:publish:init"]
+        }
+      ],
+      "outputs": [
+        "test-workspace/.next/data/**"
       ]
     },
     "//#test:publish:export": {
       "dependsOn": [
         "test:publish:build"
+      ],
+      "outputs": [
+        "test-workspace/.next/.next/**"
       ]
     }
 
