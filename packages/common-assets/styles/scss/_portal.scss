@@ -114,7 +114,7 @@ iframe {
 // making quoted text look like a link.
 .portal-quote-text {
   background-color: #c2dfe3;
-  color: color.scale($text-color, $lightness: 16.0714285714%);
+  color: color.adjust($text-color, $lightness: 15%);
 
   // This fixes hovers behaving wrong on safari when using an <a> tag to highlight
   &:hover {

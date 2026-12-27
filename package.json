@@ -46,7 +46,7 @@
     "test:publish:init": "docker run -v ./test-workspace:/workspace dendron-cli-local publish init --wsRoot /workspace",
     "test:publish:build": "docker run -v ./test-workspace:/workspace dendron-cli-local publish build --wsRoot /workspace",
     "test:publish:export": "docker run -v ./test-workspace:/workspace dendron-cli-local publish export --wsRoot /workspace",
-    "test:publish:dev": "docker run --publish 3000:3000 -v ./test-workspace:/workspace dendron-cli-local publish dev --wsRoot /workspace",
+    "test:publish:dev": "docker run --publish 3001:3000 -v ./test-workspace:/workspace dendron-cli-local publish dev --wsRoot /workspace",
     "test:publish:e2e": "yarn run pack && yarn turbo test:publish:export",
     "publish:dev": "yarn turbo test:publish:dev",
     "clean": "yarn workspaces foreach -ptv --exclude @sxltd/nextjs-template --exclude root run clean",

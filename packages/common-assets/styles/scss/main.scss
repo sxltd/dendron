@@ -33,3 +33,11 @@ $spacing-unit: 30px !default;
   opacity: 0.8;
   margin-right: 0.5rem;
 }
+
+.ant-breadcrumb ol {
+  display: block;
+
+  > li {
+    display: inline; // keeps the breadcrumbs on one line
+  }
+}
