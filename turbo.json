@@ -1,8 +1,12 @@
 {
   "$schema": "https://turbo.build/schema.json",
-  // this is necessary in cases of git set up with ssh signing
-  // because of tests that use git
-  "globalPassThroughEnv": ["SSH_AUTH_SOCK"],
+  "globalPassThroughEnv": [
+    // this is necessary in cases of git set up with ssh signing
+    // because of tests that use git
+    "SSH_AUTH_SOCK", 
+    //this is necessary for building the docker image in devcontainer
+    "REMOTE_CONTAINERS_IPC"
+  ],
   "tasks": {
     "build": {
       "dependsOn": ["^build"],
@@ -12,9 +16,6 @@
       "dependsOn": ["^build:plugin"],
       "outputs": ["dendron-*.vsix"]
     },
-    "pack": {
-      "dependsOn": ["^pack"]
-    },
     "test": {
       "dependsOn": ["^test"]
     },
@@ -22,7 +23,60 @@
     "lint:correctness": {},
     "lint:react": {},
     "lint:nextjs": {},
-    "lint:jest": {}
-
+    "lint:jest": {},
+    "pack": {
+      "dependsOn": ["^pack"],
+      "outputs": ["*.tgz"]
+    },
+    "//#build:docker": {
+      "inputs": [
+        "**/*.tgz",
+        "packages/Dockerfile"
+      ]
+    },
+    "//#test:publish:init": {
+      "dependsOn": ["build:docker"],
+      "outputs": [
+        "test-workspace/.next/**",
+        //ignore outputs of subsequent commands
+        //dirty runs will not cause cache invalidation
+        "!test-workspace/.next/data/**",
+        "!test-workspace/.next/.next/**",
+        "!test-workspace/.next/out/**"
+      ]
+    },
+    "//#test:publish:build": {
+      "dependsOn": [
+        "test:publish:init"
+      ],
+      "inputs": [
+        {
+          "mode": "dependencyOutputs",
+          "globs": [
+            "test-workspace/.next/**"
+          ],
+          "from": [ "test:publish:init" ]
+        }
+      ],
+      "outputs": [
+        "test-workspace/.next/data/**"
+      ]
+    },
+    "//#test:publish:export": {
+      "dependsOn": [
+        "test:publish:build"
+      ],
+      "outputs": [
+        "test-workspace/.next/.next/**",
+        "test-workspace/.next/out/**"
+      ]
+    },
+    "//#test:publish:dev": {
+      "persistent": true,
+      "cache": false,
+      "dependsOn": [
+        "test:publish:build"
+      ]
+    }
   }
 }
