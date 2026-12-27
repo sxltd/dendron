@@ -33,6 +33,7 @@
     },
     "//#test:publish:init": {
       "dependsOn": ["build:docker"],
+      //todo: fix
       //technically this should use the docker image as the input
       //as changing the image build method would result in an erroneous cache it
       //but for now, this is fine
