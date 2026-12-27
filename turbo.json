@@ -72,7 +72,13 @@
         "test-workspace/.next/.next/**",
         "test-workspace/.next/out/**"
       ]
+    },
+    "//#test:publish:dev": {
+      "persistent": true,
+      "cache": false,
+      "dependsOn": [
+        "test:publish:build"
+      ]
     }
-
   }
 }

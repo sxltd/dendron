@@ -49,6 +49,7 @@
     "test:publish:export": "docker run -v ./test-workspace:/workspace dendron-cli-local publish export --wsRoot /workspace",
     "test:publish:dev": "docker run --publish 3000:3000 -v ./test-workspace:/workspace dendron-cli-local publish dev --wsRoot /workspace",
     "test:publish:e2e": "yarn run pack && yarn turbo test:publish:export",
+    "publish:dev": "yarn turbo test:publish:dev",
     "clean": "yarn workspaces foreach -ptv --exclude @sxltd/nextjs-template --exclude root run clean",
     "test": "yarn turbo test",
     "test:plugin": "xvfb-run yarn workspace @sxltd/plugin-core test",
