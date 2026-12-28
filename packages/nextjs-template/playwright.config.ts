@@ -30,7 +30,7 @@ const config: PlaywrightTestConfig = {
   ],
   expect: {
     toHaveScreenshot: {
-      maxDiffPixelRatio: 0.10
+      maxDiffPixelRatio: 0.04
     }
   }
 };
