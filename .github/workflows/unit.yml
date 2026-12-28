@@ -51,9 +51,7 @@ jobs:
         uses: actions/checkout@v4
       - uses: ./.github/workflows/common
       - name: playwright install
-        run: yarn workspace @sxltd/nextjs-template playwright install
-      - name: playwright install deps
-        run: yarn workspace @sxltd/nextjs-template playwright install-deps
+        run: yarn workspace @sxltd/nextjs-template setup:playwright
       - name: run nextjs tests
         run: yarn test:nextjs
         continue-on-error: true
