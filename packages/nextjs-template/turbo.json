@@ -1,0 +1,56 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+  "extends": ["//"],
+  "tasks": {
+    "copy:dendron": {
+      "dependsOn": [
+        "@sxltd/dendron-cli#build"
+      ],
+      "outputs": [
+        "data/**"
+      ]
+    },
+    "copy:robotstxt": {},
+    "copy:common-assets": {
+      "dependsOn": [
+        "@sxltd/common-assets#build"
+      ]
+    },
+    "copy:styles": {
+      "dependsOn": [
+        "@sxltd/common-assets#build"
+      ]
+    },
+    "build": {
+      "dependsOn": [
+        "@sxltd/dendron-plugin-views#build",
+        "copy:common-assets",
+        "copy:styles",
+        "copy:dendron",
+        "copy:robotstxt"
+      ],
+      "outputs": [".next/**"]
+    },
+    "export": {
+      "dependsOn": ["build"]
+    },
+    //these should only run on first-time setup
+    //but are provided for convenvience due to assumed devcontainer rebuilds
+    "setup:playwright": {
+      "cache": false
+    },
+    "test:nextjs": {
+      "dependsOn": [
+        "export",
+        "setup:playwright"
+      ],
+      "extends": false
+    },
+    "start": {
+      "dependsOn": [
+        "build"
+      ],
+      "cache": false
+    }
+  }
+}
