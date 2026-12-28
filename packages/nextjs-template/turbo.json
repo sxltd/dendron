@@ -34,9 +34,15 @@
     "export": {
       "dependsOn": ["build"]
     },
+    //these should only run on first-time setup
+    //but are provided for convenvience due to assumed devcontainer rebuilds
+    "setup:playwright": {
+      "cache": false
+    },
     "test:nextjs": {
       "dependsOn": [
-        "export"
+        "export",
+        "setup:playwright"
       ],
       "extends": false
     },

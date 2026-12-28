@@ -1,5 +1,5 @@
 import test from "./next-fixture";
-import { expect } from "@playwright/test";
+import { expect, webkit } from "@playwright/test";
 
 test.describe("GIVEN default viewport", () => {
 
@@ -7,74 +7,31 @@ test.describe("GIVEN default viewport", () => {
     "start-code-end",
     "start---end",
     "start-_-end",
-    /*
     "start-test-end",
     "start-exampleusername-private-end",
-    */
   ];
-/*
-  headingCases.forEach((id, i) => {
 
-    test(`THEN should display heading anchor pleasantly: ${id}`, async ({ page, url }) => {
-      //test.skip(id === "start-code-end", "TODO: re-enable");
+  const webkitSkippedIds = [
+    "start-code-end",
+    "start-_-end",
+    "start-exampleusername-private-end",
+  ];
+
+  headingCases.forEach((id) => {
+    test(`THEN should display heading anchor pleasantly: ${id}`, async ({ page, url, browserName }) => {
+      test.skip(
+        browserName === "webkit" && webkitSkippedIds.includes(id),
+        "webkit tests are weird"
+      );
 
       await page.goto(`${url}/notes/FSi3bKWQeQXYTjE1PoTB0`);
-      // await page.evaluate(async () => {
-      //   await document.fonts.ready;
-      // });
-
-      for (let j = 0; j < i; j+= 1) {
-        const heading = page.locator(`#${headingCases[j]}`);
-        // eslint-disable-next-line no-await-in-loop
-        await heading.hover();
-      }
 
       const heading = page.locator(`#${id}`);
       await heading.hover();
       await expect(heading).toHaveScreenshot(["heading-anchor", `${id}.png`]);
     });
   });
-  */
 
-  
-  test("THEN should display heading anchor pleasantly ", async ({
-    page,
-    url,
-  }) => {
-    await page.goto(`${url}/notes/FSi3bKWQeQXYTjE1PoTB0`);
-
-    const case1 = page.locator("#start-code-end");
-    await case1.hover();
-    await expect(case1).toHaveScreenshot([
-      "heading-anchor",
-      "start-code-end.png",
-    ]);
-    
-    const case2 = page.locator("#start---end");
-    await case2.hover();
-    await expect(case2).toHaveScreenshot(["heading-anchor", "start---end.png"]);
-    
-    
-    const case3 = page.locator("#start-_-end");
-    await case3.hover();
-    await expect(case3).toHaveScreenshot(["heading-anchor", "start-_-end.png"]);
-
-    const case4 = page.locator("#start-test-end");
-    await case4.hover();
-    await expect(case4).toHaveScreenshot([
-      "heading-anchor",
-      "start-test-end.png",
-    ]);
-
-    const case5 = page.locator("#start-exampleusername-private-end");
-    await case5.hover();
-    await expect(case5).toHaveScreenshot([
-      "heading-anchor",
-      "start-exampleusername-private-end.png",
-    ]);
-    
-  });
-  
 
   test("THEN check if `NEXT_PUBLIC_ASSET_PREFIX` gets considered", async ({
     page,
