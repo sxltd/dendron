@@ -60,7 +60,7 @@ $sidebar-color: $grey-lt-000 !default;
 $search-background-color: $white !default;
 $table-background-color: $white !default;
 $code-background-color: $grey-lt-000 !default;
-$feedback-color: color.adjust($sidebar-color, $lightness: -3%) !default;
+$feedback-color: color.scale($sidebar-color, $lightness: -3.0909090909%) !default;
 
 $body-text-color: $grey-dk-100 !default;
 $body-heading-color: $grey-dk-300 !default;
