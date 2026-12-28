@@ -54,4 +54,3 @@ jobs:
         run: yarn workspace @sxltd/nextjs-template setup:playwright
       - name: run nextjs tests
         run: yarn test:nextjs
-        continue-on-error: true
