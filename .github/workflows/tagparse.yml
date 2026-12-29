@@ -21,9 +21,9 @@ jobs:
       - name: parse package name
         id: parse
         env:
-          INPUT: ${{ github.event.inputs.ref || github.ref }}
+            INPUT: ${{ github.event.ref }}
         run: |
-          if [[ "$INPUT" =~ ^(.*\/(.*))@(.*)$ ]]; then
+          if [[ "$INPUT" =~ ^refs\/tags\/(.*\/(.*))@(.*)$ ]]; then
             echo "workspace=${BASH_REMATCH[1]}"  >> "$GITHUB_OUTPUT"
             echo "package=${BASH_REMATCH[2]}"    >> "$GITHUB_OUTPUT"
             echo "version=${BASH_REMATCH[3]}"    >> "$GITHUB_OUTPUT"
