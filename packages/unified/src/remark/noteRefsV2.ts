@@ -31,12 +31,12 @@ import { RemarkUtils } from "../remark";
 import { SiteUtils } from "../SiteUtils";
 import {
   DendronASTDest,
-  DendronASTTypes,
   NoteRefNoteRawV4,
   NoteRefNoteV4,
 } from "../types";
 import {
-  DendronASTNode
+  DendronASTNode,
+  DendronASTTypes,
 } from "../types2"
 import { ParentWithIndex } from "../utils";
 import { getRefId, MDUtilsV5, ProcMode } from "../utilsv5";
