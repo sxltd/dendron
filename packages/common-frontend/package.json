@@ -5,7 +5,7 @@
   "license": "Apache 2.0",
   "repository": {
     "type": "git",
-    "url": "ssh://git@github.com/dendronhq/dendron.git",
+    "url": "https://github.com/sxltd/dendron",
     "directory": "packages/common-frontend"
   },
   "author": {
