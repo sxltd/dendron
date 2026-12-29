@@ -8,8 +8,6 @@ import u from "unist-builder";
 import { SiteUtils } from "../SiteUtils";
 import { WikiLinkNoteV4 } from "../types";
 import { DendronASTTypes, DendronASTDest } from "../types2";
-
-import { MDUtilsV5 } from "../utilsv5";
 import { ProcDataUtils } from "../utilsprocdata";
 
 // Plugin that adds backlinks at the end of each page if they exist
@@ -49,7 +47,7 @@ const plugin: Plugin = function (this: Unified.Processor) {
     if (
       ConfigUtils.getEnableBackLinks(config, {
         note,
-        shouldApplyPublishingRules: MDUtilsV5.shouldApplyPublishingRules(proc),
+        shouldApplyPublishingRules: ProcDataUtils.shouldApplyPublishingRules(proc),
       }) === false
     ) {
       return;

@@ -36,9 +36,7 @@ import {
 import { DendronASTTypes, DendronASTDest, NoteRefDataV4 } from "../types2";
 import {
   MDUtilsV5,
-  ProcDataFullOptsV5,
-  ProcMode,
-  ProcOptsV5,
+  ProcDataFullOptsV5
 } from "../utilsv5";
 import { blockAnchor2html } from "./blockAnchors";
 import { extendedImage2html } from "./extendedImage";
@@ -49,7 +47,7 @@ import {
   RemarkUtils,
   userTag2WikiLinkNoteV4,
 } from "./utils";
-import { ProcDataUtils } from "../utilsprocdata";
+import { ProcDataUtils, ProcMode, ProcOptsV5 } from "../utilsprocdata";
 
 type PluginOpts = NoteRefsOptsV2 & {
   assetsPrefix?: string;
@@ -170,7 +168,7 @@ class NodeUrlHandler {
 
 function shouldInsertTitle({ proc }: { proc: Processor }) {
   const data = ProcDataUtils.getProcData(proc);
-  const opts = MDUtilsV5.getProcOpts(proc);
+  const opts = ProcDataUtils.getProcOpts(proc);
   const isNoteRef = !_.isNumber(data.noteRefLvl) && data.noteRefLvl > 0;
   let insertTitle;
   if (
@@ -181,7 +179,7 @@ function shouldInsertTitle({ proc }: { proc: Processor }) {
     insertTitle = false;
   } else {
     const config = data.config as DendronConfig;
-    const shouldApplyPublishRules = MDUtilsV5.shouldApplyPublishingRules(proc);
+    const shouldApplyPublishRules = ProcDataUtils.shouldApplyPublishingRules(proc);
     insertTitle = ConfigUtils.getEnableFMTitle(config, shouldApplyPublishRules);
   }
   return insertTitle;
@@ -190,7 +188,7 @@ function shouldInsertTitle({ proc }: { proc: Processor }) {
 function plugin(this: Unified.Processor, opts?: PluginOpts): Transformer {
   const proc = this;
   const { vault, vaults, wsRoot } = ProcDataUtils.getProcData(proc);
-  const pOpts = MDUtilsV5.getProcOpts(proc);
+  const pOpts = ProcDataUtils.getProcOpts(proc);
   const { mode } = pOpts;
   const pData = ProcDataUtils.getProcData(proc);
   const {
@@ -263,7 +261,7 @@ function plugin(this: Unified.Processor, opts?: PluginOpts): Transformer {
       }
       if (node.type === DendronASTTypes.WIKI_LINK) {
         const shouldApplyPublishingRules =
-          MDUtilsV5.shouldApplyPublishingRules(proc);
+          ProcDataUtils.shouldApplyPublishingRules(proc);
         const enableNoteTitleForLink = ConfigUtils.getEnableNoteTitleForLink(
           config,
           shouldApplyPublishingRules
@@ -460,7 +458,7 @@ function plugin(this: Unified.Processor, opts?: PluginOpts): Transformer {
         const copts: NoteRefsOptsV2 = {
           wikiLinkOpts: opts?.wikiLinkOpts,
         };
-        const procOpts = MDUtilsV5.getProcOpts(proc);
+        const procOpts = ProcDataUtils.getProcOpts(proc);
         const { data: noteRefHAST } = convertNoteRefToHAST({
           link: ndata.link,
           proc,

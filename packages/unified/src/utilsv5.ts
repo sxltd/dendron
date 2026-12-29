@@ -51,46 +51,13 @@ import { DendronASTDest } from "./types2";
 import path from "path";
 import { Parent } from "unist";
 import emoji from 'remark-emoji';
-import { ProcDataFullV5, ProcDataUtils } from "./utilsprocdata";
+import { ProcDataFullV5, ProcDataUtils, ProcMode, ProcOptsV5 } from "./utilsprocdata";
 
 export { ProcFlavor };
 
-/**
- * What mode a processor should run in
- */
-export enum ProcMode {
-  /**
-   * Expect no properties from {@link ProcDataFullV5} when running the processor
-   */
-  NO_DATA = "NO_DATA",
-  /**
-   * Expect all properties from {@link ProcDataFullV5} when running the processor
-   */
-  FULL = "all data",
-  /**
-   * Running processor in import mode. Notes don't exist. Used for import pods like {@link MarkdownPod}
-   * where notes don't exist in the engine prior to import.
-   */
-  IMPORT = "IMPORT",
-}
 
-/**
- * Options for how processor should function
- */
-export type ProcOptsV5 = {
-  /**
-   * Determines what information is passed in to `Proc`
-   */
-  mode: ProcMode;
-  /**
-   * Don't attach compiler if `parseOnly`
-   */
-  parseOnly?: boolean;
-  /**
-   * Are we using specific variant of processor
-   */
-  flavor?: ProcFlavor;
-};
+
+
 
 /**
  * Data to initialize the processor
@@ -189,10 +156,6 @@ export class MDUtilsV5 {
     return REF_CACHE;
   }
 
-  static getProcOpts(proc: Processor): ProcOptsV5 {
-    const _data = proc.data("dendronProcOptsv5") as ProcOptsV5;
-    return _data || {};
-  }
 
 
 
@@ -211,15 +174,10 @@ export class MDUtilsV5 {
   }
 
   static isV5Active(proc: Processor) {
-    return !_.isUndefined(this.getProcOpts(proc).mode);
+    return !_.isUndefined(ProcDataUtils.getProcOpts(proc).mode);
   }
 
-  static shouldApplyPublishingRules(proc: Processor): boolean {
-    return (
-      ProcDataUtils.getProcData(proc).dest === DendronASTDest.HTML &&
-      this.getProcOpts(proc).flavor === ProcFlavor.PUBLISHING
-    );
-  }
+
 
   static getFM(opts: { note: NotePropsMeta }) {
     const { note } = opts;
@@ -328,7 +286,7 @@ export class MDUtilsV5 {
             insertTitle = false;
           } else {
             const shouldApplyPublishRules =
-              MDUtilsV5.shouldApplyPublishingRules(proc);
+              ProcDataUtils.shouldApplyPublishingRules(proc);
             insertTitle = ConfigUtils.getEnableFMTitle(
               data.config,
               shouldApplyPublishRules
@@ -345,7 +303,7 @@ export class MDUtilsV5 {
           });
 
           const shouldApplyPublishRules =
-            MDUtilsV5.shouldApplyPublishingRules(proc);
+            ProcDataUtils.shouldApplyPublishingRules(proc);
 
           if (ConfigUtils.getEnableKatex(config, shouldApplyPublishRules)) {
             proc = proc.use(math);
@@ -380,7 +338,7 @@ export class MDUtilsV5 {
         // add additional plugins
         const config = data.config as DendronConfig;
         const shouldApplyPublishRules =
-          MDUtilsV5.shouldApplyPublishingRules(proc);
+          ProcDataUtils.shouldApplyPublishingRules(proc);
 
         if (ConfigUtils.getEnableKatex(config, shouldApplyPublishRules)) {
           proc = proc.use(math);
@@ -414,7 +372,7 @@ export class MDUtilsV5 {
 
     // apply plugins enabled by config
     const shouldApplyPublishRules =
-      MDUtilsV5.shouldApplyPublishingRules(pRehype);
+      ProcDataUtils.shouldApplyPublishingRules(pRehype);
 
     const { insideNoteRef } = data;
     if (ConfigUtils.getEnableKatex(data.config, shouldApplyPublishRules)) {

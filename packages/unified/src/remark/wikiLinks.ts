@@ -16,9 +16,8 @@ import {
   WikiLinkNoteV4,
 } from "../types";
 import { DendronASTDest, DendronASTTypes } from "../types2";
-import { MDUtilsV5, ProcMode } from "../utilsv5";
 import { addError, getNoteOrError, LinkUtils } from "./utils";
-import { ProcDataUtils } from "../utilsprocdata";
+import { ProcDataUtils, ProcMode } from "../utilsprocdata";
 
 export const LINK_REGEX = /^\[\[([^\]\n]+)\]\]/;
 /**
@@ -75,7 +74,7 @@ function attachCompiler(proc: Unified.Processor, opts?: CompilerOpts) {
   const visitors = Compiler.prototype.visitors;
   if (visitors) {
     visitors.wikiLink = function (node: WikiLinkNoteV4) {
-      const pOpts = MDUtilsV5.getProcOpts(proc);
+      const pOpts = ProcDataUtils.getProcOpts(proc);
       const data = node.data;
       let value = node.value;
       const { anchorHeader } = data;
@@ -96,7 +95,7 @@ function attachCompiler(proc: Unified.Processor, opts?: CompilerOpts) {
       let alias = data.alias;
 
       const shouldApplyPublishingRules =
-        MDUtilsV5.shouldApplyPublishingRules(proc);
+        ProcDataUtils.shouldApplyPublishingRules(proc);
       const enableNoteTitleForLink = ConfigUtils.getEnableNoteTitleForLink(
         config,
         shouldApplyPublishingRules
@@ -192,7 +191,7 @@ function attachParser(proc: Unified.Processor) {
   }
 
   function parseLink(linkMatch: string) {
-    const pOpts = MDUtilsV5.getProcOpts(proc);
+    const pOpts = ProcDataUtils.getProcOpts(proc);
     linkMatch = NoteUtils.normalizeFname(linkMatch);
     const out = LinkUtils.parseLinkV2({
       linkString: linkMatch,

@@ -39,10 +39,10 @@ import {
   NoteRefNoteV4
 } from "../types2"
 import { ParentWithIndex } from "../utils";
-import { getRefId, MDUtilsV5, ProcMode } from "../utilsv5";
+import { getRefId, MDUtilsV5 } from "../utilsv5";
 import { LinkUtils } from "./utils";
 import { WikiLinksOpts } from "./wikiLinks";
-import { ProcDataUtils } from "../utilsprocdata";
+import { ProcDataUtils, ProcMode } from "../utilsprocdata";
 
 const LINK_REGEX = /^!\[\[(.+?)\]\]/;
 
@@ -144,7 +144,7 @@ function shouldRenderPretty({ proc }: { proc: Processor }): boolean {
   // The note that contains this reference might override the pretty refs option
   // for references inside it.
   const containingNote = noteToRender;
-  const shouldApplyPublishRules = MDUtilsV5.shouldApplyPublishingRules(proc);
+  const shouldApplyPublishRules = ProcDataUtils.shouldApplyPublishingRules(proc);
 
   let prettyRefs =
     ConfigUtils.getEnablePrettyRefs(config, {
@@ -161,7 +161,7 @@ function shouldRenderPretty({ proc }: { proc: Processor }): boolean {
 }
 
 const plugin: Plugin = function (this: Unified.Processor, opts?: PluginOpts) {
-  const procOptsV5 = MDUtilsV5.getProcOpts(this);
+  const procOptsV5 = ProcDataUtils.getProcOpts(this);
 
   attachParser(this);
   if (this.Compiler != null && !procOptsV5.parseOnly) {
@@ -175,7 +175,7 @@ function attachParser(proc: Unified.Processor) {
   }
 
   function inlineTokenizerV5(eat: Eat, value: string) {
-    const procOpts = MDUtilsV5.getProcOpts(proc);
+    const procOpts = ProcDataUtils.getProcOpts(proc);
     const match = LINK_REGEX.exec(value);
     if (match) {
       const linkMatch = match[1].trim();
@@ -321,7 +321,7 @@ export function convertNoteRefToHAST(
           // check if we need to check publishign rules
           if (
             MDUtilsV5.isV5Active(proc) &&
-            !MDUtilsV5.shouldApplyPublishingRules(proc)
+            !ProcDataUtils.shouldApplyPublishingRules(proc)
           ) {
             isPublished = true;
           } else {
@@ -346,7 +346,7 @@ export function convertNoteRefToHAST(
         // publishing
 
         if (
-          MDUtilsV5.getProcOpts(proc).flavor === ProcFlavor.PUBLISHING &&
+          ProcDataUtils.getProcOpts(proc).flavor === ProcFlavor.PUBLISHING &&
           !procData.insideNoteRef &&
           config.dev?.enableExperimentalIFrameNoteRef === true
         ) {
@@ -387,7 +387,7 @@ export function convertNoteRefToHAST(
     wsRoot,
     noteCacheForRenderDict,
   } = procData;
-  const shouldApplyPublishRules = MDUtilsV5.shouldApplyPublishingRules(proc);
+  const shouldApplyPublishRules = ProcDataUtils.shouldApplyPublishingRules(proc);
   const { wikiLinkOpts } = compilerOpts;
 
   const prettyRefs = shouldRenderPretty({ proc });
@@ -762,7 +762,7 @@ function convertNoteRefToMDAST(
       noteCacheForRenderDict,
       config,
     },
-    MDUtilsV5.getProcOpts(proc)
+    ProcDataUtils.getProcOpts(proc)
   );
 
   noteRefProc = noteRefProc.data("fm", MDUtilsV5.getFM({ note }));
