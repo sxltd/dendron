@@ -56,7 +56,7 @@
     "test:cli:update-snapshots": "yarn test:cli -u",
     "format:pkg": "prettier --write",
     "lint": "eslint . --ext ts,tsx",
-    "lint:circular": "yarn workspaces foreach --parallel --verbose --exclude @sxltd/common-server --exclude @sxltd/nextjs-template --exclude @sxltd/unified run lint:circular --no-spinner",
+    "lint:circular": "yarn workspaces foreach --parallel --verbose --exclude @sxltd/nextjs-template --exclude @sxltd/unified run lint:circular --no-spinner",
     "lint:circular2": "yarn turbo lint:circular2 --continue",
     "lint:correctness": "yarn turbo lint:correctness --continue",
     "lint:react": "yarn turbo lint:react --continue",

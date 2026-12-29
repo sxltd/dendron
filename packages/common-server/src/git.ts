@@ -18,7 +18,7 @@ import simpleGit, {
   ResetMode as SimpleGitResetMode,
 } from "simple-git";
 import { parse } from "url";
-import { readYAMLAsync } from ".";
+import { readYAMLAsync } from "./files";
 import { vault2Path } from "./filesv2";
 
 export { simpleGit, SimpleGit, SimpleGitResetMode };

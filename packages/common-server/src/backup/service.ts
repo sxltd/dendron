@@ -12,19 +12,11 @@ import path from "path";
 import { GitUtils } from "../git";
 import { createDisposableLogger } from "../logger";
 import { IBackupService } from "./backupServiceInterface";
+import { BackupKeyEnum } from "./enum";
 
 export type BackupServiceOpts = {
   wsRoot: string;
 };
-
-/**
- * Predefined keys to be used for backups
- * Loop over values when extracting keys
- * ^6ao9nojre6ai
- */
-export enum BackupKeyEnum {
-  config = "config",
-}
 
 export const BACKUP_DIR_NAME = ".backup";
 

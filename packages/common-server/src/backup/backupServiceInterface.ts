@@ -1,5 +1,5 @@
 import { RespV3 } from "@sxltd/common-all";
-import { BackupKeyEnum } from ".";
+import { BackupKeyEnum } from "./enum";
 
 export interface IBackupService {
   /**
