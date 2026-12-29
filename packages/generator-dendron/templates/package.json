@@ -8,9 +8,8 @@
       "directory": "packages/<%= name %>"
     },
     "author": {
-      "name": "Kevin Lin",
-      "email": "kevin@dendron.so",
-      "url": "https://kevinslin.com"
+      "name": "sxltd",
+      "contributors": ["Kevin Lin (original author)"]
     },
     "keywords": [
     ],

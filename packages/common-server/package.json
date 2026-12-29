@@ -9,10 +9,8 @@
     "directory": "packages/common-server"
   },
   "author": {
-    "name": "Kevin Lin",
-    "email": "kevin@thence.io",
-    "url": "https://kevinslin.com",
-    "organization": true
+    "name": "sxltd",
+    "contributors": ["Kevin Lin (original author)"]
   },
   "keywords": [
     ""

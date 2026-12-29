@@ -10,9 +10,8 @@
     "directory": "packages/engine-test-utils"
   },
   "author": {
-    "name": "Kevin Lin",
-    "email": "kevin@thence.io",
-    "url": "https://kevinslin.com"
+    "name": "sxltd",
+    "contributors": ["Kevin Lin (original author)"]
   },
   "keywords": [],
   "files": [

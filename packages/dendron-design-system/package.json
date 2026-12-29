@@ -31,7 +31,10 @@
     "trailingComma": "es5"
   },
   "name": "@sxltd/dendron-design-system",
-  "author": "8brandon",
+  "author": {
+    "name": "sxltd",
+    "contributors": ["8brandon (original author)"]
+  },
   "module": "dist/dendron-design-system.esm.js",
   "size-limit": [
     {
