@@ -1,5 +1,6 @@
 import {
   NoteProps,
+  DNoteRefLink,
   DendronASTDest,
 } from "@sxltd/common-all";
 import { Parent } from "mdast";
@@ -39,3 +40,15 @@ export enum DendronASTTypes {
   HTML = "html",
   YAML = "yaml",
 }
+
+export type NoteRefDataV4 = {
+  link: DNoteRefLink;
+  vaultName?: string;
+};
+
+
+export type NoteRefNoteV4 = Omit<DendronASTNode, "children"> & {
+  type: DendronASTTypes.REF_LINK_V2;
+  value: string;
+  data: NoteRefDataV4;
+};

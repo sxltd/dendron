@@ -74,12 +74,11 @@ import {
   DendronASTRoot,
   ExtendedImage,
   HashTag,
-  NoteRefNoteV4,
   UserTag,
   WikiLinkNoteV4,
   WikiLinkProps,
 } from "../types";
-import { DendronASTNode, DendronASTTypes, DendronASTDest } from "../types2";
+import { DendronASTNode, DendronASTTypes, DendronASTDest, NoteRefNoteV4 } from "../types2";
 import { MDUtilsV5, ProcFlavor, ProcMode } from "../utilsv5";
 import { getFrontmatterTags, parseFrontmatter } from "../yaml";
 

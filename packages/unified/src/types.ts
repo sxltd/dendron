@@ -1,6 +1,5 @@
 import {
   DendronConfig,
-  DNoteRefLink,
   DNoteRefLinkRaw,
   DVault,
 } from "@sxltd/common-all";
@@ -68,11 +67,7 @@ export type RehypeLinkData = WikiLinkDataV4 & {
   hName: string;
 };
 
-export type NoteRefNoteV4 = Omit<DendronASTNode, "children"> & {
-  type: DendronASTTypes.REF_LINK_V2;
-  value: string;
-  data: NoteRefDataV4;
-};
+
 
 export type NoteRefNoteRawV4 = Omit<DendronASTNode, "children"> & {
   type: DendronASTTypes.REF_LINK_V2;
@@ -80,10 +75,6 @@ export type NoteRefNoteRawV4 = Omit<DendronASTNode, "children"> & {
   data: NoteRefDataRawV4;
 };
 
-export type NoteRefDataV4 = {
-  link: DNoteRefLink;
-  vaultName?: string;
-};
 
 export type NoteRefDataRawV4 = {
   link: DNoteRefLinkRaw;

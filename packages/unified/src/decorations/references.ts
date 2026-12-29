@@ -1,5 +1,5 @@
 import { position2VSCodeRange, DECORATION_TYPES } from "@sxltd/common-all";
-import { NoteRefNoteV4 } from "../types";
+import { NoteRefNoteV4 } from "../types2";
 import { Decorator } from "./utils";
 import { DecorationWikilink, linkedNoteType } from "./wikilinks";
 
