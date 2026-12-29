@@ -11,7 +11,7 @@ import _ from "lodash";
 import { NextRouter, useRouter } from "next/router";
 import React from "react";
 import { useEngineAppSelector } from "../features/engine/hooks";
-import { fetchNoteBody } from "./fetchers";
+import { getAssetUrl } from "./links";
 
 export type NoteRouterQuery = {
   id: string;
@@ -22,6 +22,13 @@ export type DendronRouterProps = ReturnType<typeof useDendronRouter>;
 export function getNoteRouterQuery(router: NextRouter) {
   return router.query as Partial<NoteRouterQuery>;
 }
+
+/** Fetches a note body in markdown. See hook in `utils/hooks.ts` for convenient integration. */
+export async function fetchNoteBody(id: string) {
+  const resp = await fetch(getAssetUrl(`/data/notes/${id}.md`));
+  return resp.text();
+}
+
 
 export function useDendronRouter() {
   const router = useRouter();
