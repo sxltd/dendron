@@ -26,7 +26,6 @@ import { VFile } from "vfile";
 import { SiteUtils } from "../SiteUtils";
 import {
   BlockAnchor,
-  DendronASTDest,
   ExtendedImage,
   HashTag,
   NoteRefDataV4,
@@ -35,7 +34,7 @@ import {
   VaultMissingBehavior,
   WikiLinkNoteV4,
 } from "../types";
-import { DendronASTTypes } from "../types2";
+import { DendronASTTypes, DendronASTDest } from "../types2";
 import {
   MDUtilsV5,
   ProcDataFullOptsV5,

@@ -3,18 +3,16 @@ import {
   DNoteRefLink,
   DNoteRefLinkRaw,
   DVault,
-  DendronASTDest,
 } from "@sxltd/common-all";
 import { Heading, Image, Root } from "mdast";
 import { Processor } from "unified";
 import { DendronPubOpts } from "./remark/dendronPub";
 import { WikiLinksOpts } from "./remark/wikiLinks";
-import { DendronASTNode, DendronASTTypes } from "./types2";
+import { DendronASTNode, DendronASTTypes, DendronASTDest } from "./types2";
 
 export { Node as UnistNode } from "unist";
 export { VFile } from "vfile";
 export { Processor };
-export { DendronASTDest };
 
 
 // --- General

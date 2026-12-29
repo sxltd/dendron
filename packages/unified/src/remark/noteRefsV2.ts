@@ -30,13 +30,13 @@ import { MdastUtils } from "..";
 import { RemarkUtils } from "../remark";
 import { SiteUtils } from "../SiteUtils";
 import {
-  DendronASTDest,
   NoteRefNoteRawV4,
   NoteRefNoteV4,
 } from "../types";
 import {
   DendronASTNode,
   DendronASTTypes,
+  DendronASTDest
 } from "../types2"
 import { ParentWithIndex } from "../utils";
 import { getRefId, MDUtilsV5, ProcMode } from "../utilsv5";

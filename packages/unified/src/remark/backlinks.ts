@@ -6,8 +6,8 @@ import Unified, { Plugin } from "unified";
 import { Node } from "unist";
 import u from "unist-builder";
 import { SiteUtils } from "../SiteUtils";
-import { DendronASTDest, WikiLinkNoteV4 } from "../types";
-import { DendronASTTypes } from "../types2";
+import { WikiLinkNoteV4 } from "../types";
+import { DendronASTTypes, DendronASTDest } from "../types2";
 
 import { MDUtilsV5 } from "../utilsv5";
 

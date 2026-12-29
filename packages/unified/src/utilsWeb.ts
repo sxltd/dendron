@@ -34,7 +34,7 @@ import { hashtags } from "./remark/hashtag";
 // import { noteRefsV2 } from "./remark/noteRefsV2";
 import { userTags } from "./remark/userTags";
 import { wikiLinks } from "./remark/wikiLinks";
-import { DendronASTDest } from "./types";
+import { DendronASTDest } from "./types2";
 import { MDUtilsV5, ProcDataFullOptsV5, ProcMode, ProcOptsV5 } from "./utilsv5";
 import { Processor } from "unified";
 

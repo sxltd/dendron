@@ -1,8 +1,10 @@
 import {
   NoteProps,
+  DendronASTDest,
 } from "@sxltd/common-all";
-
 import { Parent } from "mdast";
+
+export { DendronASTDest };
 
 
 export type DendronASTNode = Parent & {
