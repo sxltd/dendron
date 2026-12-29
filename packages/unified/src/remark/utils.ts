@@ -72,7 +72,6 @@ import {
   Anchor,
   BlockAnchor,
   DendronASTDest,
-  DendronASTNode,
   DendronASTRoot,
   DendronASTTypes,
   ExtendedImage,
@@ -82,6 +81,7 @@ import {
   WikiLinkNoteV4,
   WikiLinkProps,
 } from "../types";
+import { DendronASTNode } from "../types2";
 import { MDUtilsV5, ProcFlavor, ProcMode } from "../utilsv5";
 import { getFrontmatterTags, parseFrontmatter } from "../yaml";
 
