@@ -28,4 +28,3 @@ jobs:
           packages/${{needs.prep.outputs.package}}/@sxltd-${{ needs.prep.outputs.package }}-${{ needs.prep.outputs.version }}.tgz
           --access public
           --provenance
-          --dry-run 
