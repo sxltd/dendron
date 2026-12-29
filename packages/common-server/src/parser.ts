@@ -14,13 +14,19 @@ import {
   SchemaPropsDict,
   SchemaRaw,
   SchemaUtils,
+  VaultUtils
 } from "@sxltd/common-all";
 import _ from "lodash";
 import path from "path";
-import { file2Schema, vault2Path } from "./filesv2";
 import { createLogger, DLogger } from "./logger";
 import Ajv from "ajv";
 import AjvErrors from "ajv-errors";
+import YAML from "js-yaml";
+import fs from "fs-extra";
+import { resolvePath } from "./files";
+
+
+
 
 class AJVProvider {
   static ajv: Ajv;
@@ -122,6 +128,28 @@ const AJV_SCHEMAS = {
       },
     },
   },
+};
+
+export async function file2Schema(
+  fpath: string,
+  wsRoot: string
+): Promise<SchemaModuleProps> {
+  const root = { fsPath: path.dirname(fpath) };
+  const fname = path.basename(fpath, ".schema.yml");
+  const schemaOpts = YAML.load(
+    await fs.readFile(fpath, { encoding: "utf8" })
+  ) as SchemaModuleOpts;
+  return SchemaParserV2.parseRaw(schemaOpts, { root, fname, wsRoot });
+}
+
+export const vault2Path = ({
+  vault,
+  wsRoot,
+}: {
+  vault: DVault;
+  wsRoot: string;
+}) => {
+  return resolvePath(VaultUtils.getRelPath(vault), wsRoot);
 };
 
 export class SchemaParserV2 extends ParserBaseV2 {

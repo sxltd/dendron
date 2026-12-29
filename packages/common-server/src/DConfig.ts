@@ -20,7 +20,8 @@ import fs from "fs-extra";
 import _ from "lodash";
 import os from "os";
 import path from "path";
-import { BackupKeyEnum, BackupService } from "./backup";
+import { BackupService } from "./backup";
+import { BackupKeyEnum } from "./backup/enum";
 import { DConfigLegacy } from "./oneoff/ConfigCompat";
 import { readYAML, writeYAML, writeYAMLAsync, readString } from "./files";
 
