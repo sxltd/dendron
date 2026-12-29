@@ -5,7 +5,7 @@
   "license": "Apache 2.0",
   "repository": {
     "type": "git",
-    "url": "ssh://git@github.com/dendronhq/dendron.git",
+    "url": "https://github.com/sxltd/dendron",
     "directory": "packages/dendron-cli"
   },
   "bin": {
@@ -13,10 +13,8 @@
     "dendron-cli": "./lib/bin/dendron-cli.js"
   },
   "author": {
-    "name": "Kevin Lin",
-    "email": "kevin@thence.io",
-    "url": "https://kevinslin.com",
-    "organization": true
+    "name": "sxltd",
+    "contributors": ["Kevin Lin (original author)"]
   },
   "keywords": [
     ""
