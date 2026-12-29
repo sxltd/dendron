@@ -29,7 +29,6 @@ export async function fetchNoteBody(id: string) {
   return resp.text();
 }
 
-
 export function useDendronRouter() {
   const router = useRouter();
   const query = getNoteRouterQuery(router);
