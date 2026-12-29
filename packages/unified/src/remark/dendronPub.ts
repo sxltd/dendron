@@ -50,6 +50,7 @@ import {
   RemarkUtils,
   userTag2WikiLinkNoteV4,
 } from "./utils";
+import { ProcDataUtils } from "../utilsprocdata";
 
 type PluginOpts = NoteRefsOptsV2 & {
   assetsPrefix?: string;
@@ -154,7 +155,7 @@ class NodeUrlHandler {
     { proc, cOpts }: DendronUnifiedHandlerHandleOpts<PluginOpts>
   ): { node: Image | Link; nextAction?: DendronUnifiedHandlerNextAction } {
     if (!isWebUri(node.url) && !NodeUrlHandler.isSamePageHeaderUrl(node.url)) {
-      const { config } = MDUtilsV5.getProcData(proc);
+      const { config } = ProcDataUtils.getProcData(proc);
       //handle assetPrefix
       const publishingConfig = ConfigUtils.getPublishing(config);
       const assetsPrefix = MDUtilsV5.isV5Active(proc)
@@ -169,7 +170,7 @@ class NodeUrlHandler {
 }
 
 function shouldInsertTitle({ proc }: { proc: Processor }) {
-  const data = MDUtilsV5.getProcData(proc);
+  const data = ProcDataUtils.getProcData(proc);
   const opts = MDUtilsV5.getProcOpts(proc);
   const isNoteRef = !_.isNumber(data.noteRefLvl) && data.noteRefLvl > 0;
   let insertTitle;
@@ -189,10 +190,10 @@ function shouldInsertTitle({ proc }: { proc: Processor }) {
 
 function plugin(this: Unified.Processor, opts?: PluginOpts): Transformer {
   const proc = this;
-  const { vault, vaults, wsRoot } = MDUtilsV5.getProcData(proc);
+  const { vault, vaults, wsRoot } = ProcDataUtils.getProcData(proc);
   const pOpts = MDUtilsV5.getProcOpts(proc);
   const { mode } = pOpts;
-  const pData = MDUtilsV5.getProcData(proc);
+  const pData = ProcDataUtils.getProcData(proc);
   const {
     dest,
     fname,
@@ -279,7 +280,7 @@ function plugin(this: Unified.Processor, opts?: PluginOpts): Transformer {
         let isPublished = true;
         const data = _node.data;
         // eslint-disable-next-line prefer-const
-        let { vault } = MDUtilsV5.getProcData(proc);
+        let { vault } = ProcDataUtils.getProcData(proc);
         vault = getVault({
           vault,
           vaults,

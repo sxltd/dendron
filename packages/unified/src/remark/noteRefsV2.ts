@@ -42,6 +42,7 @@ import { ParentWithIndex } from "../utils";
 import { getRefId, MDUtilsV5, ProcMode } from "../utilsv5";
 import { LinkUtils } from "./utils";
 import { WikiLinksOpts } from "./wikiLinks";
+import { ProcDataUtils } from "../utilsprocdata";
 
 const LINK_REGEX = /^!\[\[(.+?)\]\]/;
 
@@ -130,7 +131,7 @@ export function isEndBlockAnchorId(anchorId: string) {
 }
 
 function shouldRenderPretty({ proc }: { proc: Processor }): boolean {
-  const procData = MDUtilsV5.getProcData(proc);
+  const procData = ProcDataUtils.getProcData(proc);
   const { config, dest, noteToRender } = procData;
 
   // pretty refs not valid for regular markdown
@@ -193,7 +194,7 @@ function attachParser(proc: Unified.Processor) {
         const link = LinkUtils.parseNoteRef(linkMatch);
         // If the link is same file [[#header]], it's implicitly to the same file it's located in
         if (link.from?.fname === "") {
-          link.from.fname = MDUtilsV5.getProcData(proc).fname;
+          link.from.fname = ProcDataUtils.getProcData(proc).fname;
         }
         const { value } = LinkUtils.parseLink(linkMatch);
         const refNote: NoteRefNoteV4 = {
@@ -222,7 +223,7 @@ function attachParser(proc: Unified.Processor) {
 function attachCompiler(proc: Unified.Processor, _opts?: CompilerOpts) {
   const Compiler = proc.Compiler;
   const visitors = Compiler.prototype.visitors;
-  const { dest } = MDUtilsV5.getProcData(proc);
+  const { dest } = ProcDataUtils.getProcData(proc);
 
   if (visitors) {
     visitors.refLinkV2 = (node: NoteRefNoteV4) => {
@@ -248,7 +249,7 @@ export function convertNoteRefToHAST(
 ): { error: DendronError | undefined; data: Parent[] | undefined } {
   const errors: IDendronError[] = [];
   const { link, proc, compilerOpts, procOpts } = opts;
-  const procData = MDUtilsV5.getProcData(proc);
+  const procData = ProcDataUtils.getProcData(proc);
   const { noteRefLvl: refLvl } = procData;
   /**
    * Takes a note ref and processes it into HAST
@@ -746,7 +747,7 @@ function convertNoteRefToMDAST(
 ): Required<RespV2<Parent>> {
   const { proc, refLvl, link, note } = opts;
   let noteRefProc: Processor;
-  const { config, noteCacheForRenderDict } = MDUtilsV5.getProcData(proc);
+  const { config, noteCacheForRenderDict } = ProcDataUtils.getProcData(proc);
 
   // Create a new proc to parse the reference; set the fname accordingly.
   // NOTE: a new proc is created here instead of using the proc() copy
@@ -754,7 +755,7 @@ function convertNoteRefToMDAST(
   // engine state in proc.data
   noteRefProc = MDUtilsV5.procRemarkFull(
     {
-      ...MDUtilsV5.getProcData(proc),
+      ...ProcDataUtils.getProcData(proc),
       insideNoteRef: true,
       fname: note.fname,
       vault: note.vault,

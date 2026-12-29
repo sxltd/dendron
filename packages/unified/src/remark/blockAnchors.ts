@@ -6,7 +6,7 @@ import { BlockAnchor} from "../types";
 import { DendronASTDest } from "../types2";
 import { Element } from "hast";
 import { html } from "mdast-builder";
-import { MDUtilsV5 } from "..";
+import { ProcDataUtils } from "../utilsprocdata";
 
 // Letters, digits, dashes, and underscores.
 // The underscores are an extension over Obsidian.
@@ -78,7 +78,7 @@ function attachCompiler(proc: Unified.Processor, _opts?: PluginOpts) {
 
   if (visitors) {
     visitors.blockAnchor = function (node: BlockAnchor): string | Element {
-      const { dest } = MDUtilsV5.getProcData(proc);
+      const { dest } = ProcDataUtils.getProcData(proc);
       const fullId = node.id;
       switch (dest) {
         case DendronASTDest.MD_DENDRON:

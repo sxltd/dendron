@@ -10,6 +10,7 @@ import { WikiLinkNoteV4 } from "../types";
 import { DendronASTTypes, DendronASTDest } from "../types2";
 
 import { MDUtilsV5 } from "../utilsv5";
+import { ProcDataUtils } from "../utilsprocdata";
 
 // Plugin that adds backlinks at the end of each page if they exist
 // eslint-disable-next-line func-names
@@ -26,7 +27,7 @@ const plugin: Plugin = function (this: Unified.Processor) {
       noteCacheForRenderDict,
       vaults,
       wsRoot,
-    } = MDUtilsV5.getProcData(proc);
+    } = ProcDataUtils.getProcData(proc);
 
     // Don't show backlinks for the following cases:
     // - we are inside a note ref

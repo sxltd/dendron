@@ -51,6 +51,7 @@ import { DendronASTDest } from "./types2";
 import path from "path";
 import { Parent } from "unist";
 import emoji from 'remark-emoji';
+import { ProcDataFullV5, ProcDataUtils } from "./utilsprocdata";
 
 export { ProcFlavor };
 
@@ -117,31 +118,6 @@ export type ProcDataFullOptsV5 = {
   noteCacheForRenderDict?: NoteDicts;
 };
 
-/**
- * Data from the processor
- */
-export type ProcDataFullV5 = {
-  // main properties that are configured when processor is created
-  vault: DVault;
-  fname: string;
-  dest: DendronASTDest;
-  wsRoot: string;
-  vaults: DVault[];
-
-  // derived: unless passed in, these come from engine or are set by
-  // other unified plugins
-  config: DendronConfig;
-  insideNoteRef?: boolean;
-
-  fm?: any;
-  /**
-   * Keep track of current note ref level
-   */
-  noteRefLvl: number;
-
-  noteToRender: NotePropsMeta;
-  noteCacheForRenderDict?: NoteDicts;
-};
 
 function checkProps({
   requiredProps,
@@ -218,10 +194,7 @@ export class MDUtilsV5 {
     return _data || {};
   }
 
-  static getProcData(proc: Processor): ProcDataFullV5 {
-    const _data = proc.data("dendronProcDatav5") as ProcDataFullV5;
-    return _data || {};
-  }
+
 
   static setNoteRefLvl(proc: Processor, lvl: number) {
     return this.setProcData(proc, { noteRefLvl: lvl });
@@ -243,7 +216,7 @@ export class MDUtilsV5 {
 
   static shouldApplyPublishingRules(proc: Processor): boolean {
     return (
-      this.getProcData(proc).dest === DendronASTDest.HTML &&
+      ProcDataUtils.getProcData(proc).dest === DendronASTDest.HTML &&
       this.getProcOpts(proc).flavor === ProcFlavor.PUBLISHING
     );
   }

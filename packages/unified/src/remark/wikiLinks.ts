@@ -18,6 +18,7 @@ import {
 import { DendronASTDest, DendronASTTypes } from "../types2";
 import { MDUtilsV5, ProcMode } from "../utilsv5";
 import { addError, getNoteOrError, LinkUtils } from "./utils";
+import { ProcDataUtils } from "../utilsprocdata";
 
 export const LINK_REGEX = /^\[\[([^\]\n]+)\]\]/;
 /**
@@ -90,7 +91,7 @@ function attachCompiler(proc: Unified.Processor, opts?: CompilerOpts) {
       }
 
       const { dest, noteCacheForRenderDict, vaults, config } =
-        MDUtilsV5.getProcData(proc);
+        ProcDataUtils.getProcData(proc);
 
       let alias = data.alias;
 
@@ -145,7 +146,7 @@ function attachCompiler(proc: Unified.Processor, opts?: CompilerOpts) {
 
       if (copts.useId && dest === DendronASTDest.HTML) {
         let notes;
-        const { noteCacheForRenderDict } = MDUtilsV5.getProcData(proc);
+        const { noteCacheForRenderDict } = ProcDataUtils.getProcData(proc);
         // TODO: Consolidate logic.
         if (noteCacheForRenderDict) {
           // TODO: Add vault filter
@@ -204,7 +205,7 @@ function attachParser(proc: Unified.Processor) {
       return out;
     }
 
-    const procData = MDUtilsV5.getProcData(proc);
+    const procData = ProcDataUtils.getProcData(proc);
     const { fname } = procData;
 
     if (!out.value) {
