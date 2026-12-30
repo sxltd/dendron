@@ -1,6 +1,6 @@
 import Fuse from "fuse.js";
 import _, { ListIterator, NotVoid } from "lodash";
-import { ConfigUtils } from "./utils/index";
+import { ConfigUtils } from "./utils/configUtils";
 import { DEngineMode } from "./types/index";
 import { DNodeUtils, SchemaUtils } from "./dnode";
 import { NoteProps, SchemaProps } from "./types/foundation";
