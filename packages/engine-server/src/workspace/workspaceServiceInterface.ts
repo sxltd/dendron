@@ -1,4 +1,4 @@
-import { DEngineClient, DVault, DendronConfig } from "@sxltd/common-all";
+import { DEngineClient, DVault, DendronConfig, WorkspaceSettings } from "@sxltd/common-all";
 
 export enum SyncActionStatus {
   DONE = "",
@@ -38,4 +38,8 @@ export interface IWorkspaceService {
     targetVault: DVault,
     remoteUrl: string
   ): Promise<void>;
+  
+  setConfig(config: DendronConfig): Promise<void>;
+  setCodeWorkspaceSettingsSync(config: WorkspaceSettings): void;
+  getWsRoot(): string;
 }
