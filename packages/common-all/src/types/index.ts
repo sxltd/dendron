@@ -22,10 +22,10 @@ export * from "./DWorkspace";
 export * from "./FindNoteOpts";
 export * from "./SeedEntry";
 export * from "./configs";
+export * from "./enginemode";
 
 export type Stage = "dev" | "prod" | "test";
 
-export type DEngineMode = "exact" | "fuzzy";
 
 export type DendronSiteFM = {
   published?: boolean;
