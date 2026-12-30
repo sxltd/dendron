@@ -38,9 +38,6 @@ import {
   ExtendedImage,
   BlockAnchor
  } from "../types2";
-import {
-  ProcDataFullOptsV5
-} from "../utilsv5";
 import { blockAnchor2html } from "./blockAnchors";
 import { extendedImage2html } from "./extendedImage";
 import { convertNoteRefToHAST } from "./noteRefsV2";
@@ -51,7 +48,7 @@ import {
   RemarkUtils,
   userTag2WikiLinkNoteV4,
 } from "./utils";
-import { ProcDataUtils, ProcMode, ProcOptsV5 } from "../utilsprocdata";
+import { ProcDataUtils, ProcMode, ProcOptsV5, ProcDataFullOptsV5 } from "../utilsprocdata";
 
 
 /**

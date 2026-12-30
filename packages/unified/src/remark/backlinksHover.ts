@@ -1,26 +1,13 @@
 import { HTML, Paragraph } from "mdast";
 import Unified, { Transformer } from "unified";
-import { Node, Position } from "unist";
+import { Node } from "unist";
 import visit from "unist-util-visit";
 import { VFile } from "vfile";
 import { DendronASTTypes } from "../types2";
 import { RemarkUtils } from "./utils";
+import { BacklinkOpts } from "./opts";
 
-/**
- * Options for the backlinks hover transformer. If using
- * ProcFlavor.BACKLINKS_PANEL_HOVER, then this must be set.
- */
-export type BacklinkOpts = {
-  /**
-   * How many lines before and after the backlink to show in the hover
-   */
-  linesOfContext: number;
 
-  /**
-   * The location of the backlink text
-   */
-  location: Position;
-};
 
 /**
  * Unified processor for rendering text in the backlinks hover control. This

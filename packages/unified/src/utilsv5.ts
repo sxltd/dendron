@@ -3,11 +3,9 @@ import {
   ConfigUtils,
   DendronError,
   DNoteRefLink,
-  DVault,
   ERROR_STATUS,
   getSlugger,
   DendronConfig,
-  NoteDicts,
   NotePropsMeta,
   OptionalExceptFor,
   ProcFlavor,
@@ -37,7 +35,7 @@ import { wrap } from "./rehype/wrap";
 import { Processor } from "unified";
 import { hierarchies } from "./remark";
 import { backlinks } from "./remark/backlinks";
-import { BacklinkOpts, backlinksHover } from "./remark/backlinksHover";
+import { backlinksHover } from "./remark/backlinksHover";
 import { blockAnchors } from "./remark/blockAnchors";
 import { dendronHoverPreview } from "./remark/dendronPreview";
 import { dendronPub } from "./remark/dendronPub";
@@ -46,13 +44,12 @@ import { hashtags } from "./remark/hashtag";
 import { noteRefsV2 } from "./remark/noteRefsV2";
 import { userTags } from "./remark/userTags";
 import { wikiLinks } from "./remark/wikiLinks";
-import { WikiLinksOpts, DendronPubOpts } from "./remark/opts";
 import { UnistNode } from "./types";
 import { DendronASTDest } from "./types2";
 import path from "path";
 import { Parent } from "unist";
 import emoji from 'remark-emoji';
-import { ProcDataFullV5, ProcDataUtils, ProcMode, ProcOptsV5 } from "./utilsprocdata";
+import { ProcDataFullV5, ProcDataUtils, ProcMode, ProcOptsV5, ProcDataFullOptsV5 } from "./utilsprocdata";
 
 export { ProcFlavor };
 
@@ -60,31 +57,7 @@ export { ProcFlavor };
 
 
 
-/**
- * Data to initialize the processor
- */
-export type ProcDataFullOptsV5 = {
-  vault: DVault;
-  fname: string;
-  dest: DendronASTDest;
-  config: DendronConfig;
-  vaults?: DVault[];
 
-  /**
-   * Check to see if we are in a note reference.
-   */
-  insideNoteRef?: boolean;
-  /**
-   * frontmatter variables exposed for substitution
-   */
-  fm?: any;
-  wikiLinksOpts?: WikiLinksOpts;
-  publishOpts?: DendronPubOpts;
-  backlinkHoverOpts?: BacklinkOpts;
-  wsRoot?: string;
-  noteToRender: NotePropsMeta;
-  noteCacheForRenderDict?: NoteDicts;
-};
 
 
 function checkProps({

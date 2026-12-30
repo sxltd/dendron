@@ -16,6 +16,9 @@ import variables from "remark-variables";
 import katex from "rehype-katex";
 import { Processor } from "unified";
 import { DendronASTDest } from "./types2";
+import { DendronPubOpts, WikiLinksOpts } from "./remark/opts";
+import { BacklinkOpts } from "./remark/opts";
+
 
 export { ProcFlavor };
 
@@ -79,6 +82,32 @@ export type ProcDataFullV5 = {
    */
   noteRefLvl: number;
 
+  noteToRender: NotePropsMeta;
+  noteCacheForRenderDict?: NoteDicts;
+};
+
+/**
+ * Data to initialize the processor
+ */
+export type ProcDataFullOptsV5 = {
+  vault: DVault;
+  fname: string;
+  dest: DendronASTDest;
+  config: DendronConfig;
+  vaults?: DVault[];
+
+  /**
+   * Check to see if we are in a note reference.
+   */
+  insideNoteRef?: boolean;
+  /**
+   * frontmatter variables exposed for substitution
+   */
+  fm?: any;
+  wikiLinksOpts?: WikiLinksOpts;
+  publishOpts?: DendronPubOpts;
+  backlinkHoverOpts?: BacklinkOpts;
+  wsRoot?: string;
   noteToRender: NotePropsMeta;
   noteCacheForRenderDict?: NoteDicts;
 };

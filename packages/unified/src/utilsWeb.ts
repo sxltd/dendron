@@ -35,9 +35,9 @@ import { hashtags } from "./remark/hashtag";
 import { userTags } from "./remark/userTags";
 import { wikiLinks } from "./remark/wikiLinks";
 import { DendronASTDest } from "./types2";
-import { MDUtilsV5, ProcDataFullOptsV5 } from "./utilsv5";
+import { MDUtilsV5 } from "./utilsv5";
 import { Processor } from "unified";
-import { ProcDataUtils, ProcMode, ProcOptsV5} from "./utilsprocdata";
+import { ProcDataUtils, ProcMode, ProcOptsV5, ProcDataFullOptsV5 } from "./utilsprocdata";
 
 /**
  * Special version of MDUtilsV5 to get preview working in the web extension.
