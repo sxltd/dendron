@@ -9,7 +9,8 @@ import {
 } from "@sxltd/common-all";
 import { HashTag } from "../types2";
 import { Decorator } from "./utils";
-import { DecorationWikilink, linkedNoteType } from "./wikilinks";
+import { linkedNoteType } from "./wikilinks";
+import { DecorationWikilink } from "./types";
 
 export type DecorationHashTag = DecorationWikilink & {
   color?: string;

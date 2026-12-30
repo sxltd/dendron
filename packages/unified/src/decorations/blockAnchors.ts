@@ -1,6 +1,7 @@
 import { position2VSCodeRange } from "@sxltd/common-all";
 import { BlockAnchor } from "../types";
-import { Decoration, DECORATION_TYPES, Decorator } from "./utils";
+import { Decorator } from "./utils";
+import { Decoration, DECORATION_TYPES } from "./types";
 
 export type DecorationBlockAnchor = Decoration & {
   type: DECORATION_TYPES.blockAnchor;

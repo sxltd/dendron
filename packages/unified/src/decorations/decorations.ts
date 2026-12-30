@@ -25,7 +25,8 @@ import {
 } from "../types2";
 import { decorateHashTag } from "./hashTags";
 import { decorateReference } from "./references";
-import { Decoration, DecoratorIn, DecoratorOut } from "./utils";
+import { DecoratorIn, DecoratorOut } from "./utils";
+import { Decoration } from "./types";
 import { decorateWikilink } from "./wikilinks";
 import { decorateFrontmatter } from "./frontmatter";
 import { decorateBlockAnchor } from "./blockAnchors";
