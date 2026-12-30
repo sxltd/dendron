@@ -12,7 +12,6 @@ import {
 } from "@sxltd/common-all";
 import { decorateUserTag } from "./userTags";
 import {
-  UserTag,
   BlockAnchor,
   WikiLinkNoteV4,
 } from "../types";
@@ -21,7 +20,8 @@ import {
   DendronASTTypes,
   DendronASTDest,
   NoteRefNoteV4,
-  HashTag
+  HashTag,
+  UserTag,
 } from "../types2";
 import { decorateHashTag } from "./hashTags";
 import { decorateReference } from "./references";

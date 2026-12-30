@@ -28,11 +28,16 @@ import {
   BlockAnchor,
   ExtendedImage,
   RehypeLinkData,
-  UserTag,
   VaultMissingBehavior,
   WikiLinkNoteV4,
 } from "../types";
-import { DendronASTTypes, DendronASTDest, NoteRefDataV4, HashTag } from "../types2";
+import { 
+  DendronASTTypes, 
+  DendronASTDest, 
+  NoteRefDataV4, 
+  HashTag,
+  UserTag,
+ } from "../types2";
 import {
   ProcDataFullOptsV5
 } from "../utilsv5";

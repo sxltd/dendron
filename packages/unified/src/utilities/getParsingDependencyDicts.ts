@@ -16,10 +16,9 @@ import _ from "lodash";
 import { Data, Node } from "unist";
 import visit from "unist-util-visit";
 import {
-  UserTag,
   WikiLinkNoteV4,
 } from "../types";
-import { DendronASTTypes, NoteRefNoteV4, HashTag} from "../types2";
+import { DendronASTTypes, NoteRefNoteV4, HashTag, UserTag} from "../types2";
 import { MDUtilsV5 } from "../utilsv5";
 
 /**

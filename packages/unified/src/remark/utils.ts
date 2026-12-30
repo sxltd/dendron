@@ -73,7 +73,6 @@ import {
   BlockAnchor,
   DendronASTRoot,
   ExtendedImage,
-  UserTag,
   WikiLinkNoteV4,
   WikiLinkProps,
 } from "../types";
@@ -83,6 +82,7 @@ import {
   DendronASTDest, 
   NoteRefNoteV4,
   HashTag,
+  UserTag,
 } from "../types2";
 import { MDUtilsV5 } from "../utilsv5";
 import { ProcFlavor, ProcMode } from "../utilsprocdata";

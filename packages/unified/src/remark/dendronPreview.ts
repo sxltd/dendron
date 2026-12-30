@@ -6,8 +6,8 @@ import { Node } from "unist";
 import visit from "unist-util-visit";
 import { VFile } from "vfile";
 import { AnchorUtils, RemarkUtils } from ".";
-import { UserTag, WikiLinkNoteV4 } from "../types";
-import { DendronASTTypes, HashTag } from "../types2";
+import { WikiLinkNoteV4 } from "../types";
+import { DendronASTTypes, HashTag, UserTag } from "../types2";
 import { URI, Utils } from "vscode-uri";
 import { ProcDataUtils } from "../utilsprocdata";
 
