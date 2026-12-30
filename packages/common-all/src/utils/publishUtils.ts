@@ -1,5 +1,5 @@
 import path from "path";
-import { ConfigUtils } from ".";
+import { ConfigUtils } from "./configUtils";
 import { DendronConfig, DendronSiteFM, NoteProps, SEOProps } from "../types";
 
 export class PublishUtils {
