@@ -148,7 +148,7 @@ export class SeedService {
     return { seed };
   }
 
-    /**
+  /**
    *
    * @param branch - optional branch to clone from
    * @returns
@@ -219,7 +219,6 @@ export class SeedService {
     const resp = this.registry.info({ id });
     return resp;
   }
-
 
   async removeSeed({
     id,
