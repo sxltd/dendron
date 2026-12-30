@@ -200,13 +200,6 @@ export class WorkspaceService implements Disposable, IWorkspaceService {
     }
   }
 
-  /**
-   * @deprecated: not applicable for self cotnained vaults
-   */
-  static getOrCreateConfig(wsRoot: string) {
-    return DConfig.getOrCreate(wsRoot);
-  }
-
   get config(): DendronConfig {
     // TODO: don't read all the time but cache
     const { error, data } = DConfig.readConfigAndApplyLocalOverrideSync(

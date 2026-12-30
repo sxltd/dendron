@@ -10,7 +10,7 @@ import {
   ConfigUtils,
   SeedVault,
 } from "@sxltd/common-all";
-import { DConfig, writeYAML } from "@sxltd/common-server";
+import { DConfig, simpleGit, writeYAML } from "@sxltd/common-server";
 import fs from "fs-extra";
 import _ from "lodash";
 import path from "path";
@@ -197,7 +197,7 @@ export class SeedService {
             error,
           };
         }
-        const config = WorkspaceService.getOrCreateConfig(wsRoot);
+        const config = DConfig.getOrCreate(wsRoot);
         const vaults = ConfigUtils.getVaults(config);
         const vaultPath = VaultUtils.getRelPath(vaults[0]);
         seed.root = vaultPath;
@@ -229,7 +229,7 @@ export class SeedService {
     onUpdatingWorkspace?: () => Promise<void>;
     onUpdatedWorkspace?: () => Promise<void>;
   }): Promise<SeedSvcResp> {
-    const config = WorkspaceService.getOrCreateConfig(this.wsRoot);
+    const config = DConfig.getOrCreate(this.wsRoot);
 
     const seeds = ConfigUtils.getWorkspace(config).seeds;
     if (!_.has(seeds, id)) {
@@ -293,13 +293,13 @@ export class SeedService {
   }
 
   isSeedInWorkspace(id: string): boolean {
-    const config = WorkspaceService.getOrCreateConfig(this.wsRoot);
+    const config = DConfig.getOrCreate(this.wsRoot);
     const vaults = ConfigUtils.getVaults(config);
     return undefined !== vaults.find((vault) => vault.seed === id);
   }
 
   getSeedVaultsInWorkspace(): SeedVault[] {
-    const config = WorkspaceService.getOrCreateConfig(this.wsRoot);
+    const config = DConfig.getOrCreate(this.wsRoot);
     const vaults = ConfigUtils.getVaults(config);
     return vaults.filter(VaultUtils.isSeed);
   }
