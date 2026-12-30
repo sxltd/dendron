@@ -20,7 +20,7 @@ import path from "path";
 import { Node, Parent } from "unist";
 // import { normalizev2 } from "../utils";
 import { RemarkUtils } from "./remark";
-import { DendronASTNode, DendronASTTypes } from "./types";
+import { DendronASTNode, DendronASTTypes } from "./types2";
 
 const toString = require("mdast-util-to-string");
 

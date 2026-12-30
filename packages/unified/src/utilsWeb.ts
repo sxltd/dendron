@@ -34,9 +34,10 @@ import { hashtags } from "./remark/hashtag";
 // import { noteRefsV2 } from "./remark/noteRefsV2";
 import { userTags } from "./remark/userTags";
 import { wikiLinks } from "./remark/wikiLinks";
-import { DendronASTDest } from "./types";
-import { MDUtilsV5, ProcDataFullOptsV5, ProcMode, ProcOptsV5 } from "./utilsv5";
+import { DendronASTDest } from "./types2";
+import { MDUtilsV5 } from "./utilsv5";
 import { Processor } from "unified";
+import { ProcDataUtils, ProcMode, ProcOptsV5, ProcDataFullOptsV5 } from "./utilsprocdata";
 
 /**
  * Special version of MDUtilsV5 to get preview working in the web extension.
@@ -205,7 +206,7 @@ export class MDUtilsV5Web {
     // apply plugins enabled by config
     // const config = data?.engine?.config as IntermediateDendronConfig;
     const shouldApplyPublishRules =
-      MDUtilsV5.shouldApplyPublishingRules(pRehype);
+      ProcDataUtils.shouldApplyPublishingRules(pRehype);
 
     // if (ConfigUtils.getEnableKatex(config, shouldApplyPublishRules)) {
     //   pRehype = pRehype.use(katex);

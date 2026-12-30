@@ -2,15 +2,13 @@ import type {
   IDendronError,
   NonOptional,
   NoteProps,
-  Decoration,
   DendronConfig,
   ReducedDEngine,
 } from "@sxltd/common-all";
 import { Node } from "hast";
-import { DendronASTNode } from "../types";
+import { DendronASTNode } from "../types2";
+import { Decoration } from "./types";
 
-export { DECORATION_TYPES } from "@sxltd/common-all";
-export type { Decoration };
 
 export type DecoratorOut<D extends Decoration = Decoration> = {
   decorations: D[];

@@ -69,20 +69,23 @@ import visit from "unist-util-visit";
 import { VFile } from "vfile";
 import { SiteUtils } from "../SiteUtils";
 import {
-  Anchor,
-  BlockAnchor,
-  DendronASTDest,
-  DendronASTNode,
   DendronASTRoot,
-  DendronASTTypes,
-  ExtendedImage,
-  HashTag,
-  NoteRefNoteV4,
-  UserTag,
-  WikiLinkNoteV4,
   WikiLinkProps,
 } from "../types";
-import { MDUtilsV5, ProcFlavor, ProcMode } from "../utilsv5";
+import { 
+  DendronASTNode, 
+  DendronASTTypes, 
+  DendronASTDest, 
+  NoteRefNoteV4,
+  HashTag,
+  UserTag,
+  WikiLinkNoteV4,
+  ExtendedImage,
+  BlockAnchor,
+  Anchor
+} from "../types2";
+import { MDUtilsV5 } from "../utilsv5";
+import { ProcFlavor, ProcMode } from "../utilsprocdata";
 import { getFrontmatterTags, parseFrontmatter } from "../yaml";
 
 const toString = require("mdast-util-to-string");

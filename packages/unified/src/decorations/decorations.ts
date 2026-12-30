@@ -12,22 +12,24 @@ import {
 } from "@sxltd/common-all";
 import { decorateUserTag } from "./userTags";
 import {
-  DendronASTDest,
   DendronASTNode,
   DendronASTTypes,
-  UserTag,
-  BlockAnchor,
-  HashTag,
+  DendronASTDest,
   NoteRefNoteV4,
+  HashTag,
+  UserTag,
   WikiLinkNoteV4,
-} from "../types";
+  BlockAnchor
+} from "../types2";
 import { decorateHashTag } from "./hashTags";
 import { decorateReference } from "./references";
-import { Decoration, DecoratorIn, DecoratorOut } from "./utils";
+import { DecoratorIn, DecoratorOut } from "./utils";
+import { Decoration } from "./types";
 import { decorateWikilink } from "./wikilinks";
 import { decorateFrontmatter } from "./frontmatter";
 import { decorateBlockAnchor } from "./blockAnchors";
-import { MDUtilsV5, ProcMode } from "../utilsv5";
+import { MDUtilsV5 } from "../utilsv5";
+import { ProcMode } from "../utilsprocdata";
 import { FrontmatterContent } from "mdast";
 import {
   checkAndWarnBadFrontmatter,
@@ -35,7 +37,7 @@ import {
 } from "./diagnostics";
 import _ from "lodash";
 import visit from "unist-util-visit";
-import { MdastUtils } from "..";
+import { MdastUtils } from "../utils";
 
 /** Dispatches the correct decorator based on the type of AST node. */
 function runDecorator(

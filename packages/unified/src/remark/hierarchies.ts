@@ -12,9 +12,9 @@ import { Node } from "unist";
 import u from "unist-builder";
 import visit from "unist-util-visit";
 import { HierarchyUtils } from "../HierarchyUtils";
-import { DendronASTDest, DendronASTTypes, WikiLinkNoteV4 } from "../types";
-import { MDUtilsV5 } from "../utilsv5";
+import { DendronASTTypes, DendronASTDest, WikiLinkNoteV4 } from "../types2";
 import { frontmatterTag2WikiLinkNoteV4, RemarkUtils } from "./utils";
+import { ProcDataUtils } from "../utilsprocdata";
 
 type PluginOpts = {
   hierarchyDisplayTitle?: string;
@@ -64,11 +64,11 @@ function footnoteDef2html(definition: FootnoteDefinition) {
 // eslint-disable-next-line func-names
 const plugin: Plugin = function (this: Unified.Processor, _opts?: PluginOpts) {
   const proc = this;
-  const { config } = MDUtilsV5.getProcData(this);
+  const { config } = ProcDataUtils.getProcData(this);
   let hierarchyDisplayTitle =
     config?.publishing.hierarchyDisplayTitle || "Children";
   let hierarchyDisplay = config?.publishing.enableHierarchyDisplay;
-  if (MDUtilsV5.shouldApplyPublishingRules(proc)) {
+  if (ProcDataUtils.shouldApplyPublishingRules(proc)) {
     const hierarchyConfigForPublishing =
       ConfigUtils.getHierarchyDisplayConfigForPublishing(config);
     hierarchyDisplay = hierarchyConfigForPublishing.hierarchyDisplay;
@@ -82,7 +82,7 @@ const plugin: Plugin = function (this: Unified.Processor, _opts?: PluginOpts) {
 
   function transformer(tree: Node): void {
     const root = tree as Root;
-    const { fname, dest, config, insideNoteRef } = MDUtilsV5.getProcData(proc);
+    const { fname, dest, config, insideNoteRef } = ProcDataUtils.getProcData(proc);
     let addedBreak = false;
 
     if (dest !== DendronASTDest.HTML) {
@@ -139,20 +139,20 @@ const plugin: Plugin = function (this: Unified.Processor, _opts?: PluginOpts) {
       return;
     }
     const { noteToRender, noteCacheForRenderDict } =
-      MDUtilsV5.getProcData(proc);
+      ProcDataUtils.getProcData(proc);
 
     const note = noteToRender;
 
     // check if v5 is active
-    if (MDUtilsV5.isV5Active(proc)) {
-      const resp = MDUtilsV5.getProcData(proc);
+    if (ProcDataUtils.isV5Active(proc)) {
+      const resp = ProcDataUtils.getProcData(proc);
       hierarchyDisplay = ConfigUtils.getEnableChildLinks(resp.config, { note });
     }
 
     /** Add frontmatter tags, if any, ahead of time. This way wikilink compiler will pick them up and render them. */
     function addTags() {
       const shouldApplyPublishRules =
-        MDUtilsV5.shouldApplyPublishingRules(proc);
+        ProcDataUtils.shouldApplyPublishingRules(proc);
       const enableFrontmatterTags = ConfigUtils.getEnableFrontmatterTags({
         config,
         shouldApplyPublishRules,

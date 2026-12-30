@@ -1,0 +1,104 @@
+import {
+  NoteProps,
+  DNoteRefLink,
+  DendronASTDest,
+} from "@sxltd/common-all";
+import { Parent, Image, Heading } from "mdast";
+
+
+export { DendronASTDest };
+
+
+export type DendronASTNode = Parent & {
+  notes?: NoteProps[];
+  children?: Parent["children"] | DendronASTNode[];
+};
+
+export enum DendronASTTypes {
+  WIKI_LINK = "wikiLink",
+  REF_LINK_V2 = "refLinkV2",
+  BLOCK_ANCHOR = "blockAnchor",
+  HASHTAG = "hashtag",
+  USERTAG = "usertag",
+  EXTENDED_IMAGE = "extendedImage",
+  // Not dendron-specific, included here for convenience
+  ROOT = "root",
+  HEADING = "heading",
+  LIST = "list",
+  LIST_ITEM = "listItem",
+  PARAGRAPH = "paragraph",
+  TEXT = "text",
+  TABLE = "table",
+  TABLE_ROW = "tableRow",
+  TABLE_CELL = "tableCell",
+  IMAGE = "image",
+  FRONTMATTER = "yaml",
+  LINK = "link",
+  CODE = "code",
+  INLINE_CODE = "inlineCode",
+  FOOTNOTE_DEFINITION = "footnoteDefinition",
+  FOOTNOTE_REFERENCE = "footnoteReference",
+  HTML = "html",
+  YAML = "yaml",
+}
+
+export type NoteRefDataV4 = {
+  link: DNoteRefLink;
+  vaultName?: string;
+};
+
+
+export type NoteRefNoteV4 = Omit<DendronASTNode, "children"> & {
+  type: DendronASTTypes.REF_LINK_V2;
+  value: string;
+  data: NoteRefDataV4;
+};
+
+/** Hashtag tags, like `#foo.bar`, a shorthand for `[[tags.foo.bar]]` */
+export type HashTag = DendronASTNode & {
+  type: DendronASTTypes.HASHTAG;
+  /** The fname that the hashtag actually references, like `tags.foo.bar` */
+  fname: string;
+  /** The full test of the hashtag, like `#foo.bar` */
+  value: string;
+};
+
+/** User tags, like `@Hamilton.Margaret`, a shorthand for `[[user.Hamilton.Margaret]]` */
+export type UserTag = DendronASTNode & {
+  type: DendronASTTypes.USERTAG;
+  /** The fname that the hashtag actually references, like `user.Hamilton.Margaret` */
+  fname: string;
+  /** The full test of the hashtag, like `@Hamilton.Margaret` */
+  value: string;
+};
+
+// --- NODES
+
+
+export type WikiLinkNoteV4 = Omit<DendronASTNode, "children"> & {
+  type: DendronASTTypes.WIKI_LINK;
+  value: string;
+  data: WikiLinkDataV4;
+};
+
+export type WikiLinkDataV4 = {
+  alias: string;
+  anchorHeader?: string;
+  prefix?: string;
+  vaultName?: string;
+  /** Denotes a same file link, for example `[[#anchor]]` */
+  sameFile?: boolean;
+};
+
+export type ExtendedImage = DendronASTNode &
+  Image & {
+    /** User provided props, to set things like width and height. */
+    props: { [key: string]: any };
+  };
+
+export type BlockAnchor = DendronASTNode & {
+  type: DendronASTTypes.BLOCK_ANCHOR;
+  id: string;
+};
+
+export type Anchor = BlockAnchor | Heading;

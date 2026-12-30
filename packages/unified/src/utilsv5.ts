@@ -3,11 +3,9 @@ import {
   ConfigUtils,
   DendronError,
   DNoteRefLink,
-  DVault,
   ERROR_STATUS,
   getSlugger,
   DendronConfig,
-  NoteDicts,
   NotePropsMeta,
   OptionalExceptFor,
   ProcFlavor,
@@ -37,110 +35,30 @@ import { wrap } from "./rehype/wrap";
 import { Processor } from "unified";
 import { hierarchies } from "./remark";
 import { backlinks } from "./remark/backlinks";
-import { BacklinkOpts, backlinksHover } from "./remark/backlinksHover";
+import { backlinksHover } from "./remark/backlinksHover";
 import { blockAnchors } from "./remark/blockAnchors";
 import { dendronHoverPreview } from "./remark/dendronPreview";
-import { dendronPub, DendronPubOpts } from "./remark/dendronPub";
+import { dendronPub } from "./remark/dendronPub";
 import { extendedImage } from "./remark/extendedImage";
 import { hashtags } from "./remark/hashtag";
 import { noteRefsV2 } from "./remark/noteRefsV2";
 import { userTags } from "./remark/userTags";
-import { wikiLinks, WikiLinksOpts } from "./remark/wikiLinks";
-import { DendronASTDest, UnistNode } from "./types";
+import { wikiLinks } from "./remark/wikiLinks";
+import { UnistNode } from "./types";
+import { DendronASTDest } from "./types2";
 import path from "path";
 import { Parent } from "unist";
 import emoji from 'remark-emoji';
+import { ProcDataFullV5, ProcDataUtils, ProcMode, ProcOptsV5, ProcDataFullOptsV5 } from "./utilsprocdata";
 
 export { ProcFlavor };
 
-/**
- * What mode a processor should run in
- */
-export enum ProcMode {
-  /**
-   * Expect no properties from {@link ProcDataFullV5} when running the processor
-   */
-  NO_DATA = "NO_DATA",
-  /**
-   * Expect all properties from {@link ProcDataFullV5} when running the processor
-   */
-  FULL = "all data",
-  /**
-   * Running processor in import mode. Notes don't exist. Used for import pods like {@link MarkdownPod}
-   * where notes don't exist in the engine prior to import.
-   */
-  IMPORT = "IMPORT",
-}
 
-/**
- * Options for how processor should function
- */
-export type ProcOptsV5 = {
-  /**
-   * Determines what information is passed in to `Proc`
-   */
-  mode: ProcMode;
-  /**
-   * Don't attach compiler if `parseOnly`
-   */
-  parseOnly?: boolean;
-  /**
-   * Are we using specific variant of processor
-   */
-  flavor?: ProcFlavor;
-};
 
-/**
- * Data to initialize the processor
- */
-export type ProcDataFullOptsV5 = {
-  vault: DVault;
-  fname: string;
-  dest: DendronASTDest;
-  config: DendronConfig;
-  vaults?: DVault[];
 
-  /**
-   * Check to see if we are in a note reference.
-   */
-  insideNoteRef?: boolean;
-  /**
-   * frontmatter variables exposed for substitution
-   */
-  fm?: any;
-  wikiLinksOpts?: WikiLinksOpts;
-  publishOpts?: DendronPubOpts;
-  backlinkHoverOpts?: BacklinkOpts;
-  wsRoot?: string;
-  noteToRender: NotePropsMeta;
-  noteCacheForRenderDict?: NoteDicts;
-};
 
-/**
- * Data from the processor
- */
-export type ProcDataFullV5 = {
-  // main properties that are configured when processor is created
-  vault: DVault;
-  fname: string;
-  dest: DendronASTDest;
-  wsRoot: string;
-  vaults: DVault[];
 
-  // derived: unless passed in, these come from engine or are set by
-  // other unified plugins
-  config: DendronConfig;
-  insideNoteRef?: boolean;
 
-  fm?: any;
-  /**
-   * Keep track of current note ref level
-   */
-  noteRefLvl: number;
-
-  noteToRender: NotePropsMeta;
-  noteCacheForRenderDict?: NoteDicts;
-};
 
 function checkProps({
   requiredProps,
@@ -212,15 +130,8 @@ export class MDUtilsV5 {
     return REF_CACHE;
   }
 
-  static getProcOpts(proc: Processor): ProcOptsV5 {
-    const _data = proc.data("dendronProcOptsv5") as ProcOptsV5;
-    return _data || {};
-  }
 
-  static getProcData(proc: Processor): ProcDataFullV5 {
-    const _data = proc.data("dendronProcDatav5") as ProcDataFullV5;
-    return _data || {};
-  }
+
 
   static setNoteRefLvl(proc: Processor, lvl: number) {
     return this.setProcData(proc, { noteRefLvl: lvl });
@@ -236,16 +147,8 @@ export class MDUtilsV5 {
     return proc.data("dendronProcOptsv5", { ..._data, ...opts });
   }
 
-  static isV5Active(proc: Processor) {
-    return !_.isUndefined(this.getProcOpts(proc).mode);
-  }
 
-  static shouldApplyPublishingRules(proc: Processor): boolean {
-    return (
-      this.getProcData(proc).dest === DendronASTDest.HTML &&
-      this.getProcOpts(proc).flavor === ProcFlavor.PUBLISHING
-    );
-  }
+
 
   static getFM(opts: { note: NotePropsMeta }) {
     const { note } = opts;
@@ -354,7 +257,7 @@ export class MDUtilsV5 {
             insertTitle = false;
           } else {
             const shouldApplyPublishRules =
-              MDUtilsV5.shouldApplyPublishingRules(proc);
+              ProcDataUtils.shouldApplyPublishingRules(proc);
             insertTitle = ConfigUtils.getEnableFMTitle(
               data.config,
               shouldApplyPublishRules
@@ -371,7 +274,7 @@ export class MDUtilsV5 {
           });
 
           const shouldApplyPublishRules =
-            MDUtilsV5.shouldApplyPublishingRules(proc);
+            ProcDataUtils.shouldApplyPublishingRules(proc);
 
           if (ConfigUtils.getEnableKatex(config, shouldApplyPublishRules)) {
             proc = proc.use(math);
@@ -406,7 +309,7 @@ export class MDUtilsV5 {
         // add additional plugins
         const config = data.config as DendronConfig;
         const shouldApplyPublishRules =
-          MDUtilsV5.shouldApplyPublishingRules(proc);
+          ProcDataUtils.shouldApplyPublishingRules(proc);
 
         if (ConfigUtils.getEnableKatex(config, shouldApplyPublishRules)) {
           proc = proc.use(math);
@@ -440,7 +343,7 @@ export class MDUtilsV5 {
 
     // apply plugins enabled by config
     const shouldApplyPublishRules =
-      MDUtilsV5.shouldApplyPublishingRules(pRehype);
+      ProcDataUtils.shouldApplyPublishingRules(pRehype);
 
     const { insideNoteRef } = data;
     if (ConfigUtils.getEnableKatex(data.config, shouldApplyPublishRules)) {

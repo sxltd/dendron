@@ -26,34 +26,31 @@ import { html, paragraph, root } from "mdast-builder";
 import { Eat } from "remark-parse";
 import Unified, { Plugin, Processor } from "unified";
 import { Data, Node, Parent } from "unist";
-import { MdastUtils } from "..";
 import { RemarkUtils } from "../remark";
 import { SiteUtils } from "../SiteUtils";
 import {
-  DendronASTDest,
+  NoteRefNoteRawV4,
+} from "../types";
+import {
   DendronASTNode,
   DendronASTTypes,
-  NoteRefNoteRawV4,
-  NoteRefNoteV4,
-} from "../types";
-import { ParentWithIndex } from "../utils";
-import { getRefId, MDUtilsV5, ProcMode } from "../utilsv5";
+  DendronASTDest,
+  NoteRefNoteV4
+} from "../types2"
+import { ParentWithIndex, MdastUtils} from "../utils";
+import { getRefId, MDUtilsV5 } from "../utilsv5";
 import { LinkUtils } from "./utils";
-import { WikiLinksOpts } from "./wikiLinks";
+import { ProcDataUtils, ProcMode } from "../utilsprocdata";
+import { NoteRefsOptsV2 } from "./opts";
 
 const LINK_REGEX = /^!\[\[(.+?)\]\]/;
 
-type PluginOpts = CompilerOpts;
 
-type CompilerOpts = {
-  prettyRefs?: boolean;
-  wikiLinkOpts?: WikiLinksOpts;
-};
 
 type ConvertNoteRefOpts = {
   link: DNoteRefLink;
   proc: Unified.Processor;
-  compilerOpts: CompilerOpts;
+  compilerOpts: NoteRefsOptsV2;
 };
 
 type ConvertNoteRefHelperOpts = ConvertNoteRefOpts & {
@@ -128,7 +125,7 @@ export function isEndBlockAnchorId(anchorId: string) {
 }
 
 function shouldRenderPretty({ proc }: { proc: Processor }): boolean {
-  const procData = MDUtilsV5.getProcData(proc);
+  const procData = ProcDataUtils.getProcData(proc);
   const { config, dest, noteToRender } = procData;
 
   // pretty refs not valid for regular markdown
@@ -141,7 +138,7 @@ function shouldRenderPretty({ proc }: { proc: Processor }): boolean {
   // The note that contains this reference might override the pretty refs option
   // for references inside it.
   const containingNote = noteToRender;
-  const shouldApplyPublishRules = MDUtilsV5.shouldApplyPublishingRules(proc);
+  const shouldApplyPublishRules = ProcDataUtils.shouldApplyPublishingRules(proc);
 
   let prettyRefs =
     ConfigUtils.getEnablePrettyRefs(config, {
@@ -157,8 +154,8 @@ function shouldRenderPretty({ proc }: { proc: Processor }): boolean {
   return prettyRefs;
 }
 
-const plugin: Plugin = function (this: Unified.Processor, opts?: PluginOpts) {
-  const procOptsV5 = MDUtilsV5.getProcOpts(this);
+const plugin: Plugin = function (this: Unified.Processor, opts?: NoteRefsOptsV2) {
+  const procOptsV5 = ProcDataUtils.getProcOpts(this);
 
   attachParser(this);
   if (this.Compiler != null && !procOptsV5.parseOnly) {
@@ -172,7 +169,7 @@ function attachParser(proc: Unified.Processor) {
   }
 
   function inlineTokenizerV5(eat: Eat, value: string) {
-    const procOpts = MDUtilsV5.getProcOpts(proc);
+    const procOpts = ProcDataUtils.getProcOpts(proc);
     const match = LINK_REGEX.exec(value);
     if (match) {
       const linkMatch = match[1].trim();
@@ -191,7 +188,7 @@ function attachParser(proc: Unified.Processor) {
         const link = LinkUtils.parseNoteRef(linkMatch);
         // If the link is same file [[#header]], it's implicitly to the same file it's located in
         if (link.from?.fname === "") {
-          link.from.fname = MDUtilsV5.getProcData(proc).fname;
+          link.from.fname = ProcDataUtils.getProcData(proc).fname;
         }
         const { value } = LinkUtils.parseLink(linkMatch);
         const refNote: NoteRefNoteV4 = {
@@ -217,10 +214,10 @@ function attachParser(proc: Unified.Processor) {
   return Parser;
 }
 
-function attachCompiler(proc: Unified.Processor, _opts?: CompilerOpts) {
+function attachCompiler(proc: Unified.Processor, _opts?: NoteRefsOptsV2) {
   const Compiler = proc.Compiler;
   const visitors = Compiler.prototype.visitors;
-  const { dest } = MDUtilsV5.getProcData(proc);
+  const { dest } = ProcDataUtils.getProcData(proc);
 
   if (visitors) {
     visitors.refLinkV2 = (node: NoteRefNoteV4) => {
@@ -246,7 +243,7 @@ export function convertNoteRefToHAST(
 ): { error: DendronError | undefined; data: Parent[] | undefined } {
   const errors: IDendronError[] = [];
   const { link, proc, compilerOpts, procOpts } = opts;
-  const procData = MDUtilsV5.getProcData(proc);
+  const procData = ProcDataUtils.getProcData(proc);
   const { noteRefLvl: refLvl } = procData;
   /**
    * Takes a note ref and processes it into HAST
@@ -293,7 +290,7 @@ export function convertNoteRefToHAST(
         let useId = wikiLinkOpts?.useId;
         if (
           useId === undefined &&
-          MDUtilsV5.isV5Active(proc) &&
+          ProcDataUtils.isV5Active(proc) &&
           dest === DendronASTDest.HTML
         ) {
           useId = true;
@@ -308,7 +305,7 @@ export function convertNoteRefToHAST(
 
         let isPublished = true;
         if (dest === DendronASTDest.HTML) {
-          if (!MDUtilsV5.isV5Active(proc)) {
+          if (!ProcDataUtils.isV5Active(proc)) {
             suffix = ".html";
           }
           if (note.custom?.permalink === "/") {
@@ -317,8 +314,8 @@ export function convertNoteRefToHAST(
           }
           // check if we need to check publishign rules
           if (
-            MDUtilsV5.isV5Active(proc) &&
-            !MDUtilsV5.shouldApplyPublishingRules(proc)
+            ProcDataUtils.isV5Active(proc) &&
+            !ProcDataUtils.shouldApplyPublishingRules(proc)
           ) {
             isPublished = true;
           } else {
@@ -343,7 +340,7 @@ export function convertNoteRefToHAST(
         // publishing
 
         if (
-          MDUtilsV5.getProcOpts(proc).flavor === ProcFlavor.PUBLISHING &&
+          ProcDataUtils.getProcOpts(proc).flavor === ProcFlavor.PUBLISHING &&
           !procData.insideNoteRef &&
           config.dev?.enableExperimentalIFrameNoteRef === true
         ) {
@@ -384,7 +381,7 @@ export function convertNoteRefToHAST(
     wsRoot,
     noteCacheForRenderDict,
   } = procData;
-  const shouldApplyPublishRules = MDUtilsV5.shouldApplyPublishingRules(proc);
+  const shouldApplyPublishRules = ProcDataUtils.shouldApplyPublishingRules(proc);
   const { wikiLinkOpts } = compilerOpts;
 
   const prettyRefs = shouldRenderPretty({ proc });
@@ -744,7 +741,7 @@ function convertNoteRefToMDAST(
 ): Required<RespV2<Parent>> {
   const { proc, refLvl, link, note } = opts;
   let noteRefProc: Processor;
-  const { config, noteCacheForRenderDict } = MDUtilsV5.getProcData(proc);
+  const { config, noteCacheForRenderDict } = ProcDataUtils.getProcData(proc);
 
   // Create a new proc to parse the reference; set the fname accordingly.
   // NOTE: a new proc is created here instead of using the proc() copy
@@ -752,14 +749,14 @@ function convertNoteRefToMDAST(
   // engine state in proc.data
   noteRefProc = MDUtilsV5.procRemarkFull(
     {
-      ...MDUtilsV5.getProcData(proc),
+      ...ProcDataUtils.getProcData(proc),
       insideNoteRef: true,
       fname: note.fname,
       vault: note.vault,
       noteCacheForRenderDict,
       config,
     },
-    MDUtilsV5.getProcOpts(proc)
+    ProcDataUtils.getProcOpts(proc)
   );
 
   noteRefProc = noteRefProc.data("fm", MDUtilsV5.getFM({ note }));
@@ -1054,4 +1051,3 @@ ${linkLine}
 }
 
 export { plugin as noteRefsV2 };
-export { PluginOpts as NoteRefsOptsV2 };

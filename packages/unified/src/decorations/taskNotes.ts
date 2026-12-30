@@ -7,7 +7,7 @@ import {
   VSRange,
 } from "@sxltd/common-all";
 import _ from "lodash";
-import { Decoration, DECORATION_TYPES } from "./utils";
+import { Decoration, DECORATION_TYPES } from "./types";
 
 export type DecorationTaskNote = Decoration & {
   type: DECORATION_TYPES.taskNote;

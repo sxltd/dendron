@@ -5,3 +5,5 @@ export * from "./utilsv5";
 export * from "./utilsWeb";
 export * from "./decorations";
 export * from "./utilities";
+export * from "./types2";
+export * from "./utilsprocdata";

@@ -8,3 +8,4 @@ export * from "./references";
 export * from "./taskNotes";
 export * from "./userTags";
 export * from "./wikilinks";
+export * from "./types";

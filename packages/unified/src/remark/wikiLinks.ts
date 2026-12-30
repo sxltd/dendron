@@ -11,14 +11,15 @@ import {
 import _ from "lodash";
 import { Eat } from "remark-parse";
 import Unified, { Plugin } from "unified";
-import {
-  DendronASTDest,
-  DendronASTTypes,
-  WikiLinkDataV4,
-  WikiLinkNoteV4,
-} from "../types";
-import { MDUtilsV5, ProcMode } from "../utilsv5";
+import { 
+  DendronASTDest, 
+  DendronASTTypes, 
+  WikiLinkDataV4, 
+  WikiLinkNoteV4 
+} from "../types2";
 import { addError, getNoteOrError, LinkUtils } from "./utils";
+import { ProcDataUtils, ProcMode } from "../utilsprocdata";
+import { WikiLinksOpts } from "./opts";
 
 export const LINK_REGEX = /^\[\[([^\]\n]+)\]\]/;
 /**
@@ -43,20 +44,15 @@ export const matchWikiLink = (text: string) => {
   return false;
 };
 
-type PluginOpts = CompilerOpts;
+type PluginOpts = WikiLinksOpts;
 
-type CompilerOpts = {
-  convertObsidianLinks?: boolean;
-  useId?: boolean;
-  prefix?: string;
-  convertLinks?: boolean;
-};
+
 
 function normalizeSpaces(link: string) {
   return link.replace(/ /g, "%20");
 }
 
-const plugin: Plugin<[CompilerOpts?]> = function (
+const plugin: Plugin<[WikiLinksOpts?]> = function (
   this: Unified.Processor,
   opts?: PluginOpts
 ) {
@@ -66,7 +62,7 @@ const plugin: Plugin<[CompilerOpts?]> = function (
   }
 };
 
-function attachCompiler(proc: Unified.Processor, opts?: CompilerOpts) {
+function attachCompiler(proc: Unified.Processor, opts?: WikiLinksOpts) {
   const copts = _.defaults(opts || {}, {
     convertObsidianLinks: false,
     useId: false,
@@ -75,7 +71,7 @@ function attachCompiler(proc: Unified.Processor, opts?: CompilerOpts) {
   const visitors = Compiler.prototype.visitors;
   if (visitors) {
     visitors.wikiLink = function (node: WikiLinkNoteV4) {
-      const pOpts = MDUtilsV5.getProcOpts(proc);
+      const pOpts = ProcDataUtils.getProcOpts(proc);
       const data = node.data;
       let value = node.value;
       const { anchorHeader } = data;
@@ -91,12 +87,12 @@ function attachCompiler(proc: Unified.Processor, opts?: CompilerOpts) {
       }
 
       const { dest, noteCacheForRenderDict, vaults, config } =
-        MDUtilsV5.getProcData(proc);
+        ProcDataUtils.getProcData(proc);
 
       let alias = data.alias;
 
       const shouldApplyPublishingRules =
-        MDUtilsV5.shouldApplyPublishingRules(proc);
+        ProcDataUtils.shouldApplyPublishingRules(proc);
       const enableNoteTitleForLink = ConfigUtils.getEnableNoteTitleForLink(
         config,
         shouldApplyPublishingRules
@@ -146,7 +142,7 @@ function attachCompiler(proc: Unified.Processor, opts?: CompilerOpts) {
 
       if (copts.useId && dest === DendronASTDest.HTML) {
         let notes;
-        const { noteCacheForRenderDict } = MDUtilsV5.getProcData(proc);
+        const { noteCacheForRenderDict } = ProcDataUtils.getProcData(proc);
         // TODO: Consolidate logic.
         if (noteCacheForRenderDict) {
           // TODO: Add vault filter
@@ -192,7 +188,7 @@ function attachParser(proc: Unified.Processor) {
   }
 
   function parseLink(linkMatch: string) {
-    const pOpts = MDUtilsV5.getProcOpts(proc);
+    const pOpts = ProcDataUtils.getProcOpts(proc);
     linkMatch = NoteUtils.normalizeFname(linkMatch);
     const out = LinkUtils.parseLinkV2({
       linkString: linkMatch,
@@ -205,7 +201,7 @@ function attachParser(proc: Unified.Processor) {
       return out;
     }
 
-    const procData = MDUtilsV5.getProcData(proc);
+    const procData = ProcDataUtils.getProcData(proc);
     const { fname } = procData;
 
     if (!out.value) {
@@ -251,4 +247,3 @@ function attachParser(proc: Unified.Processor) {
 }
 
 export { plugin as wikiLinks };
-export { PluginOpts as WikiLinksOpts };

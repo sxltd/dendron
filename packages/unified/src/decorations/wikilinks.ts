@@ -1,7 +1,6 @@
 import {
   containsNonDendronUri,
   DendronError,
-  DNoteRefLink,
   DVault,
   getTextRange,
   IDendronError,
@@ -15,21 +14,12 @@ import {
 import _ from "lodash";
 import { AnchorUtils } from "../remark";
 import { isBeginBlockAnchorId, isEndBlockAnchorId } from "../remark/noteRefsV2";
-import { WikiLinkNoteV4 } from "../types";
+import { WikiLinkNoteV4 } from "../types2";
 import { decorateTaskNote, DecorationTaskNote } from "./taskNotes";
-import { Decoration, DECORATION_TYPES, Decorator } from "./utils";
+import { Decorator } from "./utils";
+import { DecorationWikilink, Decoration, DECORATION_TYPES } from "./types";
 
-export type DecorationWikilink = WikiLinkDecorator | NoteRefDecorator;
 
-export type WikiLinkDecorator = Decoration & {
-  type: DECORATION_TYPES.wikiLink | DECORATION_TYPES.brokenWikilink;
-};
-
-export type NoteRefDecorator = Required<
-  Decoration<{ link: DNoteRefLink; noteMeta?: NotePropsMeta }>
-> & {
-  type: DECORATION_TYPES.noteRef | DECORATION_TYPES.brokenNoteRef;
-};
 export type DecorationAlias = Decoration & {
   type: DECORATION_TYPES.alias;
 };

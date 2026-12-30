@@ -7,7 +7,8 @@ import {
 } from "@sxltd/common-all";
 import { FrontmatterContent } from "mdast";
 import { decorateTag, DecorationHashTag } from "./hashTags";
-import { Decoration, DECORATION_TYPES, Decorator } from "./utils";
+import { Decorator } from "./utils";
+import { Decoration, DECORATION_TYPES } from "./types";
 import _ from "lodash";
 import { getFrontmatterTags, parseFrontmatter } from "../yaml";
 

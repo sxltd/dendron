@@ -25,43 +25,31 @@ import visitParents from "unist-util-visit-parents";
 import { VFile } from "vfile";
 import { SiteUtils } from "../SiteUtils";
 import {
-  BlockAnchor,
-  DendronASTDest,
-  DendronASTTypes,
-  ExtendedImage,
-  HashTag,
-  NoteRefDataV4,
   RehypeLinkData,
-  UserTag,
   VaultMissingBehavior,
-  WikiLinkNoteV4,
 } from "../types";
-import {
-  MDUtilsV5,
-  ProcDataFullOptsV5,
-  ProcMode,
-  ProcOptsV5,
-} from "../utilsv5";
+import { 
+  DendronASTTypes, 
+  DendronASTDest, 
+  NoteRefDataV4, 
+  HashTag,
+  UserTag,
+  WikiLinkNoteV4,
+  ExtendedImage,
+  BlockAnchor
+ } from "../types2";
 import { blockAnchor2html } from "./blockAnchors";
 import { extendedImage2html } from "./extendedImage";
-import { convertNoteRefToHAST, NoteRefsOptsV2 } from "./noteRefsV2";
+import { convertNoteRefToHAST } from "./noteRefsV2";
+import { DendronPubOpts } from "./opts";
 import {
   addError,
   hashTag2WikiLinkNoteV4,
   RemarkUtils,
   userTag2WikiLinkNoteV4,
 } from "./utils";
+import { ProcDataUtils, ProcMode, ProcOptsV5, ProcDataFullOptsV5 } from "../utilsprocdata";
 
-type PluginOpts = NoteRefsOptsV2 & {
-  assetsPrefix?: string;
-  insertTitle?: boolean;
-  /**
-   * Don't publish pages that are dis-allowd by dendron.yml
-   */
-  transformNoPublish?: boolean;
-  /** Don't display randomly generated colors for tags, only display color if it's explicitly set by the user. */
-  noRandomlyColoredTags?: boolean;
-};
 
 /**
  * Get the vault name, either from processor or passed in vaultName
@@ -152,13 +140,13 @@ class NodeUrlHandler {
 
   static handle(
     node: Image | Link,
-    { proc, cOpts }: DendronUnifiedHandlerHandleOpts<PluginOpts>
+    { proc, cOpts }: DendronUnifiedHandlerHandleOpts<DendronPubOpts>
   ): { node: Image | Link; nextAction?: DendronUnifiedHandlerNextAction } {
     if (!isWebUri(node.url) && !NodeUrlHandler.isSamePageHeaderUrl(node.url)) {
-      const { config } = MDUtilsV5.getProcData(proc);
+      const { config } = ProcDataUtils.getProcData(proc);
       //handle assetPrefix
       const publishingConfig = ConfigUtils.getPublishing(config);
-      const assetsPrefix = MDUtilsV5.isV5Active(proc)
+      const assetsPrefix = ProcDataUtils.isV5Active(proc)
         ? publishingConfig.assetsPrefix
         : cOpts?.assetsPrefix;
 
@@ -170,8 +158,8 @@ class NodeUrlHandler {
 }
 
 function shouldInsertTitle({ proc }: { proc: Processor }) {
-  const data = MDUtilsV5.getProcData(proc);
-  const opts = MDUtilsV5.getProcOpts(proc);
+  const data = ProcDataUtils.getProcData(proc);
+  const opts = ProcDataUtils.getProcOpts(proc);
   const isNoteRef = !_.isNumber(data.noteRefLvl) && data.noteRefLvl > 0;
   let insertTitle;
   if (
@@ -182,18 +170,18 @@ function shouldInsertTitle({ proc }: { proc: Processor }) {
     insertTitle = false;
   } else {
     const config = data.config as DendronConfig;
-    const shouldApplyPublishRules = MDUtilsV5.shouldApplyPublishingRules(proc);
+    const shouldApplyPublishRules = ProcDataUtils.shouldApplyPublishingRules(proc);
     insertTitle = ConfigUtils.getEnableFMTitle(config, shouldApplyPublishRules);
   }
   return insertTitle;
 }
 
-function plugin(this: Unified.Processor, opts?: PluginOpts): Transformer {
+function plugin(this: Unified.Processor, opts?: DendronPubOpts): Transformer {
   const proc = this;
-  const { vault, vaults, wsRoot } = MDUtilsV5.getProcData(proc);
-  const pOpts = MDUtilsV5.getProcOpts(proc);
+  const { vault, vaults, wsRoot } = ProcDataUtils.getProcData(proc);
+  const pOpts = ProcDataUtils.getProcOpts(proc);
   const { mode } = pOpts;
-  const pData = MDUtilsV5.getProcData(proc);
+  const pData = ProcDataUtils.getProcData(proc);
   const {
     dest,
     fname,
@@ -264,7 +252,7 @@ function plugin(this: Unified.Processor, opts?: PluginOpts): Transformer {
       }
       if (node.type === DendronASTTypes.WIKI_LINK) {
         const shouldApplyPublishingRules =
-          MDUtilsV5.shouldApplyPublishingRules(proc);
+          ProcDataUtils.shouldApplyPublishingRules(proc);
         const enableNoteTitleForLink = ConfigUtils.getEnableNoteTitleForLink(
           config,
           shouldApplyPublishingRules
@@ -280,7 +268,7 @@ function plugin(this: Unified.Processor, opts?: PluginOpts): Transformer {
         let isPublished = true;
         const data = _node.data;
         // eslint-disable-next-line prefer-const
-        let { vault } = MDUtilsV5.getProcData(proc);
+        let { vault } = ProcDataUtils.getProcData(proc);
         vault = getVault({
           vault,
           vaults,
@@ -364,7 +352,7 @@ function plugin(this: Unified.Processor, opts?: PluginOpts): Transformer {
         let useId = copts?.useId;
         if (
           useId === undefined &&
-          MDUtilsV5.isV5Active(proc) &&
+          ProcDataUtils.isV5Active(proc) &&
           dest === DendronASTDest.HTML
         ) {
           useId = true;
@@ -458,10 +446,10 @@ function plugin(this: Unified.Processor, opts?: PluginOpts): Transformer {
         if (dest === DendronASTDest.MD_DENDRON) return;
         // we have custom compiler for markdown to handle note ref
         const ndata = node.data as NoteRefDataV4;
-        const copts: NoteRefsOptsV2 = {
+        const copts: DendronPubOpts = {
           wikiLinkOpts: opts?.wikiLinkOpts,
         };
-        const procOpts = MDUtilsV5.getProcOpts(proc);
+        const procOpts = ProcDataUtils.getProcOpts(proc);
         const { data: noteRefHAST } = convertNoteRefToHAST({
           link: ndata.link,
           proc,
@@ -662,4 +650,3 @@ function span(className: string, text: string) {
 }
 
 export { plugin as dendronPub };
-export { PluginOpts as DendronPubOpts };

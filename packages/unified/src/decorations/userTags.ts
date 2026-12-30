@@ -1,7 +1,8 @@
 import { position2VSCodeRange } from "@sxltd/common-all";
-import { UserTag } from "../types";
+import { UserTag } from "../types2";
 import { Decorator } from "./utils";
-import { DecorationWikilink, linkedNoteType } from "./wikilinks";
+import { linkedNoteType } from "./wikilinks";
+import { DecorationWikilink } from "./types";
 
 export const decorateUserTag: Decorator<UserTag, DecorationWikilink> = async (
   opts
