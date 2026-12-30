@@ -1,16 +1,14 @@
 import Fuse from "fuse.js";
 import _, { ListIterator, NotVoid } from "lodash";
-import {
-  ConfigUtils,
-  DEngineMode,
-  DNodeUtils,
-  NoteProps,
-  NotePropsByIdDict,
-  SchemaModuleDict,
-  SchemaModuleProps,
-  SchemaProps,
-  SchemaUtils,
-} from ".";
+import { ConfigUtils } from "./utils/index";
+import { DEngineMode } from "./types/index";
+import { DNodeUtils, SchemaUtils } from "./dnode";
+import { NoteProps, SchemaProps } from "./types/foundation";
+import { 
+  NotePropsByIdDict, 
+  SchemaModuleDict, 
+  SchemaModuleProps 
+} from "./types/typesv2";
 import { NoteChangeEntry } from "./types";
 import { DVault } from "./types/DVault";
 import { levenshteinDistance } from "./util/stringUtil";
