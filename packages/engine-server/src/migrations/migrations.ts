@@ -1,8 +1,7 @@
 import { DendronError, ConfigUtils } from "@sxltd/common-all";
 import _ from "lodash";
 import { Migrations } from "./types";
-import { MigrationUtils, PATH_MAP } from "./utils";
-import { DEPRECATED_PATHS } from ".";
+import { MigrationUtils, PATH_MAP, DEPRECATED_PATHS } from "./utils";
 import { DConfig } from "@sxltd/common-server";
 
 export const CONFIG_MIGRATIONS: Migrations = {
