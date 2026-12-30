@@ -26,7 +26,6 @@ import { html, paragraph, root } from "mdast-builder";
 import { Eat } from "remark-parse";
 import Unified, { Plugin, Processor } from "unified";
 import { Data, Node, Parent } from "unist";
-import { MdastUtils } from "..";
 import { RemarkUtils } from "../remark";
 import { SiteUtils } from "../SiteUtils";
 import {
@@ -38,7 +37,7 @@ import {
   DendronASTDest,
   NoteRefNoteV4
 } from "../types2"
-import { ParentWithIndex } from "../utils";
+import { ParentWithIndex, MdastUtils} from "../utils";
 import { getRefId, MDUtilsV5 } from "../utilsv5";
 import { LinkUtils } from "./utils";
 import { WikiLinksOpts } from "./wikiLinks";
