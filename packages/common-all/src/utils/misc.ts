@@ -9,3 +9,33 @@ export function normalizeUnixPath(fsPath: string): string {
     ? path.posix.normalize(fsPath.replace(/\\/g, "/"))
     : normalizePath(fsPath); // `path.posix` might be not available depending on your build system. For example at the time of writing `dendron-plugin-views` does not implement a `posix` property.
 }
+
+/** A type guard for things that are not undefined.
+ *
+ * This is equivalent to !_.isUndefined(), except that it provides a type guard
+ * ensuring the parameter is not undefined. This is useful when filtering:
+ *
+ * function foo(list: (string | undefined)[]) {
+ *   const stringsOnly = list.filter(isNotUndefined);
+ * }
+ *
+ * This will give stringsOnly the type string[]. Without the type guard, it would have
+ * received the type (string | undefined)[] despite the fact that we filtered out undefined.
+ */
+export function isNotUndefined<T>(t: T | undefined): t is T {
+  return !_.isUndefined(t);
+}
+
+
+/**
+ * Make name safe for dendron
+ * @param name
+ * @param opts
+ */
+export function cleanName(name: string): string {
+  name = name
+    .replace(new RegExp(_.escapeRegExp(path.sep), "g"), ".")
+    .toLocaleLowerCase();
+  name = name.replace(/ /g, "-");
+  return name;
+}
