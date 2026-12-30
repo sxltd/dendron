@@ -44,7 +44,7 @@ import {
 import { blockAnchor2html } from "./blockAnchors";
 import { extendedImage2html } from "./extendedImage";
 import { convertNoteRefToHAST } from "./noteRefsV2";
-import { NoteRefsOptsV2 } from "./opts";
+import { DendronPubOpts } from "./opts";
 import {
   addError,
   hashTag2WikiLinkNoteV4,
@@ -53,16 +53,6 @@ import {
 } from "./utils";
 import { ProcDataUtils, ProcMode, ProcOptsV5 } from "../utilsprocdata";
 
-type PluginOpts = NoteRefsOptsV2 & {
-  assetsPrefix?: string;
-  insertTitle?: boolean;
-  /**
-   * Don't publish pages that are dis-allowd by dendron.yml
-   */
-  transformNoPublish?: boolean;
-  /** Don't display randomly generated colors for tags, only display color if it's explicitly set by the user. */
-  noRandomlyColoredTags?: boolean;
-};
 
 /**
  * Get the vault name, either from processor or passed in vaultName
@@ -153,7 +143,7 @@ class NodeUrlHandler {
 
   static handle(
     node: Image | Link,
-    { proc, cOpts }: DendronUnifiedHandlerHandleOpts<PluginOpts>
+    { proc, cOpts }: DendronUnifiedHandlerHandleOpts<DendronPubOpts>
   ): { node: Image | Link; nextAction?: DendronUnifiedHandlerNextAction } {
     if (!isWebUri(node.url) && !NodeUrlHandler.isSamePageHeaderUrl(node.url)) {
       const { config } = ProcDataUtils.getProcData(proc);
@@ -189,7 +179,7 @@ function shouldInsertTitle({ proc }: { proc: Processor }) {
   return insertTitle;
 }
 
-function plugin(this: Unified.Processor, opts?: PluginOpts): Transformer {
+function plugin(this: Unified.Processor, opts?: DendronPubOpts): Transformer {
   const proc = this;
   const { vault, vaults, wsRoot } = ProcDataUtils.getProcData(proc);
   const pOpts = ProcDataUtils.getProcOpts(proc);
@@ -459,7 +449,7 @@ function plugin(this: Unified.Processor, opts?: PluginOpts): Transformer {
         if (dest === DendronASTDest.MD_DENDRON) return;
         // we have custom compiler for markdown to handle note ref
         const ndata = node.data as NoteRefDataV4;
-        const copts: NoteRefsOptsV2 = {
+        const copts: DendronPubOpts = {
           wikiLinkOpts: opts?.wikiLinkOpts,
         };
         const procOpts = ProcDataUtils.getProcOpts(proc);
@@ -663,4 +653,3 @@ function span(className: string, text: string) {
 }
 
 export { plugin as dendronPub };
-export { PluginOpts as DendronPubOpts };

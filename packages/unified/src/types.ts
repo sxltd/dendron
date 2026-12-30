@@ -5,8 +5,7 @@ import {
 } from "@sxltd/common-all";
 import { Root } from "mdast";
 import { Processor } from "unified";
-import { DendronPubOpts } from "./remark/dendronPub";
-import { WikiLinksOpts } from "./remark/opts";
+import { WikiLinksOpts, DendronPubOpts } from "./remark/opts";
 import { DendronASTNode, DendronASTTypes, DendronASTDest, WikiLinkDataV4 } from "./types2";
 
 export { Node as UnistNode } from "unist";
