@@ -1,6 +1,6 @@
 import _ from "lodash";
 import path from "path";
-import { normalizeUnixPath } from "./utils/index";
+import { normalizeUnixPath } from "./utils/misc";
 import { CONSTANTS, FOLDERS } from "./constants";
 import { DendronError } from "./error";
 import { WorkspaceFolderRaw } from "./types";
