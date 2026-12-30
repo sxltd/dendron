@@ -3,7 +3,7 @@ import path from "path";
 import { normalizeUnixPath } from "./utils/misc";
 import { CONSTANTS, FOLDERS } from "./constants";
 import { DendronError } from "./error";
-import { WorkspaceFolderRaw } from "./types";
+import { WorkspaceFolderRaw } from "./types/typesv2";
 import { DVault } from "./types/DVault";
 import { NonOptional } from "./utils/types";
 
