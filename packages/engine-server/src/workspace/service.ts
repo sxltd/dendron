@@ -59,7 +59,7 @@ import {
 import {
   MigrationService
 } from "../migrations/service";
-import { SeedService2 } from "../seed/service2";
+import { SeedService } from "../seed/service";
 import { SeedUtils } from "../seed/utils";
 import { Git } from "../topics/git";
 import { WSMeta } from "../types";
@@ -103,7 +103,7 @@ export type WorkspaceServiceCreateOpts = {
 
 export type WorkspaceServiceOpts = {
   wsRoot: string;
-  seedService?: SeedService2;
+  seedService?: SeedService;
 };
 
 type UrlTransformerFunc = (url: string) => string;
@@ -151,7 +151,7 @@ const ROOT_NOTE_TEMPLATE = [
 export class WorkspaceService implements Disposable, IWorkspaceService {
   public logger: DLogger;
   private loggerDispose: () => any;
-  protected _seedService: SeedService2;
+  protected _seedService: SeedService;
 
   static isNewVersionGreater({
     oldVersion,
@@ -184,7 +184,7 @@ export class WorkspaceService implements Disposable, IWorkspaceService {
     const { logger, dispose } = createDisposableLogger();
     this.logger = logger;
     this.loggerDispose = dispose;
-    this._seedService = seedService || new SeedService2({ wsRoot });
+    this._seedService = seedService || new SeedService({ wsRoot });
   }
 
   dispose() {
@@ -216,7 +216,7 @@ export class WorkspaceService implements Disposable, IWorkspaceService {
     return data;
   }
 
-  get seedService(): SeedService2 {
+  get seedService(): SeedService {
     return this._seedService;
   }
 

@@ -18,7 +18,6 @@ import { WorkspaceService } from "../workspace/service";
 import { WorkspaceUtils } from "../workspace/utils";
 import { SeedRegistry } from "./registry";
 import { SeedUtils } from "./utils";
-import { SeedService2 } from "./service2";
 
 export enum SeedInitMode {
   CREATE_WORKSPACE = "create_workspace",
@@ -37,7 +36,6 @@ export class SeedService {
   public wsRoot: string;
   public registryFile?: string;
   protected registry: SeedRegistry;
-  protected seedService2: SeedService2;
 
   /**
    *
@@ -56,7 +54,6 @@ export class SeedService {
     this.wsRoot = wsRoot;
     this.registryFile = registryFile;
     this.registry = registry || SeedRegistry.create({ registryFile });
-    this.seedService2 = new SeedService2({wsRoot, registryFile, registry});
   }
 
   protected async getSeedOrErrorFromId(
@@ -95,7 +92,7 @@ export class SeedService {
     // workspace that is open is the one being modified in addSeedMetadata(), VS
     // Code will reload the current window and the seed cloning may not execute.
     if (!metaOnly) {
-      seedPath = await this.seedService2.cloneSeed({ seed: seedOrError });
+      seedPath = await this.cloneSeed({ seed: seedOrError });
     }
     await this.addSeedMetadata({
       seed: seedOrError,
