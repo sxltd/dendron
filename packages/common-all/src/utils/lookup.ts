@@ -1,12 +1,10 @@
 import _ from "lodash";
-import {
-  DEngineClient,
-  FuseExtendedSearchConstants,
-  NoteProps,
-  NotePropsByIdDict,
-  NoteUtils,
-  ReducedDEngine,
-} from "..";
+import { DEngineClient, NotePropsByIdDict } from "../types/typesv2";
+import { FuseExtendedSearchConstants } from "../FuseEngine";
+import { NoteProps } from "../types/foundation";
+import { NoteUtils } from "../dnode";
+import { ReducedDEngine } from "../types/ReducedDEngine";
+
 
 const PAGINATE_LIMIT = 50;
 
