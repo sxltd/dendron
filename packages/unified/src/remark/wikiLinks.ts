@@ -19,6 +19,7 @@ import {
 } from "../types2";
 import { addError, getNoteOrError, LinkUtils } from "./utils";
 import { ProcDataUtils, ProcMode } from "../utilsprocdata";
+import { WikiLinksOpts } from "./opts";
 
 export const LINK_REGEX = /^\[\[([^\]\n]+)\]\]/;
 /**
@@ -43,20 +44,15 @@ export const matchWikiLink = (text: string) => {
   return false;
 };
 
-type PluginOpts = CompilerOpts;
+type PluginOpts = WikiLinksOpts;
 
-type CompilerOpts = {
-  convertObsidianLinks?: boolean;
-  useId?: boolean;
-  prefix?: string;
-  convertLinks?: boolean;
-};
+
 
 function normalizeSpaces(link: string) {
   return link.replace(/ /g, "%20");
 }
 
-const plugin: Plugin<[CompilerOpts?]> = function (
+const plugin: Plugin<[WikiLinksOpts?]> = function (
   this: Unified.Processor,
   opts?: PluginOpts
 ) {
@@ -66,7 +62,7 @@ const plugin: Plugin<[CompilerOpts?]> = function (
   }
 };
 
-function attachCompiler(proc: Unified.Processor, opts?: CompilerOpts) {
+function attachCompiler(proc: Unified.Processor, opts?: WikiLinksOpts) {
   const copts = _.defaults(opts || {}, {
     convertObsidianLinks: false,
     useId: false,
@@ -251,4 +247,3 @@ function attachParser(proc: Unified.Processor) {
 }
 
 export { plugin as wikiLinks };
-export { PluginOpts as WikiLinksOpts };

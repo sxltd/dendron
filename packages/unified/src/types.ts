@@ -6,7 +6,7 @@ import {
 import { Heading, Root } from "mdast";
 import { Processor } from "unified";
 import { DendronPubOpts } from "./remark/dendronPub";
-import { WikiLinksOpts } from "./remark/wikiLinks";
+import { WikiLinksOpts } from "./remark/opts";
 import { DendronASTNode, DendronASTTypes, DendronASTDest, WikiLinkDataV4 } from "./types2";
 
 export { Node as UnistNode } from "unist";

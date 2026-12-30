@@ -1,6 +1,17 @@
-import { NoteRefsOptsV2 } from "./noteRefsV2";
 
-type PluginOpts = NoteRefsOptsV2 & {
+export type NoteRefsOptsV2 = {
+  prettyRefs?: boolean;
+  wikiLinkOpts?: WikiLinksOpts;
+};
+
+export type WikiLinksOpts = {
+  convertObsidianLinks?: boolean;
+  useId?: boolean;
+  prefix?: string;
+  convertLinks?: boolean;
+};
+
+export type DendronPubOpts = NoteRefsOptsV2 & {
   assetsPrefix?: string;
   insertTitle?: boolean;
   /**
@@ -10,5 +21,3 @@ type PluginOpts = NoteRefsOptsV2 & {
   /** Don't display randomly generated colors for tags, only display color if it's explicitly set by the user. */
   noRandomlyColoredTags?: boolean;
 };
-
-export { PluginOpts as DendronPubOpts };
