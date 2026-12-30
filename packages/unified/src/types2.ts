@@ -52,3 +52,12 @@ export type NoteRefNoteV4 = Omit<DendronASTNode, "children"> & {
   value: string;
   data: NoteRefDataV4;
 };
+
+/** Hashtag tags, like `#foo.bar`, a shorthand for `[[tags.foo.bar]]` */
+export type HashTag = DendronASTNode & {
+  type: DendronASTTypes.HASHTAG;
+  /** The fname that the hashtag actually references, like `tags.foo.bar` */
+  fname: string;
+  /** The full test of the hashtag, like `#foo.bar` */
+  value: string;
+};

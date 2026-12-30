@@ -27,13 +27,12 @@ import { SiteUtils } from "../SiteUtils";
 import {
   BlockAnchor,
   ExtendedImage,
-  HashTag,
   RehypeLinkData,
   UserTag,
   VaultMissingBehavior,
   WikiLinkNoteV4,
 } from "../types";
-import { DendronASTTypes, DendronASTDest, NoteRefDataV4 } from "../types2";
+import { DendronASTTypes, DendronASTDest, NoteRefDataV4, HashTag } from "../types2";
 import {
   MDUtilsV5,
   ProcDataFullOptsV5

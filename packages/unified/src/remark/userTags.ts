@@ -7,8 +7,7 @@ import { Element } from "hast";
 import { Eat } from "remark-parse";
 import Unified, { Plugin } from "unified";
 import { SiteUtils } from "../SiteUtils";
-import { HashTag } from "../types";
-import { DendronASTTypes, DendronASTDest } from "../types2";
+import { DendronASTTypes, DendronASTDest, HashTag } from "../types2";
 import { PUNCTUATION_MARKS } from "./hashtag";
 import { ProcDataUtils } from "../utilsprocdata";
 

@@ -14,14 +14,14 @@ import { decorateUserTag } from "./userTags";
 import {
   UserTag,
   BlockAnchor,
-  HashTag,
   WikiLinkNoteV4,
 } from "../types";
 import {
   DendronASTNode,
   DendronASTTypes,
   DendronASTDest,
-  NoteRefNoteV4
+  NoteRefNoteV4,
+  HashTag
 } from "../types2";
 import { decorateHashTag } from "./hashTags";
 import { decorateReference } from "./references";

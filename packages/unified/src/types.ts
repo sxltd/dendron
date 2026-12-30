@@ -86,14 +86,7 @@ export type BlockAnchor = DendronASTNode & {
   id: string;
 };
 
-/** Hashtag tags, like `#foo.bar`, a shorthand for `[[tags.foo.bar]]` */
-export type HashTag = DendronASTNode & {
-  type: DendronASTTypes.HASHTAG;
-  /** The fname that the hashtag actually references, like `tags.foo.bar` */
-  fname: string;
-  /** The full test of the hashtag, like `#foo.bar` */
-  value: string;
-};
+
 
 /** User tags, like `@Hamilton.Margaret`, a shorthand for `[[user.Hamilton.Margaret]]` */
 export type UserTag = DendronASTNode & {
