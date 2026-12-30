@@ -1,5 +1,5 @@
 import { JSONSchemaType } from "ajv";
-import { ExternalTarget } from "../external-services/ExternalConnectionManager";
+import { ExternalTarget } from "../external-services/types";
 import { NotionConnection } from "../external-services/NotionConnection";
 import { ExportPodConfigurationV2 } from "./PodV2Types";
 

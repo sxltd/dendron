@@ -1,5 +1,5 @@
 import { JSONSchemaType } from "ajv";
-import { ExternalTarget } from "../external-services/ExternalConnectionManager";
+import { ExternalTarget } from "../external-services/types";
 import { GoogleDocsConnection } from "../external-services/GoogleDocsConnection";
 import { ExportPodConfigurationV2 } from "./PodV2Types";
 
