@@ -47,8 +47,8 @@ import {
   getSlugger,
   isNotUndefined,
   normalizeUnixPath,
-  randomColor,
-} from "./utils";
+  randomColor
+} from "./utils/misc"
 import { genUUID } from "./uuid";
 import { VaultUtils } from "./vault";
 

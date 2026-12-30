@@ -30,7 +30,6 @@ export function isNotUndefined<T>(t: T | undefined): t is T {
   return !_.isUndefined(t);
 }
 
-
 /**
  * Make name safe for dendron
  * @param name
@@ -47,3 +46,11 @@ export function cleanName(name: string): string {
 export const getSlugger = () => {
   return new GithubSlugger();
 };
+
+/** Given a string, return a random color as a HTML color code.
+ *
+ * The same string will always generate the same color, and different strings will get different random colors.
+ */
+export function randomColor(text: string) {
+  return COLORS_LIST[basicStringHash(text) % COLORS_LIST.length];
+}

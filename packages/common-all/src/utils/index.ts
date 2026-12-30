@@ -90,14 +90,6 @@ function basicStringHash(text: string) {
   );
 }
 
-/** Given a string, return a random color as a HTML color code.
- *
- * The same string will always generate the same color, and different strings will get different random colors.
- */
-export function randomColor(text: string) {
-  return COLORS_LIST[basicStringHash(text) % COLORS_LIST.length];
-}
-
 /** Only some colors are recognized, other colors will be returned without being modified.
  *
  * Examples of recognized colors:
