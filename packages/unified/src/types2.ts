@@ -3,7 +3,8 @@ import {
   DNoteRefLink,
   DendronASTDest,
 } from "@sxltd/common-all";
-import { Parent } from "mdast";
+import { Parent, Image } from "mdast";
+
 
 export { DendronASTDest };
 
@@ -88,3 +89,9 @@ export type WikiLinkDataV4 = {
   /** Denotes a same file link, for example `[[#anchor]]` */
   sameFile?: boolean;
 };
+
+export type ExtendedImage = DendronASTNode &
+  Image & {
+    /** User provided props, to set things like width and height. */
+    props: { [key: string]: any };
+  };

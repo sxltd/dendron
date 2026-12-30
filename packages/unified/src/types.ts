@@ -3,7 +3,7 @@ import {
   DNoteRefLinkRaw,
   DVault,
 } from "@sxltd/common-all";
-import { Heading, Image, Root } from "mdast";
+import { Heading, Root } from "mdast";
 import { Processor } from "unified";
 import { DendronPubOpts } from "./remark/dendronPub";
 import { WikiLinksOpts } from "./remark/wikiLinks";
@@ -79,8 +79,3 @@ export type BlockAnchor = DendronASTNode & {
 
 export type Anchor = BlockAnchor | Heading;
 
-export type ExtendedImage = DendronASTNode &
-  Image & {
-    /** User provided props, to set things like width and height. */
-    props: { [key: string]: any };
-  };

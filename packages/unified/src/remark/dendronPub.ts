@@ -26,7 +26,6 @@ import { VFile } from "vfile";
 import { SiteUtils } from "../SiteUtils";
 import {
   BlockAnchor,
-  ExtendedImage,
   RehypeLinkData,
   VaultMissingBehavior,
 } from "../types";
@@ -36,7 +35,8 @@ import {
   NoteRefDataV4, 
   HashTag,
   UserTag,
-  WikiLinkNoteV4
+  WikiLinkNoteV4,
+  ExtendedImage
  } from "../types2";
 import {
   ProcDataFullOptsV5
