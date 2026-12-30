@@ -25,7 +25,6 @@ import type {
   Page,
   TitlePropertyValue,
 } from "@notionhq/client/build/src/api-types";
-import { Client } from "@notionhq/client";
 
 export * from "./basev3";
 export * from "./builtin";
@@ -80,4 +79,4 @@ export function getAllCopyAsFormat(): CopyAsFormat[] {
   return Object.values(CopyAsFormat);
 }
 
-export { JSONSchemaType, Client, Page, TitlePropertyValue };
+export { JSONSchemaType, Page, TitlePropertyValue };

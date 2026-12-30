@@ -11,13 +11,12 @@ import { markdownToBlocks } from "@instantish/martian";
 import { JSONSchemaType } from "ajv";
 import { RateLimiter } from "limiter";
 import _ from "lodash";
-import {
-  Client,
-  ConfigFileUtils,
-  ExportPodV2,
-  NotionV2PodConfig,
-  RunnableNotionV2PodConfig,
-} from "../../..";
+import { ConfigFileUtils } from "../../../v2/ConfigFileUtils"
+import { ExportPodV2 } from "../../../v2/ExportPodBase";
+import { NotionV2PodConfig, RunnableNotionV2PodConfig } from "../../../v2/podConfig/NotionPodConfig";
+import { Client } from "@notionhq/client";
+
+export { Client }
 
 export type NotionExportReturnType = RespV2<{
   created?: NotionFields[];
