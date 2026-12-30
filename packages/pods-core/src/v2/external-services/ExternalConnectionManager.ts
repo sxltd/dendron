@@ -1,27 +1,12 @@
 import { assertUnreachable } from "@sxltd/common-all";
 import fs from "fs-extra";
 import path from "path";
-import {
-  AirtableConnection,
-  ConfigFileUtils,
-  GoogleDocsConnection,
-  NotionConnection,
-} from "../..";
+import { AirtableConnection } from "../../v2/external-services/AirtableConnection";
+import { ConfigFileUtils } from "../../v2/ConfigFileUtils";
+import { GoogleDocsConnection } from "../../v2/external-services/GoogleDocsConnection";
+import { NotionConnection } from "../../v2/external-services/NotionConnection";
+import { ExternalTarget, ExternalService } from "./types";
 
-/**
- * A connection to an external service
- */
-export type ExternalTarget = {
-  /**
-   * A unique identifier for this connection
-   */
-  connectionId: string;
-
-  /**
-   * Type of external service this instance connects to
-   */
-  serviceType: ExternalService;
-};
 
 /**
  * Check if an object implements the {@link ExternalTarget} type
@@ -32,15 +17,6 @@ export function isExternalTarget(object: any): object is ExternalTarget {
   return (
     object !== undefined && "connectionId" in object && "serviceType" in object
   );
-}
-
-/**
- * Types of currently supported external services
- */
-export enum ExternalService {
-  Airtable = "Airtable",
-  GoogleDocs = "GoogleDocs",
-  Notion = "Notion",
 }
 
 /**
