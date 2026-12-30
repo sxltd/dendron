@@ -1,7 +1,8 @@
 import { URI } from "vscode-uri";
-import { Decoration, DendronConfig, Diagnostic } from ".";
+import { Decoration } from "./editor"
+import { DendronConfig } from "./configs/dendronConfig";
 import { IDendronError } from "../error";
-import { VSRange } from "./compat";
+import { VSRange, Diagnostic } from "./compat";
 import { DVault } from "./DVault";
 import { FindNoteOpts } from "./FindNoteOpts";
 import {
