@@ -1,4 +1,4 @@
-import { CopyNoteLinkConfig, genDefaultCopyNoteLinkConfig } from ".";
+import { CopyNoteLinkConfig, genDefaultCopyNoteLinkConfig } from "./copyNoteLink";
 import {
   genDefaultInsertNoteIndexConfig,
   InsertNoteIndexConfig,

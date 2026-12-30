@@ -1,7 +1,8 @@
 import { URI } from "vscode-uri";
-import { Decoration, DendronConfig, Diagnostic } from ".";
-import { IDendronError } from "../error";
-import { VSRange } from "./compat";
+import { Decoration } from "./editor"
+import { DendronConfig } from "./configs/dendronConfig";
+import { IDendronError } from "../errorcommon";
+import { VSRange, Diagnostic } from "./compat";
 import { DVault } from "./DVault";
 import { FindNoteOpts } from "./FindNoteOpts";
 import {
@@ -17,6 +18,7 @@ import {
 } from "./foundation";
 import { DHookDict } from "./hooks";
 import { DendronASTDest, ProcFlavor } from "./unified";
+import { RespV3 } from "./typesv2common";
 
 export type OptionalExceptFor<T, TRequired extends keyof T> = Partial<T> &
   Pick<T, TRequired>;
@@ -197,23 +199,11 @@ export interface RespV2<T> {
   error: IDendronError | null;
 }
 
-export type RespV3ErrorResp = {
-  error: IDendronError;
-  data?: never;
-};
 
-export type RespV3SuccessResp<T> = {
-  error?: never;
-  data: T;
-};
 
-/**
- * This lets us use a discriminated union to see if result has error or data
- *
- * If you need to make sure it is an error (or a success),
- * use {@link ErrorUtils.isErrorResp} type guard to help typescript narrow it down.
- */
-export type RespV3<T> = RespV3ErrorResp | RespV3SuccessResp<T>;
+
+
+
 
 export type RespWithOptError<T> = {
   data: T;

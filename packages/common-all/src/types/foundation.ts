@@ -1,5 +1,5 @@
 import { URI } from "vscode-uri";
-import { DendronGlobalConfig } from ".";
+import { DendronGlobalConfig } from "./configs/global/global";
 import { DVault } from "./DVault";
 
 export interface Point {

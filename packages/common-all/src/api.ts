@@ -5,7 +5,6 @@ import {
   BulkGetNoteMetaResp,
   BulkGetNoteResp,
   BulkWriteNotesOpts,
-  DNodeProps,
   EngineDeleteOpts,
   EngineInfoResp,
   EngineWriteOptsV2,
@@ -15,7 +14,8 @@ import {
   RenameNoteOpts,
   SchemaModuleProps,
   WriteNoteResp,
-} from ".";
+} from "./types/typesv2";
+import { DNodeProps } from "./types/foundation";
 import { ThemeTarget, ThemeType } from "./constants";
 import { DendronCompositeError, DendronError } from "./error";
 import {

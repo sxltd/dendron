@@ -7,7 +7,7 @@ import {
   NotePropsMeta,
 } from "./types";
 import { DVault } from "./types/DVault";
-import { cleanName, isNotUndefined } from "./utils";
+import { cleanName, isNotUndefined } from "./utils/misc";
 import { VaultUtils } from "./vault";
 
 /**
