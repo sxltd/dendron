@@ -4,7 +4,6 @@ import querystring from "querystring";
 import semver from "semver";
 import { DateTime } from "../exports";
 import { LruCache } from "../util/cache/lruCache";
-import { COLORS_LIST } from "../colors";
 import SparkMD5 from "spark-md5";
 
 import { NoteChangeEntry, NoteProps } from "../types";
@@ -63,31 +62,6 @@ export function isFalsy(u: any): boolean {
     return u === false;
   }
   return _.some([_.isUndefined(u), _.isEmpty(u), _.isNull(u)]);
-}
-
-/** Calculates a basic integer hash for the given string.
- *
- * This is very unsafe, do not rely on this for anything where collisions are bad.
- *
- * Adapted from https://github.com/darkskyapp/string-hash.
- * Originally released under CC0 1.0 Universal (CC0 1.0) Public Domain Dedication.
- */
-function basicStringHash(text: string) {
-  // eslint-disable-next-line no-bitwise
-  return (
-    // eslint-disable-next-line no-bitwise
-    _.reduce(
-      text,
-      (prev, curr) => {
-        return prev + curr.charCodeAt(0);
-      },
-      5381
-    ) >>>
-    // JavaScript does bitwise operations (like XOR, above) on 32-bit signed
-    // integers. Since we want the results to be always positive, convert the
-    // signed int to an unsigned by doing an unsigned bitshift.
-    0
-  );
 }
 
 /** Only some colors are recognized, other colors will be returned without being modified.

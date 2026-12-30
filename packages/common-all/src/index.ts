@@ -38,6 +38,7 @@ export * from "./DLinkUtils";
 export * as YamlUtils from "./yaml";
 export * as GitUtils from "./git";
 export * from "./exports";
+export * from "./errorcommon";
 
 export { axios, AxiosError };
 

@@ -7,7 +7,7 @@ import type {
 import type { Option } from "./utils";
 import { PublishUtils, err, fromThrowable, Result } from "./utils";
 import { z, parse } from "./parse";
-import type { IDendronError } from "./error";
+import type { IDendronError } from "./errorcommon";
 import { DendronError, assertUnreachable } from "./error";
 import { ERROR_STATUS } from "./constants";
 

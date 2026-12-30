@@ -3,34 +3,8 @@ import _ from "lodash";
 import { AxiosError } from "axios";
 import { ERROR_SEVERITY, ERROR_STATUS } from "./constants/enum";
 import { RespV3, RespV3ErrorResp } from "./types/typesv2";
+import { DendronErrorProps, IDendronError } from "./errorcommon";
 
-export type DendronErrorProps<TCode = StatusCodes | undefined> = {
-  /**
-   * Arbitrary payload
-   */
-  payload?: any;
-
-  /**
-   * See {@link ERROR_SEVERITY}
-   */
-  severity?: ERROR_SEVERITY;
-
-  /**
-   * Optional HTTP status code for error
-   */
-  code?: TCode;
-
-  /**
-   * @deprecated - should only used in DendronServerError
-   * Custom status errors
-   */
-  status?: string;
-
-  /**
-   * Inner Error object
-   */
-  innerError?: Error;
-} & Error;
 
 type ServerErrorProps = {
   /**
@@ -44,8 +18,7 @@ type ServerErrorProps = {
   code?: StatusCodes;
 };
 
-export type IDendronError<TCode = StatusCodes | undefined> =
-  DendronErrorProps<TCode>;
+
 
 export class DendronError<TCode = StatusCodes | undefined>
   extends Error

@@ -1,5 +1,6 @@
 import { ERROR_SEVERITY } from "../constants";
-import { DendronError, DendronErrorProps, IDendronError } from "../error";
+import { DendronError} from "../error";
+import { DendronErrorProps, IDendronError } from "../errorcommon";
 import { VaultUtils } from "../vault";
 import { DVault } from "./DVault";
 import { NoteProps } from "./foundation";
