@@ -12,8 +12,7 @@ import { Node } from "unist";
 import u from "unist-builder";
 import visit from "unist-util-visit";
 import { HierarchyUtils } from "../HierarchyUtils";
-import { WikiLinkNoteV4 } from "../types";
-import { DendronASTTypes, DendronASTDest } from "../types2";
+import { DendronASTTypes, DendronASTDest, WikiLinkNoteV4 } from "../types2";
 import { frontmatterTag2WikiLinkNoteV4, RemarkUtils } from "./utils";
 import { ProcDataUtils } from "../utilsprocdata";
 

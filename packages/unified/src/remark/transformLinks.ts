@@ -3,8 +3,7 @@ import Unified, { Transformer } from "unified";
 import { Node } from "unist";
 import visit from "unist-util-visit";
 import { VFile } from "vfile";
-import { WikiLinkNoteV4 } from "../types";
-import { DendronASTTypes, NoteRefNoteV4 } from "../types2";
+import { DendronASTTypes, NoteRefNoteV4, WikiLinkNoteV4 } from "../types2";
 
 type PluginOpts = {
   from: DNoteLoc;

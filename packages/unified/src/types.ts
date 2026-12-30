@@ -7,7 +7,7 @@ import { Heading, Image, Root } from "mdast";
 import { Processor } from "unified";
 import { DendronPubOpts } from "./remark/dendronPub";
 import { WikiLinksOpts } from "./remark/wikiLinks";
-import { DendronASTNode, DendronASTTypes, DendronASTDest } from "./types2";
+import { DendronASTNode, DendronASTTypes, DendronASTDest, WikiLinkDataV4 } from "./types2";
 
 export { Node as UnistNode } from "unist";
 export { VFile } from "vfile";
@@ -48,20 +48,7 @@ export type DendronASTData = {
 
 // --- NODES
 
-export type WikiLinkNoteV4 = Omit<DendronASTNode, "children"> & {
-  type: DendronASTTypes.WIKI_LINK;
-  value: string;
-  data: WikiLinkDataV4;
-};
 
-export type WikiLinkDataV4 = {
-  alias: string;
-  anchorHeader?: string;
-  prefix?: string;
-  vaultName?: string;
-  /** Denotes a same file link, for example `[[#anchor]]` */
-  sameFile?: boolean;
-};
 
 export type RehypeLinkData = WikiLinkDataV4 & {
   hName: string;

@@ -11,11 +11,12 @@ import {
 import _ from "lodash";
 import { Eat } from "remark-parse";
 import Unified, { Plugin } from "unified";
-import {
-  WikiLinkDataV4,
-  WikiLinkNoteV4,
-} from "../types";
-import { DendronASTDest, DendronASTTypes } from "../types2";
+import { 
+  DendronASTDest, 
+  DendronASTTypes, 
+  WikiLinkDataV4, 
+  WikiLinkNoteV4 
+} from "../types2";
 import { addError, getNoteOrError, LinkUtils } from "./utils";
 import { ProcDataUtils, ProcMode } from "../utilsprocdata";
 

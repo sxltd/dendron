@@ -3,8 +3,7 @@ import Unified, { Transformer } from "unified";
 import { Node } from "unist";
 import visit from "unist-util-visit";
 import { VFile } from "vfile";
-import { WikiLinkNoteV4 } from "../types";
-import { DendronASTTypes, DendronASTDest} from "../types2";
+import { DendronASTTypes, DendronASTDest, WikiLinkNoteV4} from "../types2";
 import { PublishUtils } from "../utils";
 import { ProcDataUtils } from "../utilsprocdata";
 

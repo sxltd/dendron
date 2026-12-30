@@ -29,7 +29,6 @@ import {
   ExtendedImage,
   RehypeLinkData,
   VaultMissingBehavior,
-  WikiLinkNoteV4,
 } from "../types";
 import { 
   DendronASTTypes, 
@@ -37,6 +36,7 @@ import {
   NoteRefDataV4, 
   HashTag,
   UserTag,
+  WikiLinkNoteV4
  } from "../types2";
 import {
   ProcDataFullOptsV5

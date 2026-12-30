@@ -14,7 +14,7 @@ import {
 import _ from "lodash";
 import { AnchorUtils } from "../remark";
 import { isBeginBlockAnchorId, isEndBlockAnchorId } from "../remark/noteRefsV2";
-import { WikiLinkNoteV4 } from "../types";
+import { WikiLinkNoteV4 } from "../types2";
 import { decorateTaskNote, DecorationTaskNote } from "./taskNotes";
 import { Decorator } from "./utils";
 import { DecorationWikilink, Decoration, DECORATION_TYPES } from "./types";

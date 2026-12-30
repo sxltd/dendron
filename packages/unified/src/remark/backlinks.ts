@@ -6,8 +6,7 @@ import Unified, { Plugin } from "unified";
 import { Node } from "unist";
 import u from "unist-builder";
 import { SiteUtils } from "../SiteUtils";
-import { WikiLinkNoteV4 } from "../types";
-import { DendronASTTypes, DendronASTDest } from "../types2";
+import { DendronASTTypes, DendronASTDest, WikiLinkNoteV4 } from "../types2";
 import { ProcDataUtils } from "../utilsprocdata";
 
 // Plugin that adds backlinks at the end of each page if they exist

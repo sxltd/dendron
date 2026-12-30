@@ -70,3 +70,21 @@ export type UserTag = DendronASTNode & {
   /** The full test of the hashtag, like `@Hamilton.Margaret` */
   value: string;
 };
+
+// --- NODES
+
+
+export type WikiLinkNoteV4 = Omit<DendronASTNode, "children"> & {
+  type: DendronASTTypes.WIKI_LINK;
+  value: string;
+  data: WikiLinkDataV4;
+};
+
+export type WikiLinkDataV4 = {
+  alias: string;
+  anchorHeader?: string;
+  prefix?: string;
+  vaultName?: string;
+  /** Denotes a same file link, for example `[[#anchor]]` */
+  sameFile?: boolean;
+};
