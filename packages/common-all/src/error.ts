@@ -1,7 +1,7 @@
 import { StatusCodes } from "http-status-codes";
 import _ from "lodash";
 import { AxiosError } from "axios";
-import { ERROR_SEVERITY, ERROR_STATUS } from "./constants";
+import { ERROR_SEVERITY, ERROR_STATUS } from "./constants/enum";
 import { RespV3, RespV3ErrorResp } from "./types/typesv2";
 
 export type DendronErrorProps<TCode = StatusCodes | undefined> = {

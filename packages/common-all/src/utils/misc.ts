@@ -1,3 +1,7 @@
+// TODO: remove this disable once we deprecate old site config.
+/* eslint-disable camelcase */
+import GithubSlugger from "github-slugger";
+import _ from "lodash";
 import normalizePath from "normalize-path";
 import path from "path";
 
@@ -39,3 +43,7 @@ export function cleanName(name: string): string {
   name = name.replace(/ /g, "-");
   return name;
 }
+
+export const getSlugger = () => {
+  return new GithubSlugger();
+};

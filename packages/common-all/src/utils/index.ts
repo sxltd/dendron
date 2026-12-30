@@ -1,9 +1,5 @@
-// TODO: remove this disable once we deprecate old site config.
-/* eslint-disable camelcase */
-import GithubSlugger from "github-slugger";
 import _ from "lodash";
 import minimatch from "minimatch";
-import path from "path";
 import querystring from "querystring";
 import semver from "semver";
 import { DateTime } from "../exports";
@@ -30,9 +26,7 @@ export class DUtils {
   static querystring = querystring;
 }
 
-export const getSlugger = () => {
-  return new GithubSlugger();
-};
+
 
 /**
  * determine if given parameter is numeric
