@@ -5,7 +5,7 @@ import { CONSTANTS, FOLDERS } from "./constants";
 import { DendronError } from "./error";
 import { WorkspaceFolderRaw } from "./types";
 import { DVault } from "./types/DVault";
-import { NonOptional } from "./utils";
+import { NonOptional } from "./utils/types";
 
 export type SelfContainedVault = Omit<DVault, "selfContained"> & {
   selfContained: true;
