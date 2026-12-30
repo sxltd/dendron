@@ -3,12 +3,12 @@ import {
   DendronError,
   WorkspaceSettings,
 } from "@sxltd/common-all";
-import { WorkspaceService } from "../workspace";
+import { IWorkspaceService } from "../workspace/workspaceServiceInterface";
 
 export type MigrateFunction = (opts: {
   dendronConfig: DendronConfig;
   wsConfig?: WorkspaceSettings;
-  wsService: WorkspaceService;
+  wsService: IWorkspaceService;
 }) => Promise<{
   error?: DendronError;
   data: {

@@ -171,6 +171,10 @@ export class WorkspaceService implements Disposable, IWorkspaceService {
 
   public wsRoot: string;
 
+  public getWsRoot() {
+    return this.wsRoot;
+  }
+
   /** Reminder: you **must** dispose workspace services you create, otherwise you risk leaking file descriptors which may lead to crashes. */
   constructor({ wsRoot, seedService }: WorkspaceServiceOpts) {
     this.wsRoot = wsRoot;

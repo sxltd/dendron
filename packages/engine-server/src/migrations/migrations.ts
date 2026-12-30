@@ -15,7 +15,7 @@ export const CONFIG_MIGRATIONS: Migrations = {
       name: "migrate config",
       func: async ({ dendronConfig, wsConfig, wsService }) => {
         try {
-          await DConfig.createBackup(wsService.wsRoot, "migrate-configs");
+          await DConfig.createBackup(wsService.getWsRoot(), "migrate-configs");
         } catch (error) {
           return {
             data: {
@@ -30,7 +30,7 @@ export const CONFIG_MIGRATIONS: Migrations = {
         }
 
         const defaultV5Config = ConfigUtils.genDefaultConfig();
-        const rawDendronConfig = DConfig.getRaw(wsService.wsRoot);
+        const rawDendronConfig = DConfig.getRaw(wsService.getWsRoot());
 
         // remove all null properties
         const cleanDendronConfig = MigrationUtils.deepCleanObjBy(

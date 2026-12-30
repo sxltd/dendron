@@ -8,16 +8,16 @@ import {
 import { createDisposableLogger, DLogger } from "@sxltd/common-server";
 import _ from "lodash";
 import semver from "semver";
-import { WorkspaceService } from "../workspace";
 import { MIGRATION_ENTRIES } from "./migrations";
 import { MigrationChangeSetStatus, Migrations } from "./types";
+import { IWorkspaceService } from "../workspace/workspaceServiceInterface";
 
 type ApplyMigrationRuleOpts = {
   currentVersion: string;
   previousVersion: string;
   dendronConfig: DendronConfig;
   wsConfig?: WorkspaceSettings;
-  wsService: WorkspaceService;
+  wsService: IWorkspaceService;
   migrations?: Migrations[];
   runAll?: boolean;
   logger: DLogger;
