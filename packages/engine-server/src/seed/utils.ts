@@ -8,8 +8,8 @@ import {
 import fs from "fs-extra";
 import _ from "lodash";
 import path from "path";
-import { WorkspaceService } from "../workspace";
 import { DEFAULT_SEED_PUBLISHER } from "./constants";
+import { DConfig } from "@sxltd/common-server";
 
 export class SeedUtils {
   static exists({ id, wsRoot }: { id: string; wsRoot: string }) {
@@ -60,7 +60,7 @@ export class SeedUtils {
   }
 
   static validateWorkspaceSeedConversion({ wsRoot }: { wsRoot: string }) {
-    const config = WorkspaceService.getOrCreateConfig(wsRoot);
+    const config = DConfig.getOrCreate(wsRoot);
     const vaults = ConfigUtils.getVaults(config);
     if (vaults.length !== 1) {
       return {

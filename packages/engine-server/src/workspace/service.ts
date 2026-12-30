@@ -50,14 +50,17 @@ import _ from "lodash";
 import os from "os";
 import path, { basename } from "path";
 import { URI } from "vscode-uri";
-import { WorkspaceUtils } from ".";
+import { WorkspaceUtils } from "./utils";
 import { MetadataService } from "../metadata";
 import {
   // CONFIG_MIGRATIONS,
   MigrationChangeSetStatus,
-  MigrationService,
-} from "../migrations";
-import { SeedService, SeedUtils } from "../seed";
+} from "../migrations/types";
+import {
+  MigrationService
+} from "../migrations/service";
+import { SeedService } from "../seed/service";
+import { SeedUtils } from "../seed/utils";
 import { Git } from "../topics/git";
 import { WSMeta } from "../types";
 import {
@@ -195,13 +198,6 @@ export class WorkspaceService implements Disposable, IWorkspaceService {
     } else {
       return DUser.createAnonymous();
     }
-  }
-
-  /**
-   * @deprecated: not applicable for self cotnained vaults
-   */
-  static getOrCreateConfig(wsRoot: string) {
-    return DConfig.getOrCreate(wsRoot);
   }
 
   get config(): DendronConfig {
@@ -1075,7 +1071,7 @@ export class WorkspaceService implements Disposable, IWorkspaceService {
   }
 
   createConfig() {
-    return WorkspaceService.getOrCreateConfig(this.wsRoot);
+    return DConfig.getOrCreate(this.wsRoot);
   }
 
   static async createGitIgnore(wsRoot: string) {
