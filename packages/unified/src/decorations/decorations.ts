@@ -39,7 +39,7 @@ import {
 } from "./diagnostics";
 import _ from "lodash";
 import visit from "unist-util-visit";
-import { MdastUtils } from "..";
+import { MdastUtils } from "../utils";
 
 /** Dispatches the correct decorator based on the type of AST node. */
 function runDecorator(
