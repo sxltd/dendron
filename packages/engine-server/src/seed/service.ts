@@ -14,7 +14,8 @@ import { DConfig, simpleGit, writeYAML } from "@sxltd/common-server";
 import fs from "fs-extra";
 import _ from "lodash";
 import path from "path";
-import { WorkspaceService, WorkspaceUtils } from "../workspace";
+import { WorkspaceService } from "../workspace/service";
+import { WorkspaceUtils } from "../workspace/utils";
 import { SeedRegistry } from "./registry";
 import { SeedUtils } from "./utils";
 

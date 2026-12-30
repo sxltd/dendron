@@ -55,8 +55,10 @@ import { MetadataService } from "../metadata";
 import {
   // CONFIG_MIGRATIONS,
   MigrationChangeSetStatus,
-  MigrationService,
-} from "../migrations";
+} from "../migrations/types";
+import {
+  MigrationService
+} from "../migrations/service";
 import { SeedService, SeedUtils } from "../seed";
 import { Git } from "../topics/git";
 import { WSMeta } from "../types";
