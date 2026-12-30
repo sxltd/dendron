@@ -1,5 +1,5 @@
 import { position2VSCodeRange } from "@sxltd/common-all";
-import { BlockAnchor } from "../types";
+import { BlockAnchor } from "../types2";
 import { Decorator } from "./utils";
 import { Decoration, DECORATION_TYPES } from "./types";
 

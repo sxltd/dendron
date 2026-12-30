@@ -3,7 +3,7 @@ import {
   DNoteRefLink,
   DendronASTDest,
 } from "@sxltd/common-all";
-import { Parent, Image } from "mdast";
+import { Parent, Image, Heading } from "mdast";
 
 
 export { DendronASTDest };
@@ -95,3 +95,10 @@ export type ExtendedImage = DendronASTNode &
     /** User provided props, to set things like width and height. */
     props: { [key: string]: any };
   };
+
+export type BlockAnchor = DendronASTNode & {
+  type: DendronASTTypes.BLOCK_ANCHOR;
+  id: string;
+};
+
+export type Anchor = BlockAnchor | Heading;

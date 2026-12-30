@@ -3,7 +3,7 @@ import {
   DNoteRefLinkRaw,
   DVault,
 } from "@sxltd/common-all";
-import { Heading, Root } from "mdast";
+import { Root } from "mdast";
 import { Processor } from "unified";
 import { DendronPubOpts } from "./remark/dendronPub";
 import { WikiLinksOpts } from "./remark/opts";
@@ -67,15 +67,3 @@ export type NoteRefDataRawV4 = {
   link: DNoteRefLinkRaw;
   vaultName?: string;
 };
-
-export type BlockAnchor = DendronASTNode & {
-  type: DendronASTTypes.BLOCK_ANCHOR;
-  id: string;
-};
-
-
-
-
-
-export type Anchor = BlockAnchor | Heading;
-

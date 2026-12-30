@@ -25,7 +25,6 @@ import visitParents from "unist-util-visit-parents";
 import { VFile } from "vfile";
 import { SiteUtils } from "../SiteUtils";
 import {
-  BlockAnchor,
   RehypeLinkData,
   VaultMissingBehavior,
 } from "../types";
@@ -36,7 +35,8 @@ import {
   HashTag,
   UserTag,
   WikiLinkNoteV4,
-  ExtendedImage
+  ExtendedImage,
+  BlockAnchor
  } from "../types2";
 import {
   ProcDataFullOptsV5

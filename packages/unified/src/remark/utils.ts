@@ -69,8 +69,6 @@ import visit from "unist-util-visit";
 import { VFile } from "vfile";
 import { SiteUtils } from "../SiteUtils";
 import {
-  Anchor,
-  BlockAnchor,
   DendronASTRoot,
   WikiLinkProps,
 } from "../types";
@@ -82,7 +80,9 @@ import {
   HashTag,
   UserTag,
   WikiLinkNoteV4,
-  ExtendedImage
+  ExtendedImage,
+  BlockAnchor,
+  Anchor
 } from "../types2";
 import { MDUtilsV5 } from "../utilsv5";
 import { ProcFlavor, ProcMode } from "../utilsprocdata";
