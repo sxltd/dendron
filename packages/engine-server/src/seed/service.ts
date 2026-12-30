@@ -148,6 +148,24 @@ export class SeedService {
     return { seed };
   }
 
+    /**
+   *
+   * @param branch - optional branch to clone from
+   * @returns
+   */
+  async cloneSeed({ seed, branch }: { seed: SeedConfig; branch?: string }) {
+    const wsRoot = this.wsRoot;
+    const id = SeedUtils.getSeedId(seed);
+    const spath = SeedUtils.seed2Path({ wsRoot, id });
+    fs.ensureDirSync(path.dirname(spath));
+    const git = simpleGit({ baseDir: wsRoot });
+    if (branch) {
+      await git.clone(seed.repository.url, spath, { "--branch": "dev" });
+    } else {
+      await git.clone(seed.repository.url, spath);
+    }
+    return spath;
+  }
 
   async init(opts: { seed: SeedConfig; wsRoot: string; mode: SeedInitMode }) {
     const { wsRoot, seed, mode } = opts;
@@ -197,6 +215,10 @@ export class SeedService {
     };
   }
 
+  async info({ id }: { id: string }) {
+    const resp = this.registry.info({ id });
+    return resp;
+  }
 
 
   async removeSeed({
