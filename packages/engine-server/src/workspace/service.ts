@@ -50,7 +50,7 @@ import _ from "lodash";
 import os from "os";
 import path, { basename } from "path";
 import { URI } from "vscode-uri";
-import { WorkspaceUtils } from ".";
+import { WorkspaceUtils } from "./utils";
 import { MetadataService } from "../metadata";
 import {
   // CONFIG_MIGRATIONS,
