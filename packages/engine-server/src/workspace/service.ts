@@ -59,7 +59,8 @@ import {
 import {
   MigrationService
 } from "../migrations/service";
-import { SeedService, SeedUtils } from "../seed";
+import { SeedService } from "../seed/service";
+import { SeedUtils } from "../seed/utils";
 import { Git } from "../topics/git";
 import { WSMeta } from "../types";
 import {
