@@ -10,7 +10,7 @@ import {
   ConfigUtils,
   SeedVault,
 } from "@sxltd/common-all";
-import { DConfig, simpleGit, writeYAML } from "@sxltd/common-server";
+import { DConfig, writeYAML } from "@sxltd/common-server";
 import fs from "fs-extra";
 import _ from "lodash";
 import path from "path";
@@ -18,6 +18,7 @@ import { WorkspaceService } from "../workspace/service";
 import { WorkspaceUtils } from "../workspace/utils";
 import { SeedRegistry } from "./registry";
 import { SeedUtils } from "./utils";
+import { SeedService2 } from "./service2";
 
 export enum SeedInitMode {
   CREATE_WORKSPACE = "create_workspace",
@@ -36,6 +37,7 @@ export class SeedService {
   public wsRoot: string;
   public registryFile?: string;
   protected registry: SeedRegistry;
+  protected seedService2: SeedService2;
 
   /**
    *
@@ -54,6 +56,7 @@ export class SeedService {
     this.wsRoot = wsRoot;
     this.registryFile = registryFile;
     this.registry = registry || SeedRegistry.create({ registryFile });
+    this.seedService2 = new SeedService2({wsRoot, registryFile, registry});
   }
 
   protected async getSeedOrErrorFromId(
@@ -92,7 +95,7 @@ export class SeedService {
     // workspace that is open is the one being modified in addSeedMetadata(), VS
     // Code will reload the current window and the seed cloning may not execute.
     if (!metaOnly) {
-      seedPath = await this.cloneSeed({ seed: seedOrError });
+      seedPath = await this.seedService2.cloneSeed({ seed: seedOrError });
     }
     await this.addSeedMetadata({
       seed: seedOrError,
@@ -148,24 +151,6 @@ export class SeedService {
     return { seed };
   }
 
-  /**
-   *
-   * @param branch - optional branch to clone from
-   * @returns
-   */
-  async cloneSeed({ seed, branch }: { seed: SeedConfig; branch?: string }) {
-    const wsRoot = this.wsRoot;
-    const id = SeedUtils.getSeedId(seed);
-    const spath = SeedUtils.seed2Path({ wsRoot, id });
-    fs.ensureDirSync(path.dirname(spath));
-    const git = simpleGit({ baseDir: wsRoot });
-    if (branch) {
-      await git.clone(seed.repository.url, spath, { "--branch": "dev" });
-    } else {
-      await git.clone(seed.repository.url, spath);
-    }
-    return spath;
-  }
 
   async init(opts: { seed: SeedConfig; wsRoot: string; mode: SeedInitMode }) {
     const { wsRoot, seed, mode } = opts;
@@ -215,10 +200,7 @@ export class SeedService {
     };
   }
 
-  async info({ id }: { id: string }) {
-    const resp = this.registry.info({ id });
-    return resp;
-  }
+
 
   async removeSeed({
     id,
