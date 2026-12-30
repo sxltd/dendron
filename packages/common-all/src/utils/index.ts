@@ -13,25 +13,12 @@ import SparkMD5 from "spark-md5";
 
 import { NoteChangeEntry, NoteProps } from "../types";
 
-export {
-  ok,
-  Ok,
-  err,
-  Err,
-  Result,
-  okAsync,
-  errAsync,
-  ResultAsync,
-  fromThrowable,
-  fromPromise,
-  fromSafePromise,
-} from "neverthrow";
-
 export * from "./lookup";
 export * from "./publishUtils";
 export * from "./vscode-utils";
 export * from "./configUtils";
 export * from "./misc";
+export * from "./exports";
 
 /**
  * Dendron utilities
