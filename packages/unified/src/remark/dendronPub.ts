@@ -34,7 +34,6 @@ import {
 } from "../types";
 import { DendronASTTypes, DendronASTDest, NoteRefDataV4, HashTag } from "../types2";
 import {
-  MDUtilsV5,
   ProcDataFullOptsV5
 } from "../utilsv5";
 import { blockAnchor2html } from "./blockAnchors";
@@ -154,7 +153,7 @@ class NodeUrlHandler {
       const { config } = ProcDataUtils.getProcData(proc);
       //handle assetPrefix
       const publishingConfig = ConfigUtils.getPublishing(config);
-      const assetsPrefix = MDUtilsV5.isV5Active(proc)
+      const assetsPrefix = ProcDataUtils.isV5Active(proc)
         ? publishingConfig.assetsPrefix
         : cOpts?.assetsPrefix;
 
@@ -360,7 +359,7 @@ function plugin(this: Unified.Processor, opts?: PluginOpts): Transformer {
         let useId = copts?.useId;
         if (
           useId === undefined &&
-          MDUtilsV5.isV5Active(proc) &&
+          ProcDataUtils.isV5Active(proc) &&
           dest === DendronASTDest.HTML
         ) {
           useId = true;

@@ -173,9 +173,6 @@ export class MDUtilsV5 {
     return proc.data("dendronProcOptsv5", { ..._data, ...opts });
   }
 
-  static isV5Active(proc: Processor) {
-    return !_.isUndefined(ProcDataUtils.getProcOpts(proc).mode);
-  }
 
 
 

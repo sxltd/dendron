@@ -296,7 +296,7 @@ export function convertNoteRefToHAST(
         let useId = wikiLinkOpts?.useId;
         if (
           useId === undefined &&
-          MDUtilsV5.isV5Active(proc) &&
+          ProcDataUtils.isV5Active(proc) &&
           dest === DendronASTDest.HTML
         ) {
           useId = true;
@@ -311,7 +311,7 @@ export function convertNoteRefToHAST(
 
         let isPublished = true;
         if (dest === DendronASTDest.HTML) {
-          if (!MDUtilsV5.isV5Active(proc)) {
+          if (!ProcDataUtils.isV5Active(proc)) {
             suffix = ".html";
           }
           if (note.custom?.permalink === "/") {
@@ -320,7 +320,7 @@ export function convertNoteRefToHAST(
           }
           // check if we need to check publishign rules
           if (
-            MDUtilsV5.isV5Active(proc) &&
+            ProcDataUtils.isV5Active(proc) &&
             !ProcDataUtils.shouldApplyPublishingRules(proc)
           ) {
             isPublished = true;

@@ -102,4 +102,8 @@ export class ProcDataUtils {
     );
   }
 
+  static isV5Active(proc: Processor) {
+    return !_.isUndefined(ProcDataUtils.getProcOpts(proc).mode);
+  }
+
 }

@@ -14,7 +14,6 @@ import visit from "unist-util-visit";
 import { HierarchyUtils } from "../HierarchyUtils";
 import { WikiLinkNoteV4 } from "../types";
 import { DendronASTTypes, DendronASTDest } from "../types2";
-import { MDUtilsV5 } from "../utilsv5";
 import { frontmatterTag2WikiLinkNoteV4, RemarkUtils } from "./utils";
 import { ProcDataUtils } from "../utilsprocdata";
 
@@ -146,7 +145,7 @@ const plugin: Plugin = function (this: Unified.Processor, _opts?: PluginOpts) {
     const note = noteToRender;
 
     // check if v5 is active
-    if (MDUtilsV5.isV5Active(proc)) {
+    if (ProcDataUtils.isV5Active(proc)) {
       const resp = ProcDataUtils.getProcData(proc);
       hierarchyDisplay = ConfigUtils.getEnableChildLinks(resp.config, { note });
     }
