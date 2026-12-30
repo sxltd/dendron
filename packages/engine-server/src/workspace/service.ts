@@ -1071,7 +1071,7 @@ export class WorkspaceService implements Disposable, IWorkspaceService {
   }
 
   createConfig() {
-    return WorkspaceService.getOrCreateConfig(this.wsRoot);
+    return DConfig.getOrCreate(this.wsRoot);
   }
 
   static async createGitIgnore(wsRoot: string) {
