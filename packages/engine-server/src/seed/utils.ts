@@ -8,7 +8,7 @@ import {
 import fs from "fs-extra";
 import _ from "lodash";
 import path from "path";
-import { WorkspaceService } from "../workspace";
+import { WorkspaceService } from "../workspace/service";
 import { DEFAULT_SEED_PUBLISHER } from "./constants";
 
 export class SeedUtils {
