@@ -21,7 +21,7 @@ import fs from "fs-extra";
 import _ from "lodash";
 import path from "path";
 import yargs from "yargs";
-import { setupEngine } from "..";
+import { setupEngine } from "./utils";
 import { CLICommand, CommandCommonProps } from "./base";
 
 type CommandCLIOpts = {
