@@ -14,10 +14,11 @@ import { DConfig, simpleGit, writeYAML } from "@sxltd/common-server";
 import fs from "fs-extra";
 import _ from "lodash";
 import path from "path";
-import { WorkspaceService } from "../workspace/service";
 import { WorkspaceUtils } from "../workspace/utils";
 import { SeedRegistry } from "./registry";
 import { SeedUtils } from "./utils";
+import { WorkspaceService2 } from "../workspace/service2";
+import { VaultService } from "../workspace/vault";
 
 export enum SeedInitMode {
   CREATE_WORKSPACE = "create_workspace",
@@ -118,7 +119,7 @@ export class SeedService {
     onUpdatingWorkspace?: () => Promise<void>;
     onUpdatedWorkspace?: () => Promise<void>;
   }) {
-    const ws = new WorkspaceService({ wsRoot });
+    const ws = new VaultService( wsRoot );
     const config = DConfig.readConfigSync(wsRoot);
     const id = SeedUtils.getSeedId({ ...seed });
 
@@ -175,7 +176,7 @@ export class SeedService {
       case SeedInitMode.CREATE_WORKSPACE: {
         // write seed config
         writeYAML(cpath, seed);
-        const ws = await WorkspaceService.createWorkspace({
+        const ws = await WorkspaceService2.createWorkspace({
           wsRoot,
           createCodeWorkspace: true,
         });
@@ -271,7 +272,7 @@ export class SeedService {
     onUpdatingWorkspace?: () => Promise<void>;
     onUpdatedWorkspace?: () => Promise<void>;
   }) {
-    const ws = new WorkspaceService({ wsRoot: this.wsRoot });
+    const ws = new VaultService(this.wsRoot );
 
     // remove seed entry
     const config = ws.config;
@@ -307,4 +308,6 @@ export class SeedService {
   getSeedsInWorkspace(): string[] {
     return this.getSeedVaultsInWorkspace().map((vault) => vault.seed!);
   }
+
+  
 }

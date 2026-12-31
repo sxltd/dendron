@@ -1,13 +1,10 @@
 import {
-  asyncLoopOneAtATime,
   ConfigUtils,
   CONSTANTS,
   DendronConfig,
   DendronError,
-  DENDRON_VSCODE_CONFIG_KEYS,
   DEngineClient,
   Disposable,
-  DuplicateNoteAction,
   DUser,
   DUtils,
   DVault,
@@ -18,7 +15,6 @@ import {
   InstallStatus,
   isNotUndefined,
   isWebUri,
-  normalizeUnixPath,
   NoteUtils,
   SchemaUtils,
   SeedEntry,
@@ -29,7 +25,6 @@ import {
   WorkspaceSettings,
 } from "@sxltd/common-all";
 import {
-  assignJSONWithComment,
   createDisposableLogger,
   DConfig,
   DLogger,
@@ -38,20 +33,17 @@ import {
   moveIfExists,
   note2File,
   pathForVaultRoot,
-  readJSONWithComments,
   schemaModuleOpts2File,
   simpleGit,
   vault2Path,
-  writeJSONWithComments,
   writeJSONWithCommentsSync,
 } from "@sxltd/common-server";
 import fs from "fs-extra";
 import _ from "lodash";
 import os from "os";
-import path, { basename } from "path";
+import path from "path";
 import { URI } from "vscode-uri";
 import { WorkspaceUtils } from "./utils";
-import { MetadataService } from "../metadata";
 import {
   // CONFIG_MIGRATIONS,
   MigrationChangeSetStatus,
@@ -70,15 +62,13 @@ import {
   removeCache,
   writeWSMetaFile,
 } from "../utils";
-import { WorkspaceConfig } from "./vscode";
 import {
   IWorkspaceService,
   SyncActionResult,
   SyncActionStatus,
 } from "./workspaceServiceInterface";
-import { WorkspaceServiceCreateOpts } from "./service2";
-
-const DENDRON_WS_NAME = CONSTANTS.DENDRON_WS_NAME;
+import { WorkspaceService2, WorkspaceServiceCreateOpts } from "./service2";
+import { VaultService } from "./vault";
 
 export type PathExistBehavior = "delete" | "abort" | "continue";
 
@@ -91,28 +81,6 @@ export type WorkspaceServiceOpts = {
 
 type UrlTransformerFunc = (url: string) => string;
 
-type AddRemoveCommonOpts = {
-  /**
-   * Default: true
-   */
-  updateConfig?: boolean;
-  /**
-   * Default: false
-   */
-  updateWorkspace?: boolean;
-
-  /**
-   * Method to run immediately before updating the workspace file - this is
-   * useful as updating the workspace file while it's open will sometimes cause
-   * the window to reload and the plugin to restart
-   */
-  onUpdatingWorkspace?: () => Promise<void>;
-
-  /**
-   * Method to run immediately after updating the workspace file
-   */
-  onUpdatedWorkspace?: () => Promise<void>;
-};
 
 const ROOT_NOTE_TEMPLATE = [
   "# Welcome to Dendron",
@@ -132,9 +100,11 @@ const ROOT_NOTE_TEMPLATE = [
 
 /** You **must** dispose workspace services you create, otherwise you risk leaking file descriptors which may lead to crashes. */
 export class WorkspaceService implements Disposable, IWorkspaceService {
+  public wsRoot: string;
   public logger: DLogger;
   private loggerDispose: () => any;
   protected _seedService: SeedService;
+  protected _vaultService: VaultService;
 
   static isNewVersionGreater({
     oldVersion,
@@ -155,7 +125,6 @@ export class WorkspaceService implements Disposable, IWorkspaceService {
     );
   }
 
-  public wsRoot: string;
 
   public getWsRoot() {
     return this.wsRoot;
@@ -168,6 +137,7 @@ export class WorkspaceService implements Disposable, IWorkspaceService {
     this.logger = logger;
     this.loggerDispose = dispose;
     this._seedService = seedService || new SeedService({ wsRoot });
+    this._vaultService = new VaultService(wsRoot);
   }
 
   dispose() {
@@ -237,7 +207,7 @@ export class WorkspaceService implements Disposable, IWorkspaceService {
       async (acc, vault) => {
         const out = await acc;
         out.push(
-          await this.addVault({
+          await this._vaultService.addVault({
             config,
             vault: { ...vault, workspace: workspace.name },
             updateConfig: false,
@@ -252,100 +222,7 @@ export class WorkspaceService implements Disposable, IWorkspaceService {
     return { vaults: newVaults };
   }
 
-  /**
-   *
-   *
-   * @param opts.vault - {@link DVault} to add to workspace
-   * @param opts.config - if passed it, make modifications on passed in config instead of {wsRoot}/dendron.yml
-   * @param opts.updateConfig - default: true, add to dendron.yml
-   * @param opts.updateWorkspace - default: false, add to dendron.code-workspace. Make sure to keep false for Native workspaces.
-   * @returns
-   */
-  async addVault(
-    opts: {
-      vault: DVault;
-      config?: DendronConfig;
-    } & AddRemoveCommonOpts
-  ) {
-    const { vault, updateConfig, updateWorkspace } = _.defaults(opts, {
-      updateConfig: true,
-      updateWorkspace: false,
-    });
-    let { config } = opts;
 
-    // if we are updating the config, we should make sure
-    // we don't include the local overrides
-    if (config === undefined) {
-      config = this.config;
-      if (updateConfig) {
-        config = DConfig.readConfigSync(this.wsRoot);
-      }
-    }
-
-    // Normalize the vault path to unix style (forward slashes) which is better for cross-compatibility
-    vault.fsPath = normalizeUnixPath(vault.fsPath);
-    const vaults = ConfigUtils.getVaults(config);
-    vaults.unshift(vault);
-    ConfigUtils.setVaults(config, vaults);
-
-    // update dup note behavior
-    const publishingConfig = ConfigUtils.getPublishing(config);
-    if (!publishingConfig.duplicateNoteBehavior) {
-      const vaults = ConfigUtils.getVaults(config);
-      const updatedDuplicateNoteBehavior = {
-        action: "useVault" as DuplicateNoteAction,
-        payload: vaults.map((v) => VaultUtils.getName(v)),
-      };
-      ConfigUtils.setDuplicateNoteBehavior(
-        config,
-        updatedDuplicateNoteBehavior
-      );
-    } else if (_.isArray(publishingConfig.duplicateNoteBehavior.payload)) {
-      const updatedDuplicateNoteBehavior =
-        publishingConfig.duplicateNoteBehavior;
-      (updatedDuplicateNoteBehavior.payload as string[]).push(
-        VaultUtils.getName(vault)
-      );
-      ConfigUtils.setDuplicateNoteBehavior(
-        config,
-        updatedDuplicateNoteBehavior
-      );
-    }
-    if (updateConfig) {
-      await this.setConfig(config);
-    }
-    if (updateWorkspace) {
-      const wsPath = path.join(this.wsRoot, DENDRON_WS_NAME);
-      let out = (await readJSONWithComments(
-        wsPath
-      )) as unknown as WorkspaceSettings;
-      if (
-        !_.find(out.folders, (ent) => ent.path === VaultUtils.getRelPath(vault))
-      ) {
-        const vault2Folder = VaultUtils.toWorkspaceFolder(vault);
-        const folders = [vault2Folder].concat(out.folders);
-        out = assignJSONWithComment({ folders }, out);
-
-        if (opts.onUpdatingWorkspace) {
-          await opts.onUpdatingWorkspace();
-        }
-        await writeJSONWithComments(wsPath, out);
-
-        if (opts.onUpdatedWorkspace) {
-          await opts.onUpdatedWorkspace();
-        }
-      }
-    } else {
-      // Run the hooks even if not updating the workspace file (native workspace), because other code depends on it.
-      if (opts.onUpdatingWorkspace) {
-        await opts.onUpdatingWorkspace();
-      }
-      if (opts.onUpdatedWorkspace) {
-        await opts.onUpdatedWorkspace();
-      }
-    }
-    return vault;
-  }
 
   /**
    * Create vault files if it does not exist
@@ -362,7 +239,7 @@ export class WorkspaceService implements Disposable, IWorkspaceService {
     opts: {
       noAddToConfig?: boolean;
       addToCodeWorkspace?: boolean;
-    } & Parameters<WorkspaceService["addVault"]>[0]
+    } & Parameters<VaultService["addVault"]>[0]
   ) {
     const { vault, noAddToConfig } = opts;
     const vpath = vault2Path({ vault, wsRoot: this.wsRoot });
@@ -382,116 +259,15 @@ export class WorkspaceService implements Disposable, IWorkspaceService {
     }
 
     if (!noAddToConfig) {
-      await this.addVault({ ...opts, updateWorkspace: false });
+      await this._vaultService.addVault({ ...opts, updateWorkspace: false });
     }
     if (opts.addToCodeWorkspace || opts.updateWorkspace) {
-      await this.addVaultToCodeWorkspace(vault);
+      await this._vaultService.addVaultToCodeWorkspace(vault);
     }
     return vault;
   }
 
-  /** Creates the given vault.
-   *
-   * @param vault Must be a self contained vault. Use
-   * {@link VaultUtils.selfContained} to ensure this is correct, which will
-   * allow the type to match.
-   * @param addToConfig If true, the created vault will be added to the config
-   * for the current workspace.
-   * @param addToCodeWorkspace If true, the created vault will be added to the
-   * `code-workspace` file for the current workspace.
-   * @param newVault If true, the root note and schema files, and workspace
-   * files will be created inside the vault.
-   */
-  async createSelfContainedVault(opts: {
-    addToConfig?: boolean;
-    addToCodeWorkspace?: boolean;
-    // Must be created with a self-contained vault
-    vault: SelfContainedVault;
-    newVault: boolean;
-  }) {
-    const { vault, addToConfig, addToCodeWorkspace } = opts;
-    /** The `vault` folder */
-    const vaultPath = path.join(this.wsRoot, vault.fsPath);
-    /** The `vault/notes` folder */
-    const notesPath = path.join(vaultPath, FOLDERS.NOTES);
-    // Create the folders we want for this vault.
-    await fs.mkdirp(notesPath);
-    await fs.mkdirp(path.join(notesPath, "assets"));
 
-    if (opts.newVault) {
-      // Create root note and schema
-      const note = NoteUtils.createRoot({
-        vault,
-        body: ROOT_NOTE_TEMPLATE,
-      });
-      const schema = SchemaUtils.createRootModule({ vault });
-      if (
-        !(await fs.pathExists(
-          NoteUtils.getFullPath({ note, wsRoot: this.wsRoot })
-        ))
-      ) {
-        await note2File({ note, vault, wsRoot: this.wsRoot });
-      }
-      if (
-        !(await fs.pathExists(
-          SchemaUtils.getPath({ root: notesPath, fname: "root" })
-        ))
-      ) {
-        await schemaModuleOpts2File(schema, notesPath, "root");
-      }
-
-      // Create the config and code-workspace for the vault, which make it self contained.
-      // This is the config that goes inside the vault itself
-      const selfContainedVaultConfig: DVault = {
-        fsPath: ".",
-        selfContained: true,
-      };
-      if (vault.name) selfContainedVaultConfig.name = vault.name;
-
-      // create dendron.yml
-      DConfig.createSync({
-        wsRoot: vaultPath,
-        defaults: {
-          dev: {
-            enableSelfContainedVaults: true,
-          },
-          workspace: {
-            vaults: [selfContainedVaultConfig],
-          },
-        },
-      });
-      // create dendron.code-workspace
-      WorkspaceConfig.write(vaultPath, [], {
-        overrides: {
-          folders: [
-            {
-              // Following how we set up workspace config for workspaces, where
-              // the root is the `vault` directory
-              path: "notes",
-              name: VaultUtils.getName(vault),
-            },
-          ],
-          settings: {
-            // Also enable the self contained vault workspaces when inside the self contained vault
-            [DENDRON_VSCODE_CONFIG_KEYS.ENABLE_SELF_CONTAINED_VAULTS_WORKSPACE]:
-              true,
-          },
-        },
-      });
-      // Also add a gitignore, so files like `.dendron.port` are ignored if the
-      // self contained vault is opened on its own
-      await WorkspaceService.createGitIgnore(vaultPath);
-    }
-
-    // Update the config and code-workspace for the current workspace
-    if (addToConfig) {
-      await this.addVault({ ...opts, updateWorkspace: false });
-    }
-    if (addToCodeWorkspace) {
-      await this.addVaultToCodeWorkspace(vault);
-    }
-    return vault;
-  }
 
   async migrateVaultToSelfContained({ vault }: { vault: DVault }) {
     const backupInfix = "migrate-vault-sc";
@@ -572,7 +348,7 @@ export class WorkspaceService implements Disposable, IWorkspaceService {
       ))
     ) {
       // No existing config, so create new one
-      await workspaceService.createSelfContainedVault({
+      await this._vaultService.createSelfContainedVault({
         addToCodeWorkspace: false,
         addToConfig: true,
         vault: vaultConfig,
@@ -591,7 +367,7 @@ export class WorkspaceService implements Disposable, IWorkspaceService {
       !(await fs.pathExists(path.join(oldFolder, CONSTANTS.DENDRON_WS_NAME)))
     ) {
       // No existing config, create a new one
-      await workspaceService.createSelfContainedVault({
+      await this._vaultService.createSelfContainedVault({
         addToCodeWorkspace: true,
         addToConfig: false,
         vault: vaultConfig,
@@ -956,263 +732,26 @@ export class WorkspaceService implements Disposable, IWorkspaceService {
     return false;
   }
 
-  /**
-   * Remove vaults. Currently doesn't delete any files.
-   * @param param0
-   */
-  async removeVault(opts: { vault: DVault } & AddRemoveCommonOpts) {
-    const { vault, updateConfig, updateWorkspace } = _.defaults(opts, {
-      updateConfig: true,
-      updateWorkspace: false,
-    });
 
-    // if we are updating the config, we should make sure
-    // we don't include the local overrides
-    const config = updateConfig
-      ? DConfig.readConfigSync(this.wsRoot)
-      : this.config;
-
-    const vaults = ConfigUtils.getVaults(config);
-    const vaultsAfterReject = _.reject(vaults, (ent: DVault) => {
-      return (
-        // Same vault, and
-        VaultUtils.isEqualV2(ent, vault) &&
-        // Either not a workspace vault, or the same workspace
-        (!vault.workspace || ent.workspace === vault.workspace)
-      );
-    });
-    ConfigUtils.setVaults(config, vaultsAfterReject);
-
-    const workspaces = ConfigUtils.getWorkspace(config).workspaces;
-    if (vault.workspace && workspaces) {
-      const vaultWorkspace = _.find(ConfigUtils.getVaults(config), {
-        workspace: vault.workspace,
-      });
-      if (_.isUndefined(vaultWorkspace)) {
-        delete workspaces[vault.workspace];
-        ConfigUtils.setWorkspaceProp(config, "workspaces", workspaces);
-      }
-    }
-    const publishingConfig = ConfigUtils.getPublishing(config);
-    if (
-      publishingConfig.duplicateNoteBehavior &&
-      _.isArray(publishingConfig.duplicateNoteBehavior.payload)
-    ) {
-      const vaults = ConfigUtils.getVaults(config);
-      if (vaults.length === 1) {
-        // if there is only one vault left, remove duplicateNoteBehavior setting
-        ConfigUtils.unsetDuplicateNoteBehavior(config);
-      } else {
-        // otherwise pull the removed vault from payload
-        const updatedDuplicateNoteBehavior =
-          publishingConfig.duplicateNoteBehavior;
-
-        _.pull(
-          updatedDuplicateNoteBehavior.payload as string[],
-          VaultUtils.getName(vault)
-        );
-
-        ConfigUtils.setDuplicateNoteBehavior(
-          config,
-          updatedDuplicateNoteBehavior
-        );
-      }
-    }
-    if (updateConfig) {
-      await this.setConfig(config);
-    }
-
-    const wsPath = path.join(this.wsRoot, DENDRON_WS_NAME);
-    if (updateWorkspace && (await fs.pathExists(wsPath))) {
-      let settings = (await readJSONWithComments(
-        wsPath
-      )) as unknown as WorkspaceSettings;
-      const folders = _.reject(
-        settings.folders,
-        (ent) => ent.path === VaultUtils.getRelPath(vault)
-      );
-      settings = assignJSONWithComment({ folders }, settings);
-
-      if (opts.onUpdatingWorkspace) {
-        opts.onUpdatingWorkspace();
-      }
-
-      writeJSONWithCommentsSync(wsPath, settings);
-
-      if (opts.onUpdatedWorkspace) {
-        await opts.onUpdatedWorkspace();
-      }
-    } else {
-      // Run the hooks even if not updating the workspace file (native workspace), because other code depends on it.
-      if (opts.onUpdatingWorkspace) {
-        opts.onUpdatingWorkspace();
-      }
-      if (opts.onUpdatedWorkspace) {
-        await opts.onUpdatedWorkspace();
-      }
-    }
-  }
 
   createConfig() {
     return DConfig.getOrCreate(this.wsRoot);
   }
 
-  static async createGitIgnore(wsRoot: string) {
-    const gitIgnore = path.join(wsRoot, ".gitignore");
-    await fs.writeFile(
-      gitIgnore,
-      [
-        "node_modules",
-        ".dendron.*",
-        "build",
-        "seeds",
-        ".next",
-        "pods/service-connections",
-      ].join("\n"),
-      { encoding: "utf8" }
-    );
-  }
-
-  /**
-   * Initialize workspace with specified vaults
-   * Files and folders created:
-   * wsRoot/
-   * - .gitignore
-   * - dendron.yml
-   * - {vaults}/
-   *   - root.md
-   *   - root.schema.yml
-   *
-   * NOTE: dendron.yml only gets created if you are adding a workspace...
-   * @param opts
-   */
   static async createWorkspace(opts: WorkspaceServiceCreateOpts) {
-    if (opts.useSelfContainedVault) {
-      return this.createSelfContainedVaultWorkspace(opts);
-    } else {
-      return this.createStandardWorkspace(opts);
-    }
+    return WorkspaceService2.createWorkspace(opts);
+  }
+  
+
+
+
+
+
+
+  static async createSelfContainedVaultWorkspace( opts: WorkspaceServiceCreateOpts) {
+    return WorkspaceService2.createSelfContainedVaultWorkspace(opts);
   }
 
-  static async createStandardWorkspace(opts: WorkspaceServiceCreateOpts) {
-    const { wsRoot, wsVault, additionalVaults } = _.defaults(opts, {
-      additionalVaults: [],
-    });
-    // for a standard workspace, there is no difference btw a wsVault and any other vault
-    const vaults: DVault[] = [wsVault, ...additionalVaults].filter(
-      (v): v is DVault => !_.isUndefined(v)
-    );
-    const ws = new WorkspaceService({ wsRoot });
-    fs.ensureDirSync(wsRoot);
-    // this creates `dendron.yml`
-    DConfig.createSync({
-      wsRoot,
-    });
-    // add gitignore
-    WorkspaceService.createGitIgnore(wsRoot);
-    if (opts.createCodeWorkspace) {
-      WorkspaceConfig.write(wsRoot, vaults);
-    }
-    await _.reduce(
-      vaults,
-      async (prev, vault) => {
-        await prev;
-        await ws.createVault({ vault });
-        return;
-      },
-      Promise.resolve()
-    );
-    // check if this is the first workspace created
-    if (_.isUndefined(MetadataService.instance().getMeta().firstWsInitialize)) {
-      MetadataService.instance().setFirstWsInitialize();
-    }
-    return ws;
-  }
-
-  /** Given a standard vault, convert it into a self contained vault.
-   *
-   * The function **mutates** (modifies) the vault object. */
-  static standardToSelfContainedVault(vault: DVault): SelfContainedVault {
-    if (VaultUtils.isSelfContained(vault)) return vault;
-
-    if (vault.remote?.url) {
-      // Remote vault, calculate path based on the remote
-      vault.fsPath = path.join(
-        FOLDERS.DEPENDENCIES,
-        GitUtils.remoteUrlToDependencyPath({
-          vaultName: vault.name || basename(vault.fsPath),
-          url: vault.remote.url,
-        })
-      );
-    } else {
-      // Local vault, calculate path for local deps
-      vault.fsPath = path.join(
-        FOLDERS.DEPENDENCIES,
-        FOLDERS.LOCAL_DEPENDENCY,
-        path.basename(vault.fsPath)
-      );
-    }
-
-    vault.selfContained = true;
-    // Cast required, because TypeScript doesn't recognize `selfContained` is always set to true
-    return vault as SelfContainedVault;
-  }
-
-  /** Creates a new workspace where the workspace is a self contained vault.
-   *
-   * If the vaults passed to this function are not self contained vaults, they
-   * will be converted to self contained vaults before being created. The vault
-   * objects passed in are **mutated**.
-   *
-   * Further, the first vault given will be the self contained vault that is
-   * used as the workspace root.
-   */
-  static async createSelfContainedVaultWorkspace(
-    opts: WorkspaceServiceCreateOpts
-  ) {
-    const { wsRoot, additionalVaults, wsVault } = opts;
-    const ws = new WorkspaceService({ wsRoot });
-
-    // the `notes` folder in a self contained vault
-    // treat it differently - we don't want to add it to config since this happens automatically
-    if (wsVault) {
-      if (wsVault.name === undefined) {
-        wsVault.name = path.basename(wsRoot);
-      }
-      wsVault.fsPath = ".";
-      wsVault.selfContained = true;
-      await ws.createSelfContainedVault({
-        vault: wsVault as SelfContainedVault,
-        addToCodeWorkspace: false,
-        addToConfig: false,
-        newVault: true,
-      });
-    }
-
-    // additional vaults
-    if (additionalVaults) {
-      // Mutate vault objects to convert them to self contained vaults. The
-      // first vault will be skipped because the conversion is a no-op for
-      // vaults that are already self contained.
-      const selfContainedVaults = additionalVaults.map(
-        WorkspaceService.standardToSelfContainedVault
-      );
-      // Needs to be done one at a time, otherwise config updates are racy
-      await asyncLoopOneAtATime(selfContainedVaults, (vault) => {
-        return ws.createSelfContainedVault({
-          vault,
-          addToCodeWorkspace: false,
-          addToConfig: true,
-          newVault: true,
-        });
-      });
-    }
-    // check if this is the first workspace created
-    if (_.isUndefined(MetadataService.instance().getMeta().firstWsInitialize)) {
-      MetadataService.instance().setFirstWsInitialize();
-    }
-    return ws;
-  }
 
   static async createFromConfig(opts: { wsRoot: string }) {
     const { wsRoot } = opts;
@@ -1225,32 +764,6 @@ export class WorkspaceService implements Disposable, IWorkspaceService {
       })
     );
     ws.dispose();
-    return;
-  }
-
-  async addVaultToCodeWorkspace(vault: DVault) {
-    const wsRoot = this.wsRoot;
-
-    // workspace file
-    const wsPath = WorkspaceConfig.workspaceFile(wsRoot);
-    let out: WorkspaceSettings;
-    try {
-      out = (await readJSONWithComments(
-        wsPath
-      )) as unknown as WorkspaceSettings;
-    } catch (err: any) {
-      // If the config file didn't exist, ignore the error
-      if (err?.code === "ENOENT") return;
-      throw err;
-    }
-    if (
-      !_.find(out.folders, (ent) => ent.path === VaultUtils.getRelPath(vault))
-    ) {
-      const vault2Folder = VaultUtils.toWorkspaceFolder(vault);
-      const folders = [vault2Folder].concat(out.folders);
-      out = assignJSONWithComment({ folders }, out);
-      await writeJSONWithComments(wsPath, out);
-    }
     return;
   }
 
