@@ -1,5 +1,5 @@
 import { NoteProps, IProgressStep, IProgress } from "@sxltd/common-all";
-import { RunnablePodConfigV2 } from "..";
+import { RunnablePodConfigV2 } from "./podConfig/PodV2Types";
 
 /**
  * Interface for constructing ExportPodV2's.
