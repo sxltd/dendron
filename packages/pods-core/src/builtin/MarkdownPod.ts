@@ -42,7 +42,7 @@ import {
   PublishPodConfig,
 } from "../basev3";
 import { JSONSchemaType } from "ajv";
-import { PodUtils } from "../utils";
+import { PodUtils } from "../podutils";
 
 const ID = "dendron.markdown";
 

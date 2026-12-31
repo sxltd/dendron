@@ -3,7 +3,7 @@ import { DConfig } from "@sxltd/common-server";
 import { getParsingDependencyDicts, MDUtilsV5 } from "@sxltd/unified";
 import { JSONSchemaType } from "ajv";
 import { PublishPod, PublishPodConfig, PublishPodPlantOpts } from "../basev3";
-import { PodUtils } from "../utils";
+import { PodUtils } from "../podutils";
 
 const ID = "dendron.html";
 
