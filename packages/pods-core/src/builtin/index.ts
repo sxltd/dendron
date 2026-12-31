@@ -10,4 +10,3 @@ export * from "./GithubIssuePod";
 export * from "./GDocPod";
 export * from "./NextjsExportPod";
 export * from "./NotionPod";
-export * from "./OrbitPod";
