@@ -36,6 +36,7 @@ export * from "./v2/external-services/ExternalConnectionManager";
 export * from "./v2/external-services/AirtableConnection";
 export * from "./v2/external-services/GoogleDocsConnection";
 export * from "./v2/external-services/NotionConnection";
+export * from "./v2/external-services/types";
 export * from "./v2/PodConfigManager";
 export * from "./v2/ExportPodBase";
 export * from "./v2/ConfigFileUtils";
