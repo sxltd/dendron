@@ -33,12 +33,6 @@
       "problemMatcher": []
     },
     {
-      "label": "orbit-import-pod",
-      "type": "shell",
-      "command": "node --inspect ${workspaceFolder}/lib/bin/dendron-cli importPod --wsRoot ${workspaceFolder}/../../test-workspace --podId dendron.orbit --podSource builtin",
-      "problemMatcher": []
-    },
-    {
       "label": "publish-pod",
       "type": "shell",
       "command": "node --inspect ${workspaceFolder}/lib/bin/dendron-cli publishPod --wsRoot ${workspaceFolder}/../../test-workspace --podId dendron.markdown --vault vault --query root --podSource builtin",

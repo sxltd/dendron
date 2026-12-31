@@ -21,7 +21,6 @@ import { NextjsExportPod } from "./builtin/NextjsExportPod";
 import { PodClassEntryV4 } from "./types";
 import { NotionExportPod } from "./builtin/NotionPod";
 import { JSONSchemaType } from "ajv";
-import { OrbitImportPod } from "./builtin/OrbitPod";
 import type {
   Page,
   TitlePropertyValue,
@@ -69,7 +68,6 @@ export function getAllImportPods(): PodClassEntryV4[] {
     MarkdownImportPod,
     GithubIssueImportPod,
     GDocImportPod,
-    OrbitImportPod,
   ];
 }
 
