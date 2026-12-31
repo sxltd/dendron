@@ -19,7 +19,7 @@ import {
   GithubIssueUtilMethods,
   ConflictHandler,
 } from "./types";
-import { PodUtils } from "./utils";
+import { PodUtils } from "./podutils";
 
 export enum PROMPT {
   USERPROMPT = "userPrompt",
