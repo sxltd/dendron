@@ -16,9 +16,9 @@ import { JSONSchemaType } from "ajv";
 import { RateLimiter } from "limiter";
 import _ from "lodash";
 import { AirtableUtils } from "../../../builtin/AirtablePod";
-import { ConfigFileUtils } from "../../ConfigFileUtils";
 import { ExportPodV2 } from "../../ExportPodBase";
 import { PersistedAirtablePodConfig, RunnableAirtableV2PodConfig } from "../../podConfig/AirtablePodConfig";
+import { ConfigFileUtils2 } from "../../ConfigFileUtils2";
 
 
 type AirtableFieldsMap = { fields: { [key: string]: string | number } };
@@ -192,7 +192,7 @@ export class AirtableExportPodV2
   }
 
   static config(): JSONSchemaType<PersistedAirtablePodConfig> {
-    return ConfigFileUtils.createExportConfig({
+    return ConfigFileUtils2.createExportConfig({
       required: ["connectionId", "baseId", "tableName", "sourceFieldMapping"],
       properties: {
         connectionId: {
