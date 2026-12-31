@@ -1,7 +1,7 @@
 import { JSONSchemaType } from "ajv";
 import { SrcFieldMapping } from "../../builtin/AirtablePod";
 import { AirtableConnection } from "../external-services/AirtableConnection";
-import { ExternalTarget } from "../external-services/ExternalConnectionManager";
+import { ExternalTarget } from "../external-services/types";
 import { ExportPodConfigurationV2 } from "./PodV2Types";
 
 /**

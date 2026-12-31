@@ -11,13 +11,12 @@ import { markdownToBlocks } from "@instantish/martian";
 import { JSONSchemaType } from "ajv";
 import { RateLimiter } from "limiter";
 import _ from "lodash";
-import {
-  Client,
-  ConfigFileUtils,
-  ExportPodV2,
-  NotionV2PodConfig,
-  RunnableNotionV2PodConfig,
-} from "../../..";
+import { ExportPodV2 } from "../../ExportPodBase";
+import { NotionV2PodConfig, RunnableNotionV2PodConfig } from "../../podConfig/NotionPodConfig";
+import { Client } from "@notionhq/client";
+import { ConfigFileUtils2 } from "../../ConfigFileUtils2";
+
+export { Client }
 
 export type NotionExportReturnType = RespV2<{
   created?: NotionFields[];
@@ -130,7 +129,7 @@ export class NotionExportPodV2 implements ExportPodV2<NotionExportReturnType> {
   };
 
   static config(): JSONSchemaType<NotionV2PodConfig> {
-    return ConfigFileUtils.createExportConfig({
+    return ConfigFileUtils2.createExportConfig({
       required: ["connectionId", "parentPageId"],
       properties: {
         connectionId: {

@@ -7,7 +7,8 @@ import {
   PublishPodPlantOpts,
 } from "../basev3";
 import { JSONSchemaType } from "ajv";
-import { GithubIssueUtilMethods, PodUtils, ShowMessageTypes } from "../utils";
+import { PodUtils } from "../podutils";
+import { GithubIssueUtilMethods, ShowMessageTypes } from "../types";
 import { graphql } from "@octokit/graphql";
 import _ from "lodash";
 import {

@@ -37,7 +37,7 @@ import {
   PublishPodConfig,
   PublishPodPlantOpts,
 } from "../basev3";
-import { PodUtils } from "../utils";
+import { PodUtils } from "../podutils";
 
 const ID = "dendron.airtable";
 

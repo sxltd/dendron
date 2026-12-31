@@ -25,7 +25,6 @@ import type {
   Page,
   TitlePropertyValue,
 } from "@notionhq/client/build/src/api-types";
-import { Client } from "@notionhq/client";
 
 export * from "./basev3";
 export * from "./builtin";
@@ -37,6 +36,7 @@ export * from "./v2/external-services/ExternalConnectionManager";
 export * from "./v2/external-services/AirtableConnection";
 export * from "./v2/external-services/GoogleDocsConnection";
 export * from "./v2/external-services/NotionConnection";
+export * from "./v2/external-services/types";
 export * from "./v2/PodConfigManager";
 export * from "./v2/ExportPodBase";
 export * from "./v2/ConfigFileUtils";
@@ -80,4 +80,4 @@ export function getAllCopyAsFormat(): CopyAsFormat[] {
   return Object.values(CopyAsFormat);
 }
 
-export { JSONSchemaType, Client, Page, TitlePropertyValue };
+export { JSONSchemaType, Page, TitlePropertyValue };

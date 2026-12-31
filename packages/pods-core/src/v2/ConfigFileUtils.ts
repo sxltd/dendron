@@ -3,14 +3,12 @@ import { readYAML } from "@sxltd/common-server";
 import fs, { ensureDirSync, writeFileSync } from "fs-extra";
 import _ from "lodash";
 import path from "path";
-import {
-  AirtableExportPodV2,
-  GoogleDocsExportPodV2,
-  JSONExportPodV2,
-  MarkdownExportPodV2,
-  PodV2Types,
-  NotionExportPodV2,
-} from "..";
+import { AirtableExportPodV2 } from "./pods/export/AirtableExportPodV2";
+import { GoogleDocsExportPodV2 } from "./pods/export/GoogleDocsExportPodV2";
+import { JSONExportPodV2 } from "./pods/export/JSONExportPodV2";
+import { MarkdownExportPodV2 } from "./pods/export/MarkdownExportPodV2";
+import { PodV2Types } from "../v2/podConfig/PodV2Types";
+import { NotionExportPodV2 } from "./pods/export/NotionExportPodV2";
 
 export class ConfigFileUtils {
   static getConfigByFPath({ fPath }: { fPath: string }): any {
@@ -84,33 +82,7 @@ export class ConfigFileUtils {
     return fPath;
   }
 
-  static createExportConfig<T>(opts: { required: (keyof T)[]; properties: T }) {
-    return {
-      type: "object",
-      required: ["podId", "podType", ...opts.required],
-      properties: {
-        podId: {
-          description: "configuration ID",
-          type: "string",
-        },
-        description: {
-          description: "optional description for the pod",
-          type: "string",
-          nullable: true,
-        },
-        exportScope: {
-          description: "export scope of the pod.",
-          type: "string",
-          note: "When a setting is missing from this config, you will get a UI prompt to select a value for that setting while running the export pod. For this particular exportScope setting, if you would rather not be prompted and always have the same exportScope, simply uncomment the line below.",
-        },
-        podType: {
-          description: "type of pod",
-          type: "string",
-        },
-        ...opts.properties,
-      },
-    };
-  }
+
 
   static getConfigSchema(podType: PodV2Types): any {
     switch (podType) {

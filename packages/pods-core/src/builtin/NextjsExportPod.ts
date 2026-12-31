@@ -41,7 +41,7 @@ import _ from "lodash";
 import path from "path";
 import { URI } from "vscode-uri";
 import { ExportPod, ExportPodConfig, ExportPodPlantOpts } from "../basev3";
-import { PodUtils } from "../utils";
+import { PodUtils } from "../podutils";
 
 
 const ID = "dendron.nextjs";
