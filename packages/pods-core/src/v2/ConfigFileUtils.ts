@@ -3,14 +3,12 @@ import { readYAML } from "@sxltd/common-server";
 import fs, { ensureDirSync, writeFileSync } from "fs-extra";
 import _ from "lodash";
 import path from "path";
-import {
-  AirtableExportPodV2,
-  GoogleDocsExportPodV2,
-  JSONExportPodV2,
-  MarkdownExportPodV2,
-  PodV2Types,
-  NotionExportPodV2,
-} from "..";
+import { AirtableExportPodV2 } from "./pods/export/AirtableExportPodV2";
+import { GoogleDocsExportPodV2 } from "./pods/export/GoogleDocsExportPodV2";
+import { JSONExportPodV2 } from "./pods/export/JSONExportPodV2";
+import { MarkdownExportPodV2 } from "./pods/export/MarkdownExportPodV2";
+import { PodV2Types } from "../v2/podConfig/PodV2Types";
+import { NotionExportPodV2 } from "./pods/export/NotionExportPodV2";
 
 export class ConfigFileUtils {
   static getConfigByFPath({ fPath }: { fPath: string }): any {

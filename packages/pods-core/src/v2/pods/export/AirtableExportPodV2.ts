@@ -15,13 +15,11 @@ import { createLogger } from "@sxltd/common-server";
 import { JSONSchemaType } from "ajv";
 import { RateLimiter } from "limiter";
 import _ from "lodash";
-import {
-  AirtableUtils,
-  ConfigFileUtils,
-  ExportPodV2,
-  PersistedAirtablePodConfig,
-  RunnableAirtableV2PodConfig,
-} from "../../..";
+import { AirtableUtils } from "../../../builtin/AirtablePod";
+import { ConfigFileUtils } from "../../ConfigFileUtils";
+import { ExportPodV2 } from "../../ExportPodBase";
+import { PersistedAirtablePodConfig, RunnableAirtableV2PodConfig } from "../../podConfig/AirtablePodConfig";
+
 
 type AirtableFieldsMap = { fields: { [key: string]: string | number } };
 export type AirtableExportPodV2Constructor = {

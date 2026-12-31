@@ -15,14 +15,11 @@ import { JSONSchemaType } from "ajv";
 import FormData from "form-data";
 import { RateLimiter } from "limiter";
 import _ from "lodash";
-import {
-  ConfigFileUtils,
-  ExportPodV2,
-  GoogleDocsV2PodConfig,
-  HTMLPublishPod,
-  PodUtils,
-  RunnableGoogleDocsV2PodConfig,
-} from "../../..";
+import { ConfigFileUtils } from "../../ConfigFileUtils";
+import { ExportPodV2 } from "../../ExportPodBase";
+import { GoogleDocsV2PodConfig, RunnableGoogleDocsV2PodConfig } from "../../podConfig/GoogleDocsConfig";
+import { HTMLPublishPod } from "../../../builtin/HTMLPod";
+import { PodUtils } from "../../../utils";
 
 export type GoogleDocsExportReturnType = RespV2<{
   created?: GoogleDocsFields[];
