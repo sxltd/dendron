@@ -30,13 +30,10 @@ import { mapLimit } from "async";
 import fs from "fs-extra";
 import _ from "lodash";
 import path from "path";
-import { PodExportScope } from "../..";
-import {
-  ConfigFileUtils,
-  ExportPodV2,
-  MarkdownV2PodConfig,
-  RunnableMarkdownV2PodConfig,
-} from "../../..";
+import { PodExportScope } from "../../podConfig/PodV2Types";
+import { ConfigFileUtils } from "../../ConfigFileUtils";
+import { ExportPodV2 } from "../../ExportPodBase";
+import { MarkdownV2PodConfig, RunnableMarkdownV2PodConfig } from "../../podConfig"; 
 
 /**
  * Markdown Export Pod (V2 - for compatibility with Pod V2 workflow).

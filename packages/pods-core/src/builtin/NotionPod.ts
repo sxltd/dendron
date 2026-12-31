@@ -13,7 +13,7 @@ import { Client } from "@notionhq/client";
 import _ from "lodash";
 import { ExportPod, ExportPodPlantOpts, ExportPodConfig } from "../basev3";
 import { JSONSchemaType } from "ajv";
-import { NotionUtilMethods, PodUtils } from "../utils";
+import { NotionUtilMethods, PodUtils } from "../podutils";
 import { RateLimiter } from "limiter";
 
 const ID = "dendron.notion";
