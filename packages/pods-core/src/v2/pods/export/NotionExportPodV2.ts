@@ -12,7 +12,7 @@ import { JSONSchemaType } from "ajv";
 import { RateLimiter } from "limiter";
 import _ from "lodash";
 import { ExportPodV2 } from "../../ExportPodBase";
-import { NotionV2PodConfig, RunnableNotionV2PodConfig } from "../../../v2/podConfig/NotionPodConfig";
+import { NotionV2PodConfig, RunnableNotionV2PodConfig } from "../../podConfig/NotionPodConfig";
 import { Client } from "@notionhq/client";
 import { ConfigFileUtils2 } from "../../ConfigFileUtils2";
 

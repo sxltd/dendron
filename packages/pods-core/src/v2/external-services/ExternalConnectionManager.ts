@@ -1,10 +1,10 @@
 import { assertUnreachable } from "@sxltd/common-all";
 import fs from "fs-extra";
 import path from "path";
-import { AirtableConnection } from "../../v2/external-services/AirtableConnection";
-import { ConfigFileUtils } from "../../v2/ConfigFileUtils";
-import { GoogleDocsConnection } from "../../v2/external-services/GoogleDocsConnection";
-import { NotionConnection } from "../../v2/external-services/NotionConnection";
+import { AirtableConnection } from "./AirtableConnection";
+import { ConfigFileUtils } from "../ConfigFileUtils";
+import { GoogleDocsConnection } from "./GoogleDocsConnection";
+import { NotionConnection } from "./NotionConnection";
 import { ExternalTarget, ExternalService } from "./types";
 
 
