@@ -4,7 +4,7 @@ import { DLink, NoteDictsUtils, NoteProps } from "@sxltd/common-all";
 import path from "path";
 import { ExportPod, ExportPodPlantOpts, ExportPodConfig } from "../basev3";
 import { JSONSchemaType } from "ajv";
-import { PodUtils } from "../utils";
+import { PodUtils } from "../podutils";
 
 const ID = "dendron.graphviz";
 
