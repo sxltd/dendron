@@ -5,7 +5,8 @@ import {
   PROMPT,
 } from "../basev3";
 import { JSONSchemaType } from "ajv";
-import { GDocUtilMethods, PodUtils } from "../utils";
+import { PodUtils } from "../podutils";
+import { GDocUtilMethods } from "../types";
 import axios from "axios";
 import _ from "lodash";
 import {

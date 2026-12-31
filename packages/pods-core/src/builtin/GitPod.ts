@@ -6,7 +6,7 @@ import _ from "lodash";
 import path from "path";
 import { ExportPod, ExportPodPlantOpts, ExportPodConfig } from "../basev3";
 import { JSONSchemaType } from "ajv";
-import { PodUtils } from "../utils";
+import { PodUtils } from "../podutils";
 
 const writeCSV = (opts: { dest: string; data: any[]; header: any[] }) => {
   const { dest, data, header } = opts;
