@@ -1,12 +1,9 @@
 import fs from "fs-extra";
 import _ from "lodash";
 import path from "path";
-import {
-  ConfigFileUtils,
-  ExportPodConfigurationV2,
-  ExternalConnectionManager,
-  PodV2Types,
-} from "..";
+import { ConfigFileUtils } from "./ConfigFileUtils";
+import { ExportPodConfigurationV2, PodV2Types } from "./podConfig";
+import { ExternalConnectionManager } from "./external-services/ExternalConnectionManager";
 
 export class PodV2ConfigManager {
   /**
