@@ -222,7 +222,15 @@ export class WorkspaceService implements Disposable, IWorkspaceService {
     return { vaults: newVaults };
   }
 
-
+     async createSelfContainedVault(opts: {
+        addToConfig?: boolean;
+        addToCodeWorkspace?: boolean;
+        // Must be created with a self-contained vault
+        vault: SelfContainedVault;
+        newVault: boolean;
+      }) {
+        return this._vaultService.createSelfContainedVault(opts);
+        };
 
   /**
    * Create vault files if it does not exist

@@ -7,6 +7,7 @@ import { WorkspaceConfig } from "./vscode";
 import { DConfig } from "@sxltd/common-server";
 import fs from "fs-extra";
 import _ from "lodash";
+import { WorkspaceService } from "./service";
 
 
 
@@ -66,7 +67,7 @@ export class WorkspaceService2 {
     opts: WorkspaceServiceCreateOpts
   ) {
     const { wsRoot, additionalVaults, wsVault } = opts;
-    const ws = new VaultService(wsRoot);
+    const ws = new WorkspaceService({wsRoot});
 
     // the `notes` folder in a self contained vault
     // treat it differently - we don't want to add it to config since this happens automatically
@@ -118,7 +119,7 @@ export class WorkspaceService2 {
      const vaults: DVault[] = [wsVault, ...additionalVaults].filter(
        (v): v is DVault => !_.isUndefined(v)
      );
-     const ws = new VaultService( wsRoot );
+     const ws = new WorkspaceService( {wsRoot} );
      fs.ensureDirSync(wsRoot);
      // this creates `dendron.yml`
      DConfig.createSync({
