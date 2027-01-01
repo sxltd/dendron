@@ -6868,6 +6868,7 @@ __metadata:
     express-async-handler: ^1.1.4
     fs-extra: ^9.0.1
     jest: ^28.1.0
+    jscpd: ^5.5.0
     lodash: ^4.17.20
     madge: ^5.0.1
     morgan: ^1.10.0
@@ -6902,6 +6903,7 @@ __metadata:
     http-status-codes: ^2.1.4
     jest: ^28.1.0
     js-yaml: ^4.1.0
+    jscpd: ^5.5.0
     lodash: ^4.17.15
     lru-cache: ^7.0.0
     luxon: ^1.25.0
