@@ -1,5 +1,5 @@
 {
-  "threshold": 5,
+  "threshold": 1,
   "format": ["typescript", "tsx"],
   "ignore": [
     "**/node_modules/**",
