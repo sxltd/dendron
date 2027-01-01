@@ -23,12 +23,15 @@
 			"nvmVersion": "latest"
 		}
 	},
+	"mounts": [
+        "source=${localWorkspaceFolderBasename}-node_modules,target=${containerWorkspaceFolder}/node_modules,type=volume"
+    ],
 
 	// Use 'forwardPorts' to make a list of ports inside the container available locally.
 	// "forwardPorts": [],
 
 	// Use 'postCreateCommand' to run commands after the container is created.
-	"postCreateCommand": "./setup.sh",
+	"postCreateCommand": "sudo chown $(id -u):$(id -g) node_modules && ./setup.sh",
 
 	// Configure tool-specific properties.
 	// "customizations": {},
@@ -36,7 +39,8 @@
 	// Uncomment to connect as root instead. More info: https://aka.ms/dev-containers-non-root.
 	// "remoteUser": "root"
 	"containerEnv": {
-    	"DISPLAY": ":99.0"
+    	"DISPLAY": ":99.0",
+		"YARN_GLOBAL_FOLDER": "${containerWorkspaceFolder}/node_modules/.yarn-global"
 	},
 	"runArgs": [
 		"--shm-size=1g"
