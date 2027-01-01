@@ -10,6 +10,7 @@ runs:
   
     - name: enable corepack
       run: corepack enable
+      shell: bash
     
     - run: yarn install --immutable
       shell: bash
