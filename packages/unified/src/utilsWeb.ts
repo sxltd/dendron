@@ -23,7 +23,7 @@ import footnotes from "remark-footnotes";
 import frontmatterPlugin from "remark-frontmatter";
 import remarkParse from "remark-parse";
 import remark2rehype from "remark-rehype";
-import { hierarchies } from "./remark";
+import { hierarchies } from "./remark/hierarchies";
 import { backlinks } from "./remark/backlinks";
 import { backlinksHover } from "./remark/backlinksHover";
 import { blockAnchors } from "./remark/blockAnchors";

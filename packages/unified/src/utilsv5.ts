@@ -33,7 +33,7 @@ import remark2rehype from "remark-rehype";
 // import rehypeWrap from "rehype-wrap";
 import { wrap } from "./rehype/wrap";
 import { Processor } from "unified";
-import { hierarchies } from "./remark";
+import { hierarchies } from "./remark/hierarchies";
 import { backlinks } from "./remark/backlinks";
 import { backlinksHover } from "./remark/backlinksHover";
 import { blockAnchors } from "./remark/blockAnchors";
