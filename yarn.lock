@@ -7277,7 +7277,12 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@sxltd/nodep-test-utils@workspace:packages/nodep-test-utils"
   dependencies:
+    "@types/fs-extra": "npm:^9.0.1"
+    "@types/lodash": "npm:4.14.187"
+    "@types/unist": "npm:^2.0.6"
+    fs-extra: "npm:9.1.0"
     typescript: "npm:^5.9.3"
+    unist: "npm:^0.0.1"
   languageName: unknown
   linkType: soft
 

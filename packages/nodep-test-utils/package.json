@@ -24,7 +24,14 @@
         "build": "tsc -p tsconfig.json",
         "watch": "yarn build --watch"
     },
+    "dependencies": {
+        "fs-extra": "9.1.0",
+        "unist": "^0.0.1"
+    },
     "devDependencies": {
+        "@types/fs-extra": "^9.0.1",
+        "@types/lodash": "4.14.187",
+        "@types/unist": "^2.0.6",
         "typescript": "^5.9.3"
     },
     "engines": {
