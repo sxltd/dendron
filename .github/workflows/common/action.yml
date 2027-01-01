@@ -3,6 +3,10 @@ description: set up node and install dependencies
 runs:
   using: composite
   steps:
+    - name: enable corepack
+      run: corepack enable
+      shell: bash
+
     - uses: actions/setup-node@v4
       with:
         node-version: 24
