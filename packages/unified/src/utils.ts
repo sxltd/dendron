@@ -19,7 +19,7 @@ import path from "path";
 // eslint-disable-next-line import/no-named-default
 import { Node, Parent } from "unist";
 // import { normalizev2 } from "../utils";
-import { RemarkUtils } from "./remark";
+import { RemarkUtils } from "./remark/utils";
 import { DendronASTNode, DendronASTTypes } from "./types2";
 
 const toString = require("mdast-util-to-string");
