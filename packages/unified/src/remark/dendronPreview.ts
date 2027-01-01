@@ -5,7 +5,7 @@ import Unified, { Transformer } from "unified";
 import { Node } from "unist";
 import visit from "unist-util-visit";
 import { VFile } from "vfile";
-import { AnchorUtils, RemarkUtils } from ".";
+import { AnchorUtils, RemarkUtils } from "./utils";
 import { DendronASTTypes, HashTag, UserTag, WikiLinkNoteV4 } from "../types2";
 import { URI, Utils } from "vscode-uri";
 import { ProcDataUtils } from "../utilsprocdata";

@@ -26,7 +26,6 @@ import { html, paragraph, root } from "mdast-builder";
 import { Eat } from "remark-parse";
 import Unified, { Plugin, Processor } from "unified";
 import { Data, Node, Parent } from "unist";
-import { RemarkUtils } from "../remark";
 import { SiteUtils } from "../SiteUtils";
 import {
   NoteRefNoteRawV4,
@@ -39,7 +38,7 @@ import {
 } from "../types2"
 import { ParentWithIndex, MdastUtils} from "../utils";
 import { getRefId, MDUtilsV5 } from "../utilsv5";
-import { LinkUtils } from "./utils";
+import { LinkUtils, RemarkUtils } from "./utils";
 import { ProcDataUtils, ProcMode } from "../utilsprocdata";
 import { NoteRefsOptsV2 } from "./opts";
 
