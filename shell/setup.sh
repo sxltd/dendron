@@ -24,6 +24,8 @@ fi
 
 main_impl(){
 
+  eae corepack enable
+
   eae cd "${DENDRON_MONOREPO:?}"
 
   echo "install workspace dependencies..."
