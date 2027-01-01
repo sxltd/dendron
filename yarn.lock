@@ -7072,6 +7072,7 @@ __metadata:
     "@storybook/addons": "npm:^6.2.2"
     "@storybook/react": "npm:^6.2.2"
     "@storybook/theming": "npm:^6.2.2"
+    "@types/node": "npm:13.11.0"
     "@types/react": "npm:^17.0.3"
     "@types/react-dom": "npm:^17.0.3"
     framer-motion: "npm:^4"
