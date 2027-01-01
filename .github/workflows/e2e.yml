@@ -16,6 +16,5 @@ jobs:
       - name: check out repository
         uses: actions/checkout@v4
       - uses: ./.github/workflows/common 
-      - name: visulize
-        run: yarn dendron visualize --wsRoot ./test-workspace/dependencies/localhost/local-vault
-
+      - name: visualize
+        run: yarn visualize

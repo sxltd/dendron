@@ -64,7 +64,8 @@
     "lint:nextjs": "yarn turbo lint:nextjs --continue",
     "lint:jest": "yarn turbo lint:jest --continue",
     "lint:duplicates": "jscpd packages",
-    "dendron": "node -r ./jest.setup.js packages/dendron-cli/lib/bin/dendron-cli.js"
+    "dendron": "node -r ./jest.setup.js packages/dendron-cli/lib/bin/dendron-cli.js",
+    "visualize": "yarn dendron visualize --wsRoot ./test-workspace/dependencies/localhost/local-vault"
   },
   "dependencies": {
     "@babel/helper-string-parser": "^7.22.5",
