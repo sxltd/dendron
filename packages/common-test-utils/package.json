@@ -11,7 +11,9 @@
   },
   "author": {
     "name": "sxltd",
-    "contributors": ["Kevin Lin (original author)"]
+    "contributors": [
+      "Kevin Lin (original author)"
+    ]
   },
   "keywords": [],
   "files": [

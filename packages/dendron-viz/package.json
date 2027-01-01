@@ -10,7 +10,9 @@
   },
   "author": {
     "name": "sxltd",
-    "contributors": ["Dendron INC (original author)"]
+    "contributors": [
+      "Dendron INC (original author)"
+    ]
   },
   "keywords": [
     "common"

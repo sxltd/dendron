@@ -42,5 +42,9 @@ jobs:
         run: yarn lint:jest
         if: always()
         continue-on-error: true
+      - name: check duplicate code (packages)
+        run: yarn turbo lint:duplicates
+      - name: check duplicate code (repo)
+        run: yarn lint:duplicates
   
 

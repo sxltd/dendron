@@ -41,6 +41,7 @@ packages/nextjs-template/next-env.d.ts
 packages/nextjs-template/tsconfig.tsbuildinfo
 **/*.tgz
 .turbo/
+jscpd-report
 
 
 # yarn stuff but keep what's important

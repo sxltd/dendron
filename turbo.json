@@ -25,6 +25,7 @@
     "lint:react": {},
     "lint:nextjs": {},
     "lint:jest": {},
+    "lint:duplicates": {},
     "pack": {
       "dependsOn": ["^pack"],
       "outputs": ["*.tgz"]
