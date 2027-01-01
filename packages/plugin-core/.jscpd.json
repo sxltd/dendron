@@ -1,0 +1,14 @@
+{
+  "threshold": 5.27,
+  "format": ["typescript", "tsx"],
+  "ignore": [
+    "**/node_modules/**",
+    "**/dist/**",
+    "**/*.d.ts",
+    "**/__tests__/*",
+    "**/*.test.ts",
+    "*test-utils/**"
+  ],
+  "reporters": ["console", "html"],
+  "output": "./jscpd-report"
+}

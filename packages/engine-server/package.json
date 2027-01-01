@@ -10,7 +10,9 @@
   },
   "author": {
     "name": "sxltd",
-    "contributors": ["Kevin Lin (original author)"]
+    "contributors": [
+      "Kevin Lin (original author)"
+    ]
   },
   "keywords": [
     ""
@@ -32,7 +34,8 @@
     "pack": "yarn pack --out %s-%v.tgz",
     "lint:circular": "yarn madge --circular src/",
     "lint:circular2": "yarn oxlint --config ../../.oxlintrc/cycles.json src",
-    "lint:correctness": "yarn oxlint --config ../../.oxlintrc/correctness.json src"
+    "lint:correctness": "yarn oxlint --config ../../.oxlintrc/correctness.json src",
+    "lint:duplicates": "jscpd src"
   },
   "dependencies": {
     "@jcoreio/async-throttle": "^1.4.3",
@@ -59,6 +62,7 @@
     "@types/unist": "^2.0.3",
     "jest": "^28.1.0",
     "js-yaml": "^4.1.0",
+    "jscpd": "^5.5.0",
     "luxon": "^1.25.0",
     "madge": "^5.0.1",
     "oxlint": "^1.97.0",

@@ -10,7 +10,9 @@
   },
   "author": {
     "name": "sxltd",
-    "contributors": ["Dendron INC (original author)"]
+    "contributors": [
+      "Dendron INC (original author)"
+    ]
   },
   "keywords": [
     "common"
@@ -28,7 +30,8 @@
     "pack": "yarn pack --out %s-%v.tgz",
     "lint:circular": "yarn madge --circular src/",
     "lint:circular2": "yarn oxlint --config ../../.oxlintrc/cycles.json src",
-    "lint:correctness": "yarn oxlint --config ../../.oxlintrc/correctness.json src"
+    "lint:correctness": "yarn oxlint --config ../../.oxlintrc/correctness.json src",
+    "lint:duplicates": "jscpd src"
   },
   "dependencies": {
     "@mapbox/rehype-prism": "^0.9.0",
@@ -70,6 +73,7 @@
     "@types/mdast": "^3.0.10",
     "@types/remark-abbr": "^1.4.0",
     "@types/unist": "^2.0.6",
+    "jscpd": "^5.5.0",
     "madge": "^5.0.1",
     "oxlint": "^1.97.0",
     "typescript": "^5.9.3"

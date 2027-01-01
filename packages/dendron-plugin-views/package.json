@@ -53,7 +53,8 @@
     "clean": "rm -rf build public/static public/index.html",
     "lint:react": "yarn oxlint --config ../../.oxlintrc/react.json src",
     "lint:jest": "yarn oxlint --config ../../.oxlintrc/jest.json src",
-    "lint:correctness": "yarn oxlint --config ../../.oxlintrc/correctness.json src"
+    "lint:correctness": "yarn oxlint --config ../../.oxlintrc/correctness.json src",
+    "lint:duplicates": "jscpd src"
   },
   "browserslist": {
     "production": [
@@ -138,6 +139,7 @@
     "@types/react-dom": "^17.0.0",
     "babel-loader": "^10.0.0",
     "css-loader": "^7.1.2",
+    "jscpd": "^5.5.0",
     "mini-css-extract-plugin": "^2.9.4",
     "oxlint": "^1.98.0",
     "path-browserify": "^1.0.1",
