@@ -7,6 +7,9 @@ runs:
       with:
         node-version: 24
         cache: yarn
+  
+    - name: enable corepack
+      run: corepack enable
     
     - run: yarn install --immutable
       shell: bash
