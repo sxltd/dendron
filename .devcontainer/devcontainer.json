@@ -24,14 +24,33 @@
 		}
 	},
 	"mounts": [
-        "source=${localWorkspaceFolderBasename}-node_modules,target=${containerWorkspaceFolder}/node_modules,type=volume"
+        "source=${localWorkspaceFolderBasename}-node_modules,target=${containerWorkspaceFolder}/node_modules,type=volume",
+		"source=${localWorkspaceFolderBasename}-node_modules-api-server,target=${containerWorkspaceFolder}/packages/api-server/node_modules,type=volume",
+		"source=${localWorkspaceFolderBasename}-node_modules-common-all,target=${containerWorkspaceFolder}/packages/common-all/node_modules,type=volume",
+		"source=${localWorkspaceFolderBasename}-node_modules-common-assets,target=${containerWorkspaceFolder}/packages/common-assets/node_modules,type=volume",
+		"source=${localWorkspaceFolderBasename}-node_modules-common-frontend,target=${containerWorkspaceFolder}/packages/common-frontend/node_modules,type=volume",
+		"source=${localWorkspaceFolderBasename}-node_modules-common-server,target=${containerWorkspaceFolder}/packages/common-server/node_modules,type=volume",
+		"source=${localWorkspaceFolderBasename}-node_modules-common-test-utils,target=${containerWorkspaceFolder}/packages/common-test-utils/node_modules,type=volume",
+		"source=${localWorkspaceFolderBasename}-node_modules-dendron-cli,target=${containerWorkspaceFolder}/packages/dendron-cli/node_modules,type=volume",
+		"source=${localWorkspaceFolderBasename}-node_modules-dendron-design-system,target=${containerWorkspaceFolder}/packages/dendron-design-system/node_modules,type=volume",
+		"source=${localWorkspaceFolderBasename}-node_modules-dendron-plugin-views,target=${containerWorkspaceFolder}/packages/dendron-plugin-views/node_modules,type=volume",
+		"source=${localWorkspaceFolderBasename}-node_modules-dendron-viz,target=${containerWorkspaceFolder}/packages/dendron-viz/node_modules,type=volume",
+		"source=${localWorkspaceFolderBasename}-node_modules-engine-server,target=${containerWorkspaceFolder}/packages/engine-server/node_modules,type=volume",
+		"source=${localWorkspaceFolderBasename}-node_modules-engine-test-utils,target=${containerWorkspaceFolder}/packages/engine-test-utils/node_modules,type=volume",
+		"source=${localWorkspaceFolderBasename}-node_modules-generator-dendron,target=${containerWorkspaceFolder}/packages/generator-dendron/node_modules,type=volume",
+		"source=${localWorkspaceFolderBasename}-node_modules-nextjs-template,target=${containerWorkspaceFolder}/packages/nextjs-template/node_modules,type=volume",
+		"source=${localWorkspaceFolderBasename}-node_modules-nodep-test-utils,target=${containerWorkspaceFolder}/packages/nodep-test-utils/node_modules,type=volume",
+		"source=${localWorkspaceFolderBasename}-node_modules-plugin-core,target=${containerWorkspaceFolder}/packages/plugin-core/node_modules,type=volume",
+		"source=${localWorkspaceFolderBasename}-node_modules-plugin-extension,target=${containerWorkspaceFolder}/packages/plugin-extension/node_modules,type=volume",
+		"source=${localWorkspaceFolderBasename}-node_modules-pods-core,target=${containerWorkspaceFolder}/packages/pods-core/node_modules,type=volume",
+		"source=${localWorkspaceFolderBasename}-node_modules-unified,target=${containerWorkspaceFolder}/packages/unified/node_modules,type=volume"
     ],
 
 	// Use 'forwardPorts' to make a list of ports inside the container available locally.
 	// "forwardPorts": [],
 
 	// Use 'postCreateCommand' to run commands after the container is created.
-	"postCreateCommand": "sudo chown $(id -u):$(id -g) node_modules && ./setup.sh",
+	"postCreateCommand": ".devcontainer/chown.sh && ./setup.sh",
 
 	// Configure tool-specific properties.
 	// "customizations": {},
