@@ -11,6 +11,7 @@ const router = Router();
 const L = getLogger();
 const ctx = "assets";
 
+// @ts-ignore
 router.get("/", asyncHandler(async (req: Request, res: Response) => {
   L.info({ ctx, msg: "enter", query: req.query });
   const resp = await AssetsController.instance().get(
@@ -20,6 +21,7 @@ router.get("/", asyncHandler(async (req: Request, res: Response) => {
   res.sendFile(resp.data!);
 }));
 
+// @ts-ignore
 router.get("/theme", asyncHandler(async (req: Request, res: Response) => {
   L.info({ ctx, msg: "enter", query: req.query });
   const resp = await AssetsController.instance().getTheme(

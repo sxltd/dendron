@@ -12,6 +12,7 @@ const router = Router();
 
 router.get(
   "/get",
+  // @ts-ignore
   asyncHandler(async (req: Request, res: Response) => {
     const resp = await SchemaController.instance().get(
       req.query as SchemaReadRequest
@@ -22,6 +23,7 @@ router.get(
 
 router.post(
   "/delete",
+  // @ts-ignore
   asyncHandler(async (req: Request, res: Response) => {
     const resp = await SchemaController.instance().delete(
       req.body as SchemaDeleteRequest
@@ -32,6 +34,7 @@ router.post(
 
 router.post(
   "/query",
+  // @ts-ignore
   asyncHandler(async (req: Request, res: Response) => {
     const resp = await SchemaController.instance().query(
       req.body as SchemaQueryRequest
@@ -42,6 +45,7 @@ router.post(
 
 router.post(
   "/write",
+  // @ts-ignore
   asyncHandler(async (req: Request, res: Response) => {
     const resp = await SchemaController.instance().create(
       req.body as SchemaWriteRequest

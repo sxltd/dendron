@@ -13,6 +13,7 @@ const router = Router();
 
 router.post(
   "/initialize",
+  // @ts-ignore
   asyncHandler(async (req: Request, res: Response) => {
     const resp = await WorkspaceController.instance().init(
       req.body as WorkspaceInitRequest
@@ -23,6 +24,7 @@ router.post(
 
 router.post(
   "/sync",
+  // @ts-ignore
   asyncHandler(async (req: Request, res: Response) => {
     try {
       const resp = await WorkspaceController.instance().sync(

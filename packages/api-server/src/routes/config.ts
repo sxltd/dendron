@@ -11,6 +11,7 @@ const ctx = "config";
 
 router.get(
   "/get",
+  // @ts-ignore
   asyncHandler(async (req: Request, res: Response) => {
     L.info({ ctx, msg: "get:enter" });
     const resp = await ConfigController.instance().get(

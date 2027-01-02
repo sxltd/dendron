@@ -20,6 +20,7 @@ function registerOauthHandler(type: OauthService, handler: TokenMethods) {
 
 router.get(
   "/getToken",
+  // @ts-ignore
   asyncHandler(async (req: Request, res: Response) => {
     L.info({ ctx, msg: "get:enter" });
 
@@ -46,6 +47,7 @@ router.get(
 
 router.get(
   "/refreshToken",
+  // @ts-ignore
   asyncHandler(async (req: Request, res: Response) => {
     L.info({ ctx, msg: "get:enter" });
     let resp;

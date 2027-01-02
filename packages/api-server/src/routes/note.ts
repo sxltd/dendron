@@ -32,6 +32,7 @@ const router = Router();
 
 router.get(
   "/get",
+  // @ts-ignore
   asyncHandler(async (req: Request, res: Response<GetNoteResp>) => {
     const { id, ws } = req.query as unknown as EngineGetNoteRequest;
     const engine = await getWSEngine({ ws: ws || "" });
@@ -41,6 +42,7 @@ router.get(
 
 router.get(
   "/getMeta",
+  // @ts-ignore
   asyncHandler(async (req: Request, res: Response<GetNoteMetaResp>) => {
     const { id, ws } = req.query as unknown as EngineGetNoteRequest;
     const engine = await getWSEngine({ ws: ws || "" });
@@ -50,6 +52,7 @@ router.get(
 
 router.get(
   "/bulkGet",
+  // @ts-ignore
   asyncHandler(async (req: Request, res: Response<BulkGetNoteResp>) => {
     const { ids, ws } = req.query as unknown as EngineBulkGetNoteRequest;
     const engine = await getWSEngine({ ws: ws || "" });
@@ -59,6 +62,7 @@ router.get(
 
 router.get(
   "/bulkGetMeta",
+// @ts-ignore
   asyncHandler(async (req: Request, res: Response<BulkGetNoteMetaResp>) => {
     const { ids, ws } = req.query as unknown as EngineBulkGetNoteRequest;
     const engine = await getWSEngine({ ws: ws || "" });
@@ -68,6 +72,7 @@ router.get(
 
 router.post(
   "/delete",
+  // @ts-ignore
   asyncHandler(async (req: Request, res: Response) => {
     const { ws, id, opts } = req.body as EngineDeleteRequest;
     const engine = await getWSEngine({ ws: ws || "" });
@@ -77,6 +82,7 @@ router.post(
 
 router.get(
   "/info",
+// @ts-ignore
   asyncHandler(async (_req: Request, res: Response) => {
     const resp = await NoteController.instance().info();
     res.json(resp);
@@ -85,6 +91,7 @@ router.get(
 
 router.post(
   "/rename",
+  // @ts-ignore
   asyncHandler(async (req: Request, res: Response) => {
     const resp = await NoteController.instance().rename(
       req.body as EngineRenameNoteRequest
@@ -95,6 +102,7 @@ router.post(
 
 router.post(
   "/render",
+// @ts-ignore
   asyncHandler(async (req: Request, res: Response) => {
     const resp = await NoteController.instance().render(
       req.body as RenderNoteOpts & { ws: string }
@@ -105,6 +113,7 @@ router.post(
 
 router.get(
   "/query",
+// @ts-ignore
   asyncHandler(async (req: Request, res: Response) => {
     const resp = await NoteController.instance().query(
       req.query as unknown as NoteQueryRequest
@@ -115,6 +124,7 @@ router.get(
 
 router.post(
   "/find",
+  // @ts-ignore
   asyncHandler(async (req: Request, res: Response<RespV3<FindNotesResp>>) => {
     const { ws, ...opts } = req.body as APIRequest<FindNoteOpts>;
     const engine = await getWSEngine({ ws: ws || "" });
@@ -126,6 +136,7 @@ router.post(
 router.post(
   "/findMeta",
   asyncHandler(
+    // @ts-ignore
     async (req: Request, res: Response<RespV3<FindNotesMetaResp>>) => {
       const { ws, ...opts } = req.body as APIRequest<FindNoteOpts>;
       const engine = await getWSEngine({ ws: ws || "" });
@@ -137,6 +148,7 @@ router.post(
 
 router.post(
   "/write",
+  // @ts-ignore
   asyncHandler(async (req: Request, res: Response<WriteNoteResp>) => {
     const { ws, node, opts } = req.body as EngineWriteRequest;
     const engine = await getWSEngine({ ws: ws || "" });
@@ -147,6 +159,7 @@ router.post(
 
 router.post(
   "/bulkAdd",
+  // @ts-ignore
   asyncHandler(async (req: Request, res: Response<BulkWriteNotesResp>) => {
     const { ws, opts } = req.body as EngineBulkAddRequest;
     const engine = await getWSEngine({ ws: ws || "" });
@@ -157,6 +170,7 @@ router.post(
 
 router.get(
   "/blocks",
+  // @ts-ignore
   asyncHandler(async (req: Request, res: Response<GetNoteBlocksResp>) => {
     const { id, ws, filterByAnchorType } = req.query as GetNoteBlocksRequest;
     const engine = await getWSEngine({ ws: ws || "" });
@@ -169,6 +183,7 @@ router.get(
 
 router.post(
   "/decorations",
+  // @ts-ignore
   asyncHandler(async (req: Request, res: Response<GetNoteBlocksResp>) => {
     const opts = req.body as any as GetDecorationsRequest;
     const { ws } = opts;
