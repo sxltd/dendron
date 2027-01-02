@@ -56,9 +56,12 @@
   "devDependencies": {
     "@types/execa": "^2.0.0",
     "@types/fs-extra": "^9.0.1",
+    "@types/js-yaml": "^4.0.5",
     "@types/lodash": "^4.14.156",
+    "@types/luxon": "^1.25.0",
     "@types/mdast": "^3.0.3",
     "@types/node": "13.11.0",
+    "@types/semver": "7.3.12",
     "@types/unist": "^2.0.3",
     "jest": "^28.1.0",
     "js-yaml": "^4.1.0",
