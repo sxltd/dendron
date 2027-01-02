@@ -19,7 +19,9 @@
       // --- language features
       "experimentalDecorators": true,
       "emitDecoratorMetadata": true,
-      "skipLibCheck": true
+      "skipLibCheck": true,
+      "types": ["jest", "node"]
+
     },
     "compileOnSave": true,
     "exclude": ["node_modules", "lib", "local", ".vscode-test", "out"]

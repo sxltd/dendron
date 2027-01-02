@@ -70,7 +70,11 @@
     "yaml-unist-parser": "^1.3.1"
   },
   "devDependencies": {
+    "@types/hast": "^2.0.0",
+    "@types/js-yaml": "^4.0.5",
+    "@types/lodash": "4.14.187",
     "@types/mdast": "^3.0.10",
+    "@types/node": "13.11.0",
     "@types/remark-abbr": "^1.4.0",
     "@types/unist": "^2.0.6",
     "jscpd": "^5.5.0",
